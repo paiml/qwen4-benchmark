@@ -3,5 +3,6 @@
 *.profraw
 *.profdata
 .pmat-cache/
+contracts/.pv/
 .DS_Store
 ref/unsloth/.venv/

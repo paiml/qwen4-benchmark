@@ -3,9 +3,15 @@
   "host_key": "gx10-gb10-128g",
   "verdict": "PASS",
   "competing_compute_pids": 0,
-  "ud_q4_k_m_pre_check": "EXCLUSIVITY PASS: 0 competing compute PIDs",
-  "q8_0_pre_check": "EXCLUSIVITY PASS: 0 competing compute PIDs",
-  "interleaved_runs": [
+  "nvidia_smi_pre_file": "nvidia-smi-pre.csv",
+  "nvidia_smi_pre_sha256": "cae79969ce448872401f5d9bcd1d52bbefa1a5450cf3a5658f62f068ab59294b",
+  "nvidia_smi_udq4km_peak_file": "nvidia-smi-udq4km-peak.csv",
+  "nvidia_smi_udq4km_peak_sha256": "91eb4b6ee2adeac0a36214fece8542b8cc0389a9360cedb4fe1b2356ab9d26eb",
+  "nvidia_smi_q8_peak_file": "nvidia-smi-q8-peak.csv",
+  "nvidia_smi_q8_peak_sha256": "32f5cbfbe1ecdf02113c5d1f320374b9e0bc679f67728bf1dd3c5886aa5d4e34",
+  "execution_order": "sequential_by_quantization",
+  "execution_order_note": "Single runnable inference engine (llama-server) after ollama 0.40.24 (UNSUPPORTED) and aprender apr-0.80.0 (REFUSED) in Phase 0; UD-Q4_K_M cells executed then Q8_0 cells.",
+  "runs_executed": [
     "UD-Q4_K_M (c512, c2048, c8192)",
     "Q8_0 (c512, c2048, c8192)"
   ]

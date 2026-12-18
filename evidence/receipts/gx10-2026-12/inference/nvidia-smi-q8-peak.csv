@@ -1,0 +1,2 @@
+pid, process_name, used_gpu_memory [MiB]
+3721030, <HOME>/src/llama.cpp-qwen4-0a59041a/build/bin/llama-server, 36233 MiB

@@ -6,7 +6,7 @@
   "cell_id": "c2048",
   "prompt_tokens": 2048,
   "decode_tokens": 128,
-  "ctx_window": 8192,
+  "ctx_window": 16384,
   "verdict": "PASS",
   "runs": [
     {
@@ -68,5 +68,33 @@
   "gpu_peak_mib": 22843,
   "host_rss_kib": 12233640,
   "blocker_issue": null,
-  "raw_log_sha256": "4b92276eb9f614be64f04ba89847586d64e62d932a4940a58479657b2e397b1b"
+  "raw_log_sha256": "4b92276eb9f614be64f04ba89847586d64e62d932a4940a58479657b2e397b1b",
+  "argv": [
+    "llama-server",
+    "-m",
+    "models/qwen4-35b-a3b/UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf",
+    "-ngl",
+    "999",
+    "-t",
+    "20",
+    "-b",
+    "2048",
+    "-ub",
+    "512",
+    "-fa",
+    "on",
+    "-ctk",
+    "f16",
+    "-ctv",
+    "f16",
+    "-c",
+    "16384",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "18088",
+    "--no-webui"
+  ],
+  "exit_code": 0,
+  "raw_log_file": "gx10-2026-12/inference/llama-udq4km.stderr.log"
 }

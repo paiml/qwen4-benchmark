@@ -68,10 +68,10 @@ jobs:
           cargo clippy --all-targets -- -D warnings
           cargo test
 
-      - name: Install cargo-llvm-cov and cargo-deny
+      - name: Install pinned cargo-llvm-cov and cargo-deny
         run: |
           set -euo pipefail
-          cargo install --locked cargo-llvm-cov cargo-deny
+          cargo install --locked cargo-llvm-cov@0.9.4 cargo-deny@0.19.0
 
       - name: Enforce 100% library line coverage
         run: cargo llvm-cov --lib --fail-under-lines 100
@@ -107,8 +107,14 @@ jobs:
 
   gate:
     name: gate
+    if: always()
     needs: [shell-and-receipts, rust-harness, book-build]
     runs-on: ubuntu-latest
     steps:
-      - name: All required checks passed
-        run: echo "gate passed"
+      - name: Verify all required jobs succeeded (fail-closed)
+        run: |
+          set -euo pipefail
+          test "${{ needs.shell-and-receipts.result }}" = "success"
+          test "${{ needs.rust-harness.result }}" = "success"
+          test "${{ needs.book-build.result }}" = "success"
+          echo "gate passed (all 3 upstream jobs succeeded)"
