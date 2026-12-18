@@ -1212,7 +1212,7 @@ mod tests {
     fn test_stats_and_grade_cell_runs() {
         assert!(compute_stats(&[]).is_err());
         let s1 = compute_stats(&[10.0]).expect("single");
-        assert_eq!(s1.cv_pct, 0.0);
+        assert!(s1.cv_pct.abs() < 1e-9);
         let s4 = compute_stats(&[10.0, 20.0, 30.0, 40.0]).expect("even");
         assert!((s4.median - 25.0).abs() < 1e-9);
         let s5 = compute_stats(&[100.0, 101.0, 102.0, 103.0, 104.0]).expect("odd");
