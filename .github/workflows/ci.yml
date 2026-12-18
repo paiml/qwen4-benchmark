@@ -57,3 +57,12 @@ jobs:
 
       - name: Build mdBook
         run: mdbook build book
+
+  gate:
+    name: gate
+    needs: [shell-and-receipts, book-build]
+    runs-on: ubuntu-latest
+    steps:
+      - name: All required checks passed
+        run: echo "gate passed"
+
