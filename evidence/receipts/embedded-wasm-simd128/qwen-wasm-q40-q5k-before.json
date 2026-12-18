@@ -1,0 +1,31 @@
+{
+  "label": "before-scalar-q40-q5k",
+  "timestamp": "2026-12-18T23:38:40.708Z",
+  "node_version": "v22.13.1",
+  "wasm_path": "artifacts/wasm_qwen_q40_q5k_before.opt.wasm",
+  "wasm_sha256": "d29fdc393ab484cfd3e09eb05117464f085dea85d0da78e06e04b6d7a60acb38",
+  "wasm_bytes_raw": 561233,
+  "wasm_bytes_gzip": 149956,
+  "peak_linear_memory_bytes": 2228224,
+  "peak_linear_memory_mb": 2.13,
+  "cold_load_ms": 2.385,
+  "parity_q5k_max_rel_err": 0,
+  "shape": {
+    "out_dim": 1024,
+    "in_dim": 1024,
+    "iters": 40,
+    "trials": 5
+  },
+  "q4_0_matvec": {
+    "median_ms": 30.525,
+    "gops": 2.7481,
+    "gb_s": 0.7729,
+    "checksum": 122.83868408203125
+  },
+  "q5k_simd": {
+    "median_ms": 47.457,
+    "gops": 1.7676,
+    "gb_s": 0.6076,
+    "checksum": -3840742.25
+  }
+}

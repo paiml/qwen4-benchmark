@@ -1,0 +1,31 @@
+{
+  "label": "after-wasm-simd128-q40-q5k",
+  "timestamp": "2026-12-18T23:40:14.373Z",
+  "node_version": "v22.13.1",
+  "wasm_path": "artifacts/wasm_qwen_q40_q5k_after.opt.wasm",
+  "wasm_sha256": "06a955c80b33fae0a6d2f6617ceb4a388d66a06c307bace67ca8eda21a4f4540",
+  "wasm_bytes_raw": 562575,
+  "wasm_bytes_gzip": 149706,
+  "peak_linear_memory_bytes": 2228224,
+  "peak_linear_memory_mb": 2.13,
+  "cold_load_ms": 2.309,
+  "parity_q5k_max_rel_err": 0.000021498297428479418,
+  "shape": {
+    "out_dim": 1024,
+    "in_dim": 1024,
+    "iters": 40,
+    "trials": 5
+  },
+  "q4_0_matvec": {
+    "median_ms": 5.321,
+    "gops": 15.7665,
+    "gb_s": 4.4343,
+    "checksum": 122.83868408203125
+  },
+  "q5k_simd": {
+    "median_ms": 11.632,
+    "gops": 7.2119,
+    "gb_s": 2.4791,
+    "checksum": -3840739.25
+  }
+}
