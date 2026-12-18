@@ -1,0 +1,72 @@
+{
+  "engine": "llama-server",
+  "engine_version": "0a59041a37",
+  "model_quant": "Q8_0",
+  "cache_state": "server_resident",
+  "cell_id": "c8192",
+  "prompt_tokens": 8192,
+  "decode_tokens": 128,
+  "ctx_window": 16384,
+  "verdict": "PASS",
+  "runs": [
+    {
+      "verdict": "PASS",
+      "ttft_ms": 3556.190428,
+      "decode_tok_s": 53.37721849647533,
+      "total_ms": 5935.919757,
+      "prompt_eval_count": 8192,
+      "emitted_tokens": 128,
+      "engine_prompt_ms": 3476.948,
+      "engine_predicted_ms": 2381.251,
+      "failure_reason": null
+    },
+    {
+      "verdict": "PASS",
+      "ttft_ms": 3599.580736,
+      "decode_tok_s": 51.9315043477861,
+      "total_ms": 6045.365467,
+      "prompt_eval_count": 8192,
+      "emitted_tokens": 128,
+      "engine_prompt_ms": 3495.249,
+      "engine_predicted_ms": 2446.719,
+      "failure_reason": null
+    },
+    {
+      "verdict": "PASS",
+      "ttft_ms": 3580.7152699999997,
+      "decode_tok_s": 52.781005473640874,
+      "total_ms": 5987.092180000001,
+      "prompt_eval_count": 8192,
+      "emitted_tokens": 128,
+      "engine_prompt_ms": 3470.396,
+      "engine_predicted_ms": 2406.266,
+      "failure_reason": null
+    },
+    {
+      "verdict": "PASS",
+      "ttft_ms": 3542.934855,
+      "decode_tok_s": 53.08929795528789,
+      "total_ms": 5935.380195000001,
+      "prompt_eval_count": 8192,
+      "emitted_tokens": 128,
+      "engine_prompt_ms": 3455.493,
+      "engine_predicted_ms": 2392.193,
+      "failure_reason": null
+    },
+    {
+      "verdict": "PASS",
+      "ttft_ms": 3542.3257599999997,
+      "decode_tok_s": 53.54157449865802,
+      "total_ms": 5914.365176,
+      "prompt_eval_count": 8192,
+      "emitted_tokens": 128,
+      "engine_prompt_ms": 3439.972,
+      "engine_predicted_ms": 2372.06,
+      "failure_reason": null
+    }
+  ],
+  "gpu_peak_mib": 36233,
+  "host_rss_kib": 21835484,
+  "blocker_issue": null,
+  "raw_log_sha256": "e6dd968050db707a48b71fca3c257093f8eadd1042235b11ad34774344a2a113"
+}

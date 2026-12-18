@@ -1,0 +1,16 @@
+{
+  "engine": "aprender",
+  "engine_version": "apr-0.80.0",
+  "model_quant": "UD-Q4_K_M",
+  "cache_state": "server_resident",
+  "cell_id": "c512",
+  "prompt_tokens": 512,
+  "decode_tokens": 128,
+  "ctx_window": 8192,
+  "verdict": "REFUSED",
+  "runs": [],
+  "gpu_peak_mib": null,
+  "host_rss_kib": null,
+  "blocker_issue": "https://github.com/paiml/aprender/issues/9100",
+  "raw_log_sha256": "6ff96b7891c4f8ab1e9bf5a65d78f230bc91b8a6586f4b1ebc113e2dff61e444"
+}

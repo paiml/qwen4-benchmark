@@ -1,0 +1,72 @@
+{
+  "engine": "llama-server",
+  "engine_version": "0a59041a37",
+  "model_quant": "UD-Q4_K_M",
+  "cache_state": "server_resident",
+  "cell_id": "c2048",
+  "prompt_tokens": 2048,
+  "decode_tokens": 128,
+  "ctx_window": 8192,
+  "verdict": "PASS",
+  "runs": [
+    {
+      "verdict": "PASS",
+      "ttft_ms": 890.048115,
+      "decode_tok_s": 58.765512717028386,
+      "total_ms": 3051.3171730000004,
+      "prompt_eval_count": 2048,
+      "emitted_tokens": 128,
+      "engine_prompt_ms": 846.609,
+      "engine_predicted_ms": 2161.33,
+      "failure_reason": null
+    },
+    {
+      "verdict": "PASS",
+      "ttft_ms": 890.34678,
+      "decode_tok_s": 57.99052532989046,
+      "total_ms": 3080.49873,
+      "prompt_eval_count": 2048,
+      "emitted_tokens": 128,
+      "engine_prompt_ms": 845.993,
+      "engine_predicted_ms": 2190.215,
+      "failure_reason": null
+    },
+    {
+      "verdict": "PASS",
+      "ttft_ms": 882.416034,
+      "decode_tok_s": 58.42066647581571,
+      "total_ms": 3056.359654,
+      "prompt_eval_count": 2048,
+      "emitted_tokens": 128,
+      "engine_prompt_ms": 841.63,
+      "engine_predicted_ms": 2173.91,
+      "failure_reason": null
+    },
+    {
+      "verdict": "PASS",
+      "ttft_ms": 879.532247,
+      "decode_tok_s": 58.85592140464786,
+      "total_ms": 3037.376482,
+      "prompt_eval_count": 2048,
+      "emitted_tokens": 128,
+      "engine_prompt_ms": 847.566,
+      "engine_predicted_ms": 2157.525,
+      "failure_reason": null
+    },
+    {
+      "verdict": "PASS",
+      "ttft_ms": 886.41044,
+      "decode_tok_s": 58.57554448583744,
+      "total_ms": 3054.605933,
+      "prompt_eval_count": 2048,
+      "emitted_tokens": 128,
+      "engine_prompt_ms": 845.058,
+      "engine_predicted_ms": 2168.188,
+      "failure_reason": null
+    }
+  ],
+  "gpu_peak_mib": 22843,
+  "host_rss_kib": 12233640,
+  "blocker_issue": null,
+  "raw_log_sha256": "4b92276eb9f614be64f04ba89847586d64e62d932a4940a58479657b2e397b1b"
+}

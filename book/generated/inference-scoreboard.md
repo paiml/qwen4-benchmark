@@ -2,4 +2,11 @@
 
 | Engine | Quant | Cache State | Cell `(P, D, Ctx)` | Verdict | TTFT Med (ms) | Decode Med (tok/s) | Decode Min/Max | CV (%) | GPU Peak (MiB) |
 |---|---|---|---|---|---:|---:|---|---:|---:|
-| _Pending PR-5 (`Q4BM-005`)_ | — | — | — | `UNSUPPORTED` | — | — | — | — | — |
+| `llama-server 0a59041a37` | `UD-Q4_K_M` | `server_resident` | `c512` (512, 128, 8192) | `PASS` | 274.6 | 58.44 | 57.99 / 59.20 | 0.77 | 22843 |
+| `llama-server 0a59041a37` | `UD-Q4_K_M` | `server_resident` | `c2048` (2048, 128, 8192) | `PASS` | 886.4 | 58.58 | 57.99 / 58.86 | 0.58 | 22843 |
+| `llama-server 0a59041a37` | `UD-Q4_K_M` | `server_resident` | `c8192` (8192, 128, 16384) | `PASS` | 3165.7 | 58.30 | 57.27 / 58.74 | 0.98 | 22843 |
+| `llama-server 0a59041a37` | `Q8_0` | `server_resident` | `c512` (512, 128, 8192) | `PASS` | 311.8 | 54.50 | 54.22 / 55.07 | 0.61 | 36233 |
+| `llama-server 0a59041a37` | `Q8_0` | `server_resident` | `c2048` (2048, 128, 8192) | `PASS` | 1029.4 | 52.97 | 52.01 / 53.51 | 1.10 | 36233 |
+| `llama-server 0a59041a37` | `Q8_0` | `server_resident` | `c8192` (8192, 128, 16384) | `PASS` | 3556.2 | 53.09 | 51.93 / 53.54 | 1.20 | 36233 |
+| `ollama 0.40.24` | `UD-Q4_K_M` | `server_resident` | `c512` (512, 128, 8192) | `UNSUPPORTED` | — | — | — | — | — |
+| `aprender apr-0.80.0` | `UD-Q4_K_M` | `server_resident` | `c512` (512, 128, 8192) | `REFUSED` | — | — | — | — | — |
