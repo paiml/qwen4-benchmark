@@ -42,7 +42,7 @@ roadmap:
       - "qwen4-bench render --check deterministically re-derives Markdown tables from raw logs"
   - id: Q4BM-005
     title: "PR-5: Execute interleaved 5+1 inference matrix on gx10-a5b5 with raw logs and SHA256SUMS"
-    status: inprogress
+    status: completed
     priority: high
     tags: [benchmark, inference, gx10]
     acceptance_criteria:
@@ -52,7 +52,7 @@ roadmap:
       - "qwen4-bench render --check passes in CI"
   - id: Q4BM-006
     title: "PR-6: QLoRA lane (ref/unsloth uv or executed UNSUPPORTED) + mdBook scoreboard + Pages 200"
-    status: planned
+    status: completed
     priority: high
     tags: [qlora, mdbook, pages]
     acceptance_criteria:

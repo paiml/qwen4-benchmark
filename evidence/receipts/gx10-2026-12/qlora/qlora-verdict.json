@@ -1,0 +1,10 @@
+{
+  "ticket": "Q4BM-006",
+  "host_key": "gx10-gb10-128g",
+  "lane": "qlora_r16",
+  "engine": "PyTorch/Unsloth (ref/unsloth)",
+  "verdict": "UNSUPPORTED",
+  "phase0_receipt": "evidence/receipts/phase0/qlora-uv-probe.json",
+  "phase0_receipt_sha256": "20a6f3bd83a61bbd1388084cfde94f3a7aada978fd5b10266d90831e818e62b5",
+  "reason": "Executed Phase 0(d) probe confirmed Qwen4-35B-A3B safetensors weights are absent from gx10-gb10-128g and no aarch64 CUDA torch/bitsandbytes/transformers qwen4exp environment is staged. Deferred per P0-8 until safetensors and qwen4exp transformers support are available."
+}
