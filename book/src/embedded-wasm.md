@@ -12,6 +12,8 @@ with minimal binary footprint and bounded WASM linear memory.
 | `agy/wasm32-simd128-quant-kernels` | `Q4_K×Q8_K` + `Q8_0×Q8_0` SIMD128 | Uses `i32x4_dot_i16x8` + pairwise widening reductions; `2.34x` (`Q4_K×Q8_K`), `2.71x` (`bsums`), `6.96x` (`Q8_0` LM head, bit-identical) |
 | `agy/wasm32-simd128-q6k-q4k-f32` | `Q6_K×f32` + `Q4_K×f32` SIMD128 | Vectorized 6-bit/4-bit nibble unpack + `f32x4` accumulation; `4.32x` (`Q6_K`), `3.10x` (`Q4_K×f32`), `3.56x` E2E prefill, `3.53x` E2E decode |
 | `agy/wasm32-simd128-qwen4-gdn` | Qwen4 GDN recurrent step SIMD128 | 2-pass row-fused, zero-allocation `f32x4` state update + readout (`S = exp(g) * S + beta * (v - S^T k) * k^T`, `o = S^T q * scale`); `4.25x` speedup on exact Qwen4-35B-A3B head geometry (`nk=16, dk=128, nv=32, dv=128`) |
+| `agy/wasm32-simd128-qwen4-hc-attn` | Qwen4 HC & QSA attention SIMD128 | 2×`f32x4` unrolled `dot_f32_fast` / `axpy_f32_fast` / `weighted_sum_rows_fast`; `1.14x` bit-identical on 40-layer Qwen4 HC (`S=4, D=2048`) + QSA `attend_head` |
+| `agy/wasm32-simd128-act-quant-norm` | Activation quant, `bsums`, zero-alloc `RMSNorm` | `f32x4_abs`/`f32x4_max` + `i8x16_narrow_i16x8` + pairwise `bsums` + zero-alloc `f32x4` `RMSNorm`; `4.40x` (`Q8_K`), `3.86x` (`Q8_0`), `5.04x` (`bsums`), `2.13x` (`RMSNorm`), all bit-identical |
 
 ## Verified Receipts
 
@@ -25,6 +27,10 @@ All raw JSON timings, binary sizes, peak linear memory counts, parity errors, an
 - [`evidence/receipts/embedded-wasm-simd128/qwen-jetson-wasm-e2e.json`](https://github.com/paiml/qwen4-benchmark/blob/main/evidence/receipts/embedded-wasm-simd128/qwen-jetson-wasm-e2e.json)
 - [`evidence/receipts/embedded-wasm-simd128/qwen4-gdn-wasm-before.json`](https://github.com/paiml/qwen4-benchmark/blob/main/evidence/receipts/embedded-wasm-simd128/qwen4-gdn-wasm-before.json)
 - [`evidence/receipts/embedded-wasm-simd128/qwen4-gdn-wasm-simd128.json`](https://github.com/paiml/qwen4-benchmark/blob/main/evidence/receipts/embedded-wasm-simd128/qwen4-gdn-wasm-simd128.json)
+- [`evidence/receipts/embedded-wasm-simd128/qwen4-hc-wasm-before.json`](https://github.com/paiml/qwen4-benchmark/blob/main/evidence/receipts/embedded-wasm-simd128/qwen4-hc-wasm-before.json)
+- [`evidence/receipts/embedded-wasm-simd128/qwen4-hc-wasm-simd128.json`](https://github.com/paiml/qwen4-benchmark/blob/main/evidence/receipts/embedded-wasm-simd128/qwen4-hc-wasm-simd128.json)
+- [`evidence/receipts/embedded-wasm-simd128/qwen-wasm-act-quant-norm-before.json`](https://github.com/paiml/qwen4-benchmark/blob/main/evidence/receipts/embedded-wasm-simd128/qwen-wasm-act-quant-norm-before.json)
+- [`evidence/receipts/embedded-wasm-simd128/qwen-wasm-act-quant-norm.json`](https://github.com/paiml/qwen4-benchmark/blob/main/evidence/receipts/embedded-wasm-simd128/qwen-wasm-act-quant-norm.json)
 
 ## Jetson On-Device Power Telemetry (`NOT_RUN`)
 

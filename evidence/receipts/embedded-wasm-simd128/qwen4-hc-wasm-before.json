@@ -1,0 +1,21 @@
+{
+  "label": "before-scalar-hc",
+  "timestamp": "2026-12-18T23:10:55.287Z",
+  "node_version": "v22.13.1",
+  "wasm_path": "artifacts/wasm_qwen4_hc_before.opt.wasm",
+  "wasm_sha256": "5de72cd14af54c89cf57d04ef5d1572bc20d1eb566a072a632ae77e2fe2da8bc",
+  "wasm_bytes_raw": 521769,
+  "wasm_bytes_gzip": 139877,
+  "peak_linear_memory_bytes": 1245184,
+  "peak_linear_memory_mb": 1.19,
+  "cold_load_ms": 3.947,
+  "hc_geometry": {
+    "num_streams": 4,
+    "hidden_dim": 2048,
+    "layers_per_token": 40,
+    "trials": 5
+  },
+  "ms_per_40_layers": 1.961,
+  "tokens_per_sec_hc_only": 510.03,
+  "checksum": 68.94792938232422
+}
