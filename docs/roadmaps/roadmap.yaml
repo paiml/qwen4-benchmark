@@ -1,0 +1,61 @@
+roadmap_version: '1.0'
+github_enabled: true
+github_repo: paiml/qwen4-benchmark
+roadmap:
+  - id: Q4BM-001
+    title: "PR-1: Repo scaffold, split CI/Pages workflows, SHA-pinned Actions, bashrs checkers"
+    status: inprogress
+    priority: high
+    tags: [scaffold, ci, pages, bashrs]
+    acceptance_criteria:
+      - "paiml/qwen4-benchmark created with topics and homepage verified via gh repo view"
+      - "Split ci.yml and deploy-pages.yml with all Actions pinned to commit SHAs and mdbook SHA-256 verified"
+      - "scripts/ci-check-receipts.sh and scripts/ci-check-claims.sh pass bashrs lint and --self-test"
+  - id: Q4BM-002
+    title: "PR-2: Phase 0 gx10-a5b5 Probe (UMA mem calibration, llama.cpp build, ollama, uv/torch, apr)"
+    status: planned
+    priority: high
+    tags: [probe, gx10, calibration]
+    acceptance_criteria:
+      - "GB10 UMA CUDA memory-meter calibration receipt committed"
+      - "llama-server, llama-bench, llama-perplexity built from llama.cpp-qwen4-0a59041a with git/diff/CMake/SHA-256 receipts"
+      - "ollama 0.40.24 2-shard probe + private ollama serve cgroup receipt"
+      - "uv aarch64 CUDA torch/bitsandbytes/transformers + safetensors probe receipt"
+      - "apr 0.80.0 executed refusal receipts citing #8079, #9099, #9100"
+  - id: Q4BM-003
+    title: "PR-3: Freeze contracts/qwen4-benchmark-v1.yaml grounded in Phase 0 + pv validate/lint"
+    status: planned
+    priority: high
+    tags: [contracts, pv]
+    acceptance_criteria:
+      - "contracts/qwen4-benchmark-v1.yaml defines closed verdict enum, 3 cache states, (prompt, decode, ctx) cells, fairness knobs, QLoRA spec"
+      - "pv validate and pv lint pass with zero errors"
+  - id: Q4BM-004
+    title: "PR-4: Pure-Rust qwen4-bench CLI + lib (100% lib cov, thin main.rs, deterministic renderer)"
+    status: planned
+    priority: high
+    tags: [rust, cli, coverage]
+    acceptance_criteria:
+      - "src/main.rs <= 25 lines delegating to src/lib.rs"
+      - "cargo llvm-cov --lib --fail-under-lines 100 passes"
+      - "cargo clippy --all-targets -- -D warnings and cargo deny check pass"
+      - "qwen4-bench render --check deterministically re-derives Markdown tables from raw logs"
+  - id: Q4BM-005
+    title: "PR-5: Execute interleaved 5+1 inference matrix on gx10-a5b5 with raw logs and SHA256SUMS"
+    status: planned
+    priority: high
+    tags: [benchmark, inference, gx10]
+    acceptance_criteria:
+      - "Host exclusivity receipt recorded before timed runs"
+      - "5 measured runs + 1 discarded warmup per cell in interleaved order"
+      - "Raw logs, full 64-char SHA-256s, CV%, min/median/max, SHA256SUMS committed"
+      - "qwen4-bench render --check passes in CI"
+  - id: Q4BM-006
+    title: "PR-6: QLoRA lane (ref/unsloth uv or executed UNSUPPORTED) + mdBook scoreboard + Pages 200"
+    status: planned
+    priority: high
+    tags: [qlora, mdbook, pages]
+    acceptance_criteria:
+      - "QLoRA lane wired via ref/unsloth uv --frozen or executed UNSUPPORTED receipt per Phase 0"
+      - "mdBook scoreboard and README.md auto-generated via {{#include}} with zero hand-typed numbers"
+      - "https://paiml.github.io/qwen4-benchmark/ returns HTTP 200 across all SUMMARY chapters"
