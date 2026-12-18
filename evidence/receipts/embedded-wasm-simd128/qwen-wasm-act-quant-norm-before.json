@@ -1,0 +1,38 @@
+{
+  "label": "before-act-quant-norm",
+  "timestamp": "2026-12-18T23:26:45.089Z",
+  "node_version": "v22.13.1",
+  "wasm_path": "artifacts/wasm_qwen_act_before.opt.wasm",
+  "wasm_sha256": "3b94e877f24d09773c555dd416517b9eb08583d61b4af1d7c2174f1a79e7c7e6",
+  "wasm_bytes_raw": 544815,
+  "wasm_bytes_gzip": 146982,
+  "peak_linear_memory_bytes": 8257536,
+  "peak_linear_memory_mb": 7.88,
+  "cold_load_ms": 2.175,
+  "shape": {
+    "dim": 2048,
+    "iters": 400,
+    "trials": 5
+  },
+  "q8k_quant": {
+    "median_ms": 4.136,
+    "checksum": -63190.62890625
+  },
+  "q8_0_quant": {
+    "median_ms": 4.119,
+    "checksum": -65590.9375
+  },
+  "precompute_bsums": {
+    "median_ms": 0.247,
+    "checksum": -194000
+  },
+  "rms_norm_into": {
+    "median_ms": 0.481,
+    "checksum": -947.3401489257812
+  },
+  "e2e_qwen_decode_16tok": {
+    "median_ms": 48.874,
+    "decode_tok_s": 327.38,
+    "last_token_id": 92
+  }
+}
