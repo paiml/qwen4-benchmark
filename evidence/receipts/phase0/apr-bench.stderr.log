@@ -1,0 +1,6 @@
+Format: GGUF
+CUDA: 1 GPU(s) detected
+Loading GGUF model...
+Bench mode: MoE detected (expert_count=256, top-k=8) — routing through forward_qwen3_moe
+Loading MoE GGUF model...
+error: Validation failed: Failed to create MoE model: Operation 'load_qwen4exp_gguf' not supported: missing required tensor per_layer_token_embd.weight

@@ -1,0 +1,84 @@
+{
+  "ticket": "Q4BM-002",
+  "phase": "phase0",
+  "probe": "apr_refusal_probes",
+  "host_key": "gx10-gb10-128g",
+  "engine": "aprender",
+  "engine_version": "apr 0.80.0 (0c936fc7e)",
+  "binary_sha256": "7c6cc229c31c82eec1ef6627d7fa8855165e72792ecbb773e3bd6645d37c99a1",
+  "probes": [
+    {
+      "name": "apr_bench_ud_q4_k_m",
+      "argv": [
+        "apr",
+        "bench",
+        "models/qwen4-35b-a3b/UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf",
+        "--max-tokens",
+        "16"
+      ],
+      "exit_code": 5,
+      "verdict": "REFUSED",
+      "stderr_log": "apr-bench.stderr.log",
+      "stderr_sha256": "6ff96b7891c4f8ab1e9bf5a65d78f230bc91b8a6586f4b1ebc113e2dff61e444",
+      "blocker_issues": [
+        "https://github.com/paiml/aprender/issues/9100",
+        "https://github.com/paiml/aprender/issues/8079"
+      ]
+    },
+    {
+      "name": "apr_eval_ud_q4_k_m",
+      "argv": [
+        "apr",
+        "eval",
+        "models/qwen4-35b-a3b/UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf"
+      ],
+      "exit_code": 5,
+      "verdict": "REFUSED",
+      "stderr_log": "apr-eval.stderr.log",
+      "stderr_sha256": "84f75ff5bfd61ffaf7eb7a5936bdb5418e75ff9b03a8f25b6e4098bc63cec0de",
+      "blocker_issues": [
+        "https://github.com/paiml/aprender/issues/9100"
+      ]
+    },
+    {
+      "name": "apr_run_ud_q4_k_m",
+      "argv": [
+        "apr",
+        "run",
+        "models/qwen4-35b-a3b/UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf",
+        "--prompt",
+        "Hello",
+        "--max-tokens",
+        "4"
+      ],
+      "exit_code": 5,
+      "verdict": "REFUSED",
+      "stderr_log": "apr-run.stderr.log",
+      "stderr_sha256": "0c6a525cdf7b215166b65ef3a58b6b6dc3d5aa1a6aeb0d6e567dcc10e98e7d44",
+      "blocker_issues": [
+        "https://github.com/paiml/aprender/issues/9099",
+        "https://github.com/paiml/aprender/issues/8079"
+      ]
+    },
+    {
+      "name": "apr_serve_run_ud_q4_k_m",
+      "argv": [
+        "timeout",
+        "120",
+        "apr",
+        "serve",
+        "run",
+        "models/qwen4-35b-a3b/UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf",
+        "--port",
+        "18089"
+      ],
+      "exit_code": 124,
+      "verdict": "TIMEOUT",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "blocker_issues": [
+        "https://github.com/paiml/aprender/issues/9100",
+        "https://github.com/paiml/aprender/issues/8079"
+      ]
+    }
+  ]
+}

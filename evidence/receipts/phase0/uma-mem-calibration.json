@@ -1,0 +1,47 @@
+{
+  "ticket": "Q4BM-002",
+  "phase": "phase0",
+  "probe": "uma_cuda_memory_calibration",
+  "host_key": "gx10-gb10-128g",
+  "hardware": {
+    "arch": "aarch64",
+    "kernel": "Linux 6.17.0-1014-nvidia",
+    "cpu_cores": 20,
+    "memory_total_kib": 125442992,
+    "gpu": "NVIDIA GB10",
+    "nvidia_driver": "590.48.01",
+    "cuda_toolkit": "13.3.73"
+  },
+  "verdict": "PASS",
+  "allocation_probe": {
+    "method": "cudaMalloc + cudaMemset(0xA5) + cudaDeviceSynchronize",
+    "allocated_bytes": 2147483648,
+    "allocated_mib": 2048
+  },
+  "cgroup_unit": "q4bm-uma-cal.scope",
+  "meters": {
+    "memcg_memory_current_bytes": 65331200,
+    "memcg_memory_peak_during_bytes": 66596864,
+    "memcg_memory_peak_after_bytes": 81293312,
+    "memcg_observes_cuda_uma": false,
+    "smaps_rollup_rss_kib": 98220,
+    "smaps_rollup_pss_anon_kib": 17768,
+    "smaps_rollup_pss_file_kib": 35757,
+    "smaps_rollup_observes_cuda_uma": false,
+    "nvidia_smi_compute_apps_used_mib": 2221,
+    "nvidia_smi_observes_cuda_uma": true,
+    "meminfo_mem_available_before_kib": 119084752,
+    "meminfo_mem_available_during_kib": 116720856,
+    "meminfo_mem_available_delta_kib": 2363896,
+    "meminfo_observes_total_uma": true
+  },
+  "contract_conclusion": {
+    "primary_gpu_memory_meter": "nvidia-smi --query-compute-apps=pid,process_name,used_memory --format=csv,noheader,nounits",
+    "secondary_host_memory_meters": [
+      "/proc/<pid>/smaps_rollup (Rss, Pss_Anon, Pss_File)",
+      "memcg memory.peak (CPU-side and page-cache only)",
+      "/proc/meminfo MemAvailable delta (total system UMA footprint)"
+    ],
+    "rationale": "On NVIDIA GB10 UMA, cudaMalloc allocations bypass both cgroup v2 memcg accounting (63.5 MiB peak for 2048 MiB CUDA alloc) and /proc/<pid>/smaps_rollup (95.9 MiB RSS), but are accurately observed by nvidia-smi compute-apps (2221 MiB = 2048 MiB buffer + ~173 MiB CUDA context) and host /proc/meminfo MemAvailable delta (2308.5 MiB)."
+  }
+}

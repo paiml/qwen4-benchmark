@@ -1,0 +1,1 @@
+error: Validation failed: Failed to parse GGUF: Operation 'load_qwen4exp_gguf' not supported: missing required tensor per_layer_token_embd.weight

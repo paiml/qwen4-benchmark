@@ -1,0 +1,23 @@
+{
+  "ticket": "Q4BM-002",
+  "phase": "phase0",
+  "probe": "qlora_uv_cuda_safetensors",
+  "host_key": "gx10-gb10-128g",
+  "verdict": "UNSUPPORTED",
+  "checks": {
+    "qwen4_safetensors_present": false,
+    "qwen4_model_dir_entries": [
+      "Q8_0",
+      "UD-Q4_K_M",
+      "oracle-0a59041a37",
+      "oracle-0a59041a37-ops"
+    ],
+    "python_version": "Python 3.12.3",
+    "uv_version": "uv 0.10.12 (aarch64-unknown-linux-gnu)",
+    "system_torch": "MISSING (ModuleNotFoundError: No module named 'torch')",
+    "system_transformers": "MISSING (ModuleNotFoundError: No module named 'transformers')",
+    "system_bitsandbytes": "MISSING (ModuleNotFoundError: No module named 'bitsandbytes')",
+    "system_unsloth": "MISSING (ModuleNotFoundError: No module named 'unsloth')"
+  },
+  "reason": "Per P0-8, Qwen4-35B-A3B safetensors weights are not staged on gx10-gb10-128g (only 2-shard GGUF quantizations Q8_0 and UD-Q4_K_M exist), and no aarch64 CUDA torch/bitsandbytes/transformers qwen4exp environment is provisioned. QLoRA lane is marked UNSUPPORTED with executed receipt until safetensors weights and qwen4exp transformers support are available."
+}

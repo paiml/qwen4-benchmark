@@ -1,0 +1,59 @@
+{
+  "ticket": "Q4BM-002",
+  "phase": "phase0",
+  "probe": "ollama_2shard_and_private_serve_cgroup",
+  "host_key": "gx10-gb10-128g",
+  "engine": "ollama",
+  "engine_version": "0.40.24",
+  "binary_sha256": "4f4889df841cca3f6fdc52b2d26a6878dd61999f5c5092aaf5c9afddb1011ac0",
+  "verdict": "UNSUPPORTED",
+  "cgroup_verification": {
+    "unit": "q4bm-ollama-dir-probe2.scope",
+    "private_serve_host": "127.0.0.1:11439",
+    "serve_pid_in_cgroup": true
+  },
+  "attempts": [
+    {
+      "name": "single_shard_modelfile",
+      "argv": [
+        "ollama",
+        "create",
+        "qwen4-probe",
+        "-f",
+        "Modelfile"
+      ],
+      "exit_code": 1,
+      "error_summary": "Error: invalid split GGUF: split GGUF \"Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf\" has 1 shards, expected 2",
+      "stderr_sha256": "56e9d01fd0cc7858a9ddad5eec8bbea8054cce18278a3df0c9d6d50e4f1d11ff"
+    },
+    {
+      "name": "directory_modelfile_2shard_create",
+      "argv": [
+        "ollama",
+        "create",
+        "qwen4-udq4km",
+        "-f",
+        "Modelfile"
+      ],
+      "exit_code": 0,
+      "imported_shard_sha256s": [
+        "d37d19099ff3c2eebc58c0bea9e0919fb4a1a4697d61e6081660762489b5f433",
+        "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4"
+      ],
+      "stderr_sha256": "0e37c4adbac36732ff8765fc53ba6d1355e5aa2cc9a144631777e6aae326b25c"
+    },
+    {
+      "name": "private_serve_api_generate",
+      "argv": [
+        "curl",
+        "-sS",
+        "http://127.0.0.1:11439/api/generate"
+      ],
+      "exit_code": 0,
+      "http_error": "llama-server process has terminated: exit status 1: error loading model: error loading model vocabulary: unknown pre-tokenizer type: 'qwen4'",
+      "response_log": "ollama-generate-error.log",
+      "response_sha256": "c0eeb46fa46490b2be56264cf5e734c2be7ff35dfd027e4c249daf37cef2c9fd"
+    }
+  ],
+  "reason": "ollama 0.40.24 imports the 2-shard Qwen4-35B-A3B GGUF when given a realpath directory Modelfile inside a private systemd-run --user --scope cgroup, but its embedded Linux/CUDA llama-server runner fails at model load with unknown pre-tokenizer type 'qwen4'."
+}

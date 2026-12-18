@@ -1,0 +1,71 @@
+{
+  "ticket": "Q4BM-002",
+  "phase": "phase0",
+  "probe": "llama_cpp_build_and_models",
+  "host_key": "gx10-gb10-128g",
+  "verdict": "PASS",
+  "source_tree": {
+    "repo_label": "llama.cpp@0a59041a37",
+    "git_commit": "0a59041a37667478c8dd35f5b37ed264455372ef",
+    "git_status_porcelain": "",
+    "git_dirty": false,
+    "git_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "cmake_cache": {
+    "CMAKE_BUILD_TYPE": "Release",
+    "GGML_CUDA": "ON",
+    "CMAKE_CUDA_ARCHITECTURES": "121a-real",
+    "CMAKE_CUDA_COMPILER": "/usr/local/cuda/bin/nvcc",
+    "LLAMA_BUILD_SERVER": "ON",
+    "LLAMA_BUILD_TOOLS": "ON",
+    "LLAMA_OPENSSL": "ON",
+    "flash_attention_kv_types": "f16-f16;q4_0-q4_0;q8_0-q8_0;bf16-bf16;f8_e4m3-f8_e4m3"
+  },
+  "binaries": {
+    "llama-server": {
+      "sha256": "d2198750e61c62bb0f6dde72405448d0f4c79243c4c9f7c3d17b1b431fcff458"
+    },
+    "llama-bench": {
+      "sha256": "b021ca0d151301963d6991ccab054906a761e2e4a6f7ba390a4686e563b86db9"
+    },
+    "llama-perplexity": {
+      "sha256": "b7013d76bd47358183e1274a9b5d5c415af5f609b13da2b7c00605489a4c02fc"
+    },
+    "llama-completion": {
+      "sha256": "e401ff5cd56a9ea95f4eb9d9efd9d7f398f438a13f11721522f1c4d0c991620f"
+    },
+    "llama-gguf-split": {
+      "sha256": "50d5c5b7c8c423ecc665e3a50bd472266c7d28ffa3636a49ed52740d24e56ae2"
+    }
+  },
+  "model_artifacts": {
+    "UD-Q4_K_M": {
+      "description": "Unsloth Dynamic 4-bit K-quant medium (2-shard GGUF) for Qwen4-35B-A3B",
+      "source_url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF",
+      "shards": [
+        {
+          "path": "models/qwen4-35b-a3b/UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf",
+          "sha256": "d37d19099ff3c2eebc58c0bea9e0919fb4a1a4697d61e6081660762489b5f433"
+        },
+        {
+          "path": "models/qwen4-35b-a3b/UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00002-of-00002.gguf",
+          "sha256": "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4"
+        }
+      ]
+    },
+    "Q8_0": {
+      "description": "8-bit quantized (2-shard GGUF) for Qwen4-35B-A3B",
+      "source_url": "https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF",
+      "shards": [
+        {
+          "path": "models/qwen4-35b-a3b/Q8_0/Qwen4-35B-A3B-Q8_0-00001-of-00002.gguf",
+          "sha256": "6c05843b3969dfe5cddd363859390cbd3c945442feee71928c03a15ac539ba04"
+        },
+        {
+          "path": "models/qwen4-35b-a3b/Q8_0/Qwen4-35B-A3B-Q8_0-00002-of-00002.gguf",
+          "sha256": "537fac733dd303202d4d13e517fd27eb0726b4e6452a45ae6540fa5db067ba0e"
+        }
+      ]
+    }
+  }
+}

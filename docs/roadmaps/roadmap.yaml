@@ -4,7 +4,7 @@ github_repo: paiml/qwen4-benchmark
 roadmap:
   - id: Q4BM-001
     title: "PR-1: Repo scaffold, split CI/Pages workflows, SHA-pinned Actions, bashrs checkers"
-    status: inprogress
+    status: completed
     priority: high
     tags: [scaffold, ci, pages, bashrs]
     acceptance_criteria:
@@ -13,7 +13,7 @@ roadmap:
       - "scripts/ci-check-receipts.sh and scripts/ci-check-claims.sh pass bashrs lint and --self-test"
   - id: Q4BM-002
     title: "PR-2: Phase 0 gx10-a5b5 Probe (UMA mem calibration, llama.cpp build, ollama, uv/torch, apr)"
-    status: planned
+    status: inprogress
     priority: high
     tags: [probe, gx10, calibration]
     acceptance_criteria:
