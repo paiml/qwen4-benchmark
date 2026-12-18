@@ -1,0 +1,19 @@
+{
+  "ticket": "Q4BM-001",
+  "receipt_type": "repo_metadata",
+  "repository": "paiml/qwen4-benchmark",
+  "visibility": "PUBLIC",
+  "homepage_url": "https://paiml.github.io/qwen4-benchmark/",
+  "description": "Reproducible head-to-head Qwen4-35B-A3B benchmark suite (aprender vs llama.cpp, ollama, PyTorch/Unsloth)",
+  "topics": [
+    "aprender",
+    "benchmark",
+    "cuda",
+    "llama-cpp",
+    "ollama",
+    "qlora",
+    "qwen4",
+    "rust"
+  ],
+  "verified_via": "gh repo view paiml/qwen4-benchmark --json nameWithOwner,description,homepageUrl,repositoryTopics,visibility"
+}

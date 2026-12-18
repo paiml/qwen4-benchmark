@@ -1,0 +1,13 @@
+[book]
+title = "Qwen4-35B-A3B Reproducible Benchmark Suite"
+authors = ["Pragmatic AI Labs"]
+language = "en"
+src = "src"
+
+[build]
+build-dir = "book"
+create-missing = false
+
+[output.html]
+git-repository-url = "https://github.com/paiml/qwen4-benchmark"
+edit-url-template = "https://github.com/paiml/qwen4-benchmark/edit/main/book/{path}"
