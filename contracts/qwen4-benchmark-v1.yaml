@@ -1,0 +1,182 @@
+metadata:
+  version: "1.0.0"
+  kind: "schema"
+  created: "2026-12-18"
+  author: "Pragmatic AI Labs"
+  description: "Frozen v1 benchmark contract for Qwen4-35B-A3B head-to-head comparison (aprender vs llama.cpp, ollama, PyTorch/Unsloth) on gx10-gb10-128g, grounded in Phase 0 calibration and toolchain probes."
+  references:
+    - "evidence/receipts/phase0/uma-mem-calibration.json"
+    - "evidence/receipts/phase0/llama-cpp-build.json"
+    - "evidence/receipts/phase0/ollama-probe.json"
+    - "evidence/receipts/phase0/qlora-uv-probe.json"
+    - "evidence/receipts/phase0/apr-refusals.json"
+
+benchmark_spec:
+  host_key: "gx10-gb10-128g"
+  model_family: "Qwen4-35B-A3B"
+  closed_verdict_enum:
+    - PASS
+    - FAIL
+    - REFUSED
+    - TIMEOUT
+    - UNSUPPORTED
+  cache_states:
+    - cold_dropped
+    - warm_page_cache
+    - server_resident
+  memory_meters:
+    primary_gpu: "nvidia-smi --query-compute-apps=pid,process_name,used_memory --format=csv,noheader,nounits"
+    secondary_host:
+      - "/proc/<pid>/smaps_rollup (Rss, Pss_Anon, Pss_File)"
+      - "cgroup v2 memory.peak (CPU-side and page cache only; misses GB10 CUDA UMA per Phase 0a)"
+      - "/proc/meminfo MemAvailable delta (total system UMA footprint)"
+  sampling_protocol:
+    warmup_runs: 1
+    measured_runs: 5
+    interleaved_engine_order: true
+    max_cv_pct: 10.0
+    client_clock: "CLOCK_MONOTONIC"
+    ttft_definition: "Client-observed latency from HTTP request dispatch to first non-empty content token chunk"
+    raw_mode: true
+    temperature: 0.0
+    early_eos_verdict: "FAIL"
+    prompt_cache_bypass: "Unique per-run nonce prefix verified by prompt_eval_count == prompt_tokens"
+  cells:
+    - id: "c512"
+      prompt_tokens: 512
+      decode_tokens: 128
+      ctx_window: 8192
+      timeout_server_resident_s: 300
+      timeout_cold_s: 600
+    - id: "c2048"
+      prompt_tokens: 2048
+      decode_tokens: 128
+      ctx_window: 8192
+      timeout_server_resident_s: 300
+      timeout_cold_s: 600
+    - id: "c8192"
+      prompt_tokens: 8192
+      decode_tokens: 128
+      ctx_window: 16384
+      timeout_server_resident_s: 420
+      timeout_cold_s: 600
+  fairness_knobs:
+    n_gpu_layers: 999
+    threads: 20
+    num_batch: 2048
+    ubatch: 512
+    flash_attention: true
+    kv_cache_dtype: "f16"
+    mmap: true
+    mlock: false
+  parity_dimension_policy:
+    llama_cpp: "REFERENCE"
+    ollama: "UNSUPPORTED"
+    aprender: "REFUSED"
+    smoke_ppl_tool: "llama-perplexity"
+  qlora_equivalence_spec:
+    phase0_gate_status: "UNSUPPORTED"
+    required_preconditions:
+      - "Qwen4-35B-A3B safetensors weights staged with full 64-char SHA-256"
+      - "uv lock on aarch64 CUDA with torch.cuda.is_available() == True"
+      - "bitsandbytes 4-bit GPU load verified"
+      - "transformers qwen4exp architecture support verified"
+    hyperparameters:
+      lora_rank: 16
+      lora_alpha: 32
+      lora_dropout: 0.0
+      target_modules: ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj", "router"]
+      optimizer: "adamw_8bit"
+      lr_schedule: "cosine"
+      learning_rate: 2.0e-4
+      micro_batch_size: 1
+      grad_accum_steps: 8
+      seq_len: 2048
+      seed: 42
+      precision: "bf16"
+      loss_masking: "assistant_only"
+      step0_loss_max_abs_diff: 0.05
+
+equations:
+  ttft_client:
+    formula: "TTFT = t_first_non_empty_token - t_request_sent"
+    domain: "t_request_sent >= 0, t_first_non_empty_token >= t_request_sent"
+    codomain: "TTFT >= 0 (milliseconds)"
+    invariants:
+      - "Measured strictly on monotonic client clock across all HTTP-streaming engines"
+      - "Engine self-reported prompt_ms is recorded only as a secondary diagnostic column"
+  decode_throughput:
+    formula: "decode_tok_s = (decode_tokens - 1) / (t_last_token - t_first_non_empty_token)"
+    domain: "decode_tokens == 128, t_last_token > t_first_non_empty_token"
+    codomain: "decode_tok_s > 0 (tokens/sec)"
+    invariants:
+      - "Early EOS (emitted_tokens < decode_tokens) MUST emit verdict FAIL and never enter averages"
+      - "Computed over 5 measured runs after 1 discarded warmup; reports min, median, max, and CV%"
+  cv_stability:
+    formula: "CV_pct = 100.0 * (stddev_sample(x_1..x_5) / mean(x_1..x_5))"
+    domain: "n == 5, x_i > 0"
+    codomain: "CV_pct >= 0"
+    invariants:
+      - "Cell fails stability gate if CV_pct > 10.0%"
+      - "Timeouts emit verdict TIMEOUT and are never silently dropped from statistics"
+  uma_memory_accounting:
+    formula: "GPU_MiB = max_t(nvidia_smi_compute_apps_used_mib(pid, t))"
+    domain: "pid in active engine process tree on NVIDIA GB10 UMA"
+    codomain: "GPU_MiB >= 0"
+    invariants:
+      - "memcg memory.peak and smaps_rollup are reported separately and never substituted for GPU_MiB on GB10 UMA"
+
+proof_obligations:
+  - id: "PO-001"
+    type: invariant
+    property: "Closed verdict enum with executed receipt backing"
+    formal: "forall cell: verdict(cell) in {PASS, FAIL, REFUSED, TIMEOUT, UNSUPPORTED} and (verdict(cell) != PASS => exists executed_receipt(argv, rc, sha256(stderr)))"
+    applies_to: all
+  - id: "PO-002"
+    type: invariant
+    property: "Host exclusivity before timed benchmark runs"
+    formal: "forall run: count(competing_compute_pids(nvidia_smi)) == 0"
+    applies_to: all
+  - id: "PO-003"
+    type: equivalence
+    property: "Token-level prompt identity across engines"
+    formal: "forall cell, run: observed_prompt_eval_count == cell.prompt_tokens and observed_decode_tokens == cell.decode_tokens"
+    applies_to: all
+  - id: "PO-004"
+    type: invariant
+    property: "Deterministic raw-log to Markdown scoreboard derivation"
+    formal: "render(raw_logs) == committed_markdown_tables"
+    applies_to: all
+
+falsification_tests:
+  - id: "FALSIFY-Q4BM-001"
+    rule: "PO-001 closed verdict enum"
+    prediction: "Any receipt containing a verdict outside PASS|FAIL|REFUSED|TIMEOUT|UNSUPPORTED or a non-PASS verdict without exit_code and 64-char sha256 is rejected"
+    if_fails: "Contract validation or renderer accepted an unverified or vacuous verdict"
+  - id: "FALSIFY-Q4BM-002"
+    rule: "PO-002 host exclusivity"
+    prediction: "Exclusivity parser rejects any nvidia-smi compute-apps snapshot with non-zero competing compute PIDs"
+    if_fails: "Timed benchmark could execute under GPU contention"
+  - id: "FALSIFY-Q4BM-003"
+    rule: "PO-003 early EOS and prompt cache detection"
+    prediction: "A run emitting fewer than decode_tokens or fewer than prompt_tokens is graded FAIL and excluded from PASS"
+    if_fails: "Truncated or cached runs would corrupt latency/throughput statistics"
+  - id: "FALSIFY-Q4BM-004"
+    rule: "PO-004 deterministic renderer"
+    prediction: "qwen4-bench render --check fails with non-zero exit when any single digit in generated Markdown tables is altered"
+    if_fails: "Hand-edited scoreboard numbers could drift from raw receipts"
+  - id: "FALSIFY-Q4BM-005"
+    rule: "UMA memory meter separation"
+    prediction: "GB10 UMA calibration receipt proves nvidia-smi compute-apps observes cudaMalloc while memcg misses it"
+    if_fails: "Memory reporting would under-report GB10 GPU allocations by >20x"
+
+qa_gate:
+  id: "F-Q4BM-001"
+  name: "Qwen4-35B-A3B Benchmark Contract Gate"
+  description: "All benchmark runs, receipts, and rendered scoreboard tables conform to contracts/qwen4-benchmark-v1.yaml"
+  checks:
+    - "pv validate contracts/qwen4-benchmark-v1.yaml"
+    - "pv lint contracts/"
+    - "./scripts/ci-check-receipts.sh"
+    - "./scripts/ci-check-claims.sh"
+  pass_criteria: "Zero contract validation errors, zero lint errors, zero receipt/claim violations"
