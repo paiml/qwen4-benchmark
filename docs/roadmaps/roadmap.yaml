@@ -59,3 +59,16 @@ roadmap:
       - "QLoRA lane wired via ref/unsloth uv --frozen or executed UNSUPPORTED receipt per Phase 0"
       - "mdBook scoreboard and README.md auto-generated via {{#include}} with zero hand-typed numbers"
       - "https://paiml.github.io/qwen4-benchmark/ returns HTTP 200 across all SUMMARY chapters"
+  - id: Q4BM-007
+    title: "PR-7: Close all 6 P0s and key P1s from post-implementation Claude Fable 5.2 adversarial review"
+    status: completed
+    priority: high
+    tags: [hardening, fable52, security, ci]
+    acceptance_criteria:
+      - "P0-A: ci.yml#gate uses if: always() and explicit needs.*.result == 'success' checks"
+      - "P0-B: render --check verifies raw_log_sha256 on disk and cross-checks llama-server runs against raw stderr logs"
+      - "P0-C: renderer re-derives verdict via grade_cell_runs, enforces runs.len()==5 and non-vacuity (>=1 PASS)"
+      - "P0-D: no silent receipt drops or missing-dir Pending fallback"
+      - "P0-E: ctx_window=16384 aligned with n_ctx_slot, exact argv + raw nvidia-smi CSVs committed, honest sequential_by_quantization"
+      - "P0-F: zero hardcoded verdicts/metrics in Rust renderer; vacuous empty-stderr apr probe removed; QLoRA derived from gx10-2026-12/qlora/qlora-verdict.json"
+      - "P1: hardened ci-check-claims.sh, ci-check-receipts.sh, deploy-pages.yml render --check, 100% lib llvm-cov"

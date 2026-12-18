@@ -472,6 +472,63 @@ pub struct InferenceCellReceipt {
     pub host_rss_kib: Option<u64>,
     pub blocker_issue: Option<String>,
     pub raw_log_sha256: Option<String>,
+    #[serde(default)]
+    pub raw_log_file: Option<String>,
+    #[serde(default)]
+    pub exit_code: Option<i32>,
+    #[serde(default)]
+    pub argv: Option<Vec<String>>,
+}
+
+/// One parsed `(prompt eval time, eval time)` task pair from a raw `llama-server` stderr log.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct LlamaTimingEntry {
+    pub prompt_ms: f64,
+    pub prompt_tokens: usize,
+    pub eval_ms: f64,
+    pub eval_tokens: usize,
+    pub eval_tps: f64,
+}
+
+fn parse_ms_and_tokens(tail: &str) -> Option<(f64, usize)> {
+    let (ms_part, rest) = tail.split_once(" ms /")?;
+    let ms = ms_part.trim().parse::<f64>().ok()?;
+    let tok_str = rest.split_whitespace().next()?;
+    let tokens = tok_str.parse::<usize>().ok()?;
+    Some((ms, tokens))
+}
+
+fn parse_tps(line: &str) -> Option<f64> {
+    let (before, _) = line.split_once(" tokens per second")?;
+    let token = before.rsplit([',', '(']).next()?.trim();
+    token.parse::<f64>().ok()
+}
+
+/// Parses all `(prompt eval time, eval time)` pairs from a raw `llama-server` stderr log (P0-B).
+#[must_use]
+pub fn parse_llama_server_timings(log: &str) -> Vec<LlamaTimingEntry> {
+    let mut entries = Vec::new();
+    let mut pending_prompt: Option<(f64, usize)> = None;
+    for line in log.lines() {
+        if let Some((_, tail)) = line.split_once("prompt eval time =") {
+            pending_prompt = parse_ms_and_tokens(tail);
+        } else if let Some((_, tail)) = line.split_once("eval time =") {
+            if let (Some((p_ms, p_tok)), Some((e_ms, e_tok)), Some(e_tps)) = (
+                pending_prompt.take(),
+                parse_ms_and_tokens(tail),
+                parse_tps(tail),
+            ) {
+                entries.push(LlamaTimingEntry {
+                    prompt_ms: p_ms,
+                    prompt_tokens: p_tok,
+                    eval_ms: e_ms,
+                    eval_tokens: e_tok,
+                    eval_tps: e_tps,
+                });
+            }
+        }
+    }
+    entries
 }
 
 /// Grades a slice of measured runs against contract thresholds (`max_cv_pct`).
@@ -500,6 +557,113 @@ pub fn grade_cell_runs(
     (verdict, ttft_stats, tps_stats)
 }
 
+fn verify_raw_log_sha256(
+    receipts_dir: &Path,
+    rel_file: &str,
+    expected_sha: &str,
+) -> Result<String, String> {
+    if !is_valid_sha256(expected_sha) {
+        return Err(format!("invalid 64-char raw_log_sha256: {expected_sha}"));
+    }
+    let full_path = receipts_dir.join(rel_file);
+    let bytes = fs::read(&full_path)
+        .map_err(|e| format!("missing raw log {}: {e}", full_path.display()))?;
+    let actual = sha256_hex(&bytes);
+    if actual != expected_sha {
+        return Err(format!(
+            "raw_log_sha256 mismatch for {rel_file}: expected {expected_sha}, got {actual}"
+        ));
+    }
+    String::from_utf8(bytes).map_err(err_str)
+}
+
+fn run_matches_log(run: &StreamObservation, entry: &LlamaTimingEntry) -> bool {
+    let p_ok = entry.prompt_tokens == run.prompt_eval_count
+        && entry.eval_tokens == run.emitted_tokens
+        && run
+            .engine_prompt_ms
+            .is_some_and(|m| (m - entry.prompt_ms).abs() <= 0.15)
+        && run
+            .engine_predicted_ms
+            .is_some_and(|m| (m - entry.eval_ms).abs() <= 0.15);
+    let tps_ok = entry.eval_tps > 0.0
+        && ((run.decode_tok_s - entry.eval_tps).abs() / entry.eval_tps) <= 0.02;
+    p_ok && tps_ok
+}
+
+fn verify_llama_runs_against_log(
+    cell: &InferenceCellReceipt,
+    log_text: &str,
+) -> Result<(), String> {
+    let entries = parse_llama_server_timings(log_text);
+    for (idx, run) in cell.runs.iter().enumerate() {
+        if !entries.iter().any(|e| run_matches_log(run, e)) {
+            return Err(format!(
+                "cell {} run {} does not match any raw llama-server log timing (possible tampering)",
+                cell.cell_id,
+                idx + 1
+            ));
+        }
+    }
+    Ok(())
+}
+
+/// Validates a cell receipt against raw logs and contract invariants (P0-B, P0-C).
+pub fn validate_and_grade_cell(
+    receipts_dir: &Path,
+    cell: &InferenceCellReceipt,
+) -> Result<(Verdict, Option<StatsSummary>, Option<StatsSummary>), String> {
+    let rel_log = cell
+        .raw_log_file
+        .as_deref()
+        .ok_or_else(|| format!("cell {} missing raw_log_file", cell.cell_id))?;
+    let expected_sha = cell
+        .raw_log_sha256
+        .as_deref()
+        .ok_or_else(|| format!("cell {} missing raw_log_sha256", cell.cell_id))?;
+    let log_text = verify_raw_log_sha256(receipts_dir, rel_log, expected_sha)?;
+
+    if cell.verdict == Verdict::Pass {
+        if cell.runs.len() != 5 {
+            return Err(format!(
+                "cell {} claims PASS with {} runs (contract requires 5)",
+                cell.cell_id,
+                cell.runs.len()
+            ));
+        }
+        let (derived, ttft, tps) = grade_cell_runs(&cell.runs, 10.0);
+        if derived != Verdict::Pass {
+            return Err(format!(
+                "cell {} claims PASS but re-derived verdict is {}",
+                cell.cell_id,
+                derived.as_str()
+            ));
+        }
+        if cell.engine == "llama-server" {
+            verify_llama_runs_against_log(cell, &log_text)?;
+        }
+        return Ok((derived, ttft, tps));
+    }
+
+    if cell.exit_code.is_none() {
+        return Err(format!(
+            "non-PASS cell {} missing executed exit_code",
+            cell.cell_id
+        ));
+    }
+    if cell
+        .blocker_issue
+        .as_deref()
+        .is_none_or(|s| s.trim().is_empty())
+    {
+        return Err(format!(
+            "non-PASS cell {} missing blocker_issue/reason",
+            cell.cell_id
+        ));
+    }
+    Ok((cell.verdict, None, None))
+}
+
 /// Deterministically renders all Markdown `{{#include}}` tables from committed raw receipts.
 pub fn render_all_tables(receipts_dir: &Path) -> Result<BTreeMap<String, String>, String> {
     let mut outputs = BTreeMap::new();
@@ -513,7 +677,7 @@ pub fn render_all_tables(receipts_dir: &Path) -> Result<BTreeMap<String, String>
     );
     outputs.insert(
         "qlora-status.md".to_string(),
-        render_qlora_table(&receipts_dir.join("phase0"))?,
+        render_qlora_table(receipts_dir)?,
     );
     Ok(outputs)
 }
@@ -522,6 +686,36 @@ fn read_json(path: &Path) -> Result<serde_json::Value, String> {
     let raw =
         fs::read_to_string(path).map_err(|e| format!("failed reading {}: {e}", path.display()))?;
     serde_json::from_str(&raw).map_err(|e| format!("invalid JSON in {}: {e}", path.display()))
+}
+
+fn derive_apr_probe_summary(apr: &serde_json::Value) -> (String, usize, String) {
+    let probes = apr["probes"].as_array().map_or(&[][..], Vec::as_slice);
+    let mut verdict = "PASS".to_string();
+    let mut issues = Vec::new();
+    for p in probes {
+        let pv = p["verdict"].as_str().unwrap_or("FAIL");
+        if pv != "PASS" && verdict == "PASS" {
+            verdict = pv.to_string();
+        }
+        if let Some(arr) = p["blocker_issues"].as_array() {
+            for url in arr.iter().filter_map(serde_json::Value::as_str) {
+                let tag = url
+                    .rsplit('/')
+                    .next()
+                    .map_or(url.to_string(), |n| format!("`#{n}`"));
+                if !issues.contains(&tag) {
+                    issues.push(tag);
+                }
+            }
+        }
+    }
+    issues.sort();
+    let issue_text = if issues.is_empty() {
+        "no blockers".to_string()
+    } else {
+        format!("citing {}", issues.join(", "))
+    };
+    (verdict, probes.len(), issue_text)
 }
 
 fn render_phase0_table(phase0_dir: &Path) -> Result<String, String> {
@@ -536,7 +730,11 @@ fn render_phase0_table(phase0_dir: &Path) -> Result<String, String> {
     md.push_str("| Probe | Target | Verdict | Key Finding |\n");
     md.push_str("|---|---|---|---|\n");
 
+    let uma_host = uma["host_key"].as_str().unwrap_or("unknown");
     let uma_v = uma["verdict"].as_str().unwrap_or("FAIL");
+    let alloc_mib = uma["allocation_probe"]["allocated_mib"]
+        .as_u64()
+        .unwrap_or(0);
     let smi_mib = uma["meters"]["nvidia_smi_compute_apps_used_mib"]
         .as_u64()
         .unwrap_or(0);
@@ -545,83 +743,116 @@ fn render_phase0_table(phase0_dir: &Path) -> Result<String, String> {
         .unwrap_or(0);
     let _ = writeln!(
         md,
-        "| Phase 0(a) UMA Calibration | `gx10-gb10-128g` | `{uma_v}` | `nvidia-smi` sees {smi_mib} MiB vs `memcg` {memcg_b} B for 2048 MiB CUDA alloc |"
+        "| Phase 0(a) UMA Calibration | `{uma_host}` | `{uma_v}` | `nvidia-smi` sees {smi_mib} MiB vs `memcg` {memcg_b} B for {alloc_mib} MiB CUDA alloc |"
     );
 
     let llama_v = llama["verdict"].as_str().unwrap_or("FAIL");
     let llama_label = llama["source_tree"]["repo_label"]
         .as_str()
         .unwrap_or("llama.cpp");
+    let dirty_str = if llama["source_tree"]["git_dirty"].as_bool() == Some(true) {
+        "Dirty tree"
+    } else {
+        "Clean tree"
+    };
+    let cuda_arch = llama["cmake_cache"]["CMAKE_CUDA_ARCHITECTURES"]
+        .as_str()
+        .unwrap_or("unknown");
+    let bin_count = llama["binaries"]
+        .as_object()
+        .map_or(0, serde_json::Map::len);
     let _ = writeln!(
         md,
-        "| Phase 0(b) `llama.cpp` Build | `{llama_label}` | `{llama_v}` | Clean tree, CUDA `sm_121a-real`, `llama-server`/`bench`/`perplexity` built |"
+        "| Phase 0(b) `llama.cpp` Build | `{llama_label}` | `{llama_v}` | {dirty_str}, CUDA `sm_{cuda_arch}`, {bin_count} binaries hashed |"
     );
 
     let ollama_v = ollama["verdict"].as_str().unwrap_or("FAIL");
     let ollama_ver = ollama["engine_version"].as_str().unwrap_or("unknown");
+    let ollama_reason = ollama["reason"].as_str().unwrap_or("unknown");
     let _ = writeln!(
         md,
-        "| Phase 0(c) `ollama` Probe | `ollama {ollama_ver}` | `{ollama_v}` | 2-shard dir import ok; Linux CUDA runner fails `unknown pre-tokenizer type: 'qwen4'` |"
+        "| Phase 0(c) `ollama` Probe | `ollama {ollama_ver}` | `{ollama_v}` | {ollama_reason} |"
     );
 
     let qlora_v = qlora["verdict"].as_str().unwrap_or("FAIL");
+    let qlora_reason = qlora["reason"].as_str().unwrap_or("unknown");
     let _ = writeln!(
         md,
-        "| Phase 0(d) QLoRA / `uv` | `PyTorch/Unsloth` | `{qlora_v}` | No Qwen4-35B-A3B safetensors staged on host; no aarch64 CUDA torch env |"
+        "| Phase 0(d) QLoRA / `uv` | `PyTorch/Unsloth` | `{qlora_v}` | {qlora_reason} |"
     );
 
     let apr_ver = apr["engine_version"].as_str().unwrap_or("unknown");
-    let apr_count = apr["probes"].as_array().map_or(0, Vec::len);
+    let (apr_v, apr_count, apr_issues) = derive_apr_probe_summary(&apr);
     let _ = writeln!(
         md,
-        "| Phase 0(e) `apr` Refusals | `{apr_ver}` | `REFUSED` | {apr_count} executed probes citing `#8079`, `#9099`, `#9100` |"
+        "| Phase 0(e) `apr` Load Probes | `{apr_ver}` | `{apr_v}` | {apr_count} executed probes {apr_issues} |"
     );
 
     Ok(md)
 }
 
-fn render_qlora_table(phase0_dir: &Path) -> Result<String, String> {
-    let qlora = read_json(&phase0_dir.join("qlora-uv-probe.json"))?;
+fn render_qlora_table(receipts_dir: &Path) -> Result<String, String> {
+    let qlora_path = receipts_dir
+        .join("gx10-2026-12")
+        .join("qlora")
+        .join("qlora-verdict.json");
+    let qlora = read_json(&qlora_path)?;
+    let p0_sha = qlora["phase0_receipt_sha256"]
+        .as_str()
+        .ok_or("qlora-verdict.json missing phase0_receipt_sha256")?;
+    let _ = verify_raw_log_sha256(receipts_dir, "phase0/qlora-uv-probe.json", p0_sha)?;
+    let engine = qlora["engine"].as_str().unwrap_or("PyTorch/Unsloth");
+    let lane = qlora["lane"].as_str().unwrap_or("qlora_r16");
     let verdict = qlora["verdict"].as_str().unwrap_or("UNSUPPORTED");
     let reason = qlora["reason"].as_str().unwrap_or("unsupported");
     let mut md = String::new();
     md.push_str("<!-- GENERATED BY qwen4-bench render — DO NOT EDIT BY HAND -->\n\n");
-    md.push_str("| Engine | Lane | Verdict | Executed Phase 0 Evidence |\n");
+    md.push_str("| Engine | Lane | Verdict | Executed Evidence |\n");
     md.push_str("|---|---|---|---|\n");
-    let _ = writeln!(
-        md,
-        "| `PyTorch/Unsloth` (`ref/unsloth`) | QLoRA `r=16` | `{verdict}` | {reason} |"
-    );
+    let _ = writeln!(md, "| `{engine}` | `{lane}` | `{verdict}` | {reason} |");
     Ok(md)
 }
 
 fn render_inference_table(receipts_dir: &Path) -> Result<String, String> {
     let inf_dir = receipts_dir.join("gx10-2026-12").join("inference");
+    if !inf_dir.is_dir() {
+        return Err(format!(
+            "inference receipts directory missing: {}",
+            inf_dir.display()
+        ));
+    }
+
     let mut md = String::new();
     md.push_str("<!-- GENERATED BY qwen4-bench render — DO NOT EDIT BY HAND -->\n\n");
     md.push_str("| Engine | Quant | Cache State | Cell `(P, D, Ctx)` | Verdict | TTFT Med (ms) | Decode Med (tok/s) | Decode Min/Max | CV (%) | GPU Peak (MiB) |\n");
     md.push_str("|---|---|---|---|---|---:|---:|---|---:|---:|\n");
 
-    if !inf_dir.is_dir() {
-        md.push_str(
-            "| _Pending PR-5 (`Q4BM-005`)_ | — | — | — | `UNSUPPORTED` | — | — | — | — | — |\n",
-        );
-        return Ok(md);
-    }
-
     let mut files: Vec<PathBuf> = fs::read_dir(&inf_dir)
         .map_err(err_str)?
         .filter_map(Result::ok)
         .map(|e| e.path())
-        .filter(|p| p.extension().and_then(|e| e.to_str()) == Some("json"))
+        .filter(|p| {
+            p.extension().and_then(|e| e.to_str()) == Some("json")
+                && p.file_name().and_then(|n| n.to_str()) != Some("host-exclusivity.json")
+        })
         .collect();
     files.sort();
+    if files.is_empty() {
+        return Err(format!(
+            "zero inference cell receipts found in {}",
+            inf_dir.display()
+        ));
+    }
 
+    let mut pass_count = 0usize;
     for path in files {
         let raw = fs::read_to_string(&path).map_err(err_str)?;
-        let Ok(cell) = serde_json::from_str::<InferenceCellReceipt>(&raw) else {
-            continue;
-        };
+        let cell: InferenceCellReceipt = serde_json::from_str(&raw)
+            .map_err(|e| format!("corrupt inference cell JSON {}: {e}", path.display()))?;
+        let (derived_verdict, ttft_opt, tps_opt) = validate_and_grade_cell(receipts_dir, &cell)?;
+        if derived_verdict == Verdict::Pass {
+            pass_count += 1;
+        }
         let cell_label = format!(
             "`{}` ({}, {}, {})",
             cell.cell_id, cell.prompt_tokens, cell.decode_tokens, cell.ctx_window
@@ -629,19 +860,14 @@ fn render_inference_table(receipts_dir: &Path) -> Result<String, String> {
         let gpu = cell
             .gpu_peak_mib
             .map_or_else(|| "—".to_string(), |m| m.to_string());
-        let (ttft_s, tps_s, minmax_s, cv_s) = if cell.verdict == Verdict::Pass {
-            let (_, ttft_opt, tps_opt) = grade_cell_runs(&cell.runs, 10.0);
-            match (ttft_opt, tps_opt) {
-                (Some(tt), Some(tp)) => (
-                    format!("{:.1}", tt.median),
-                    format!("{:.2}", tp.median),
-                    format!("{:.2} / {:.2}", tp.min, tp.max),
-                    format!("{:.2}", tp.cv_pct),
-                ),
-                _ => ("—".into(), "—".into(), "—".into(), "—".into()),
-            }
-        } else {
-            ("—".into(), "—".into(), "—".into(), "—".into())
+        let (ttft_s, tps_s, minmax_s, cv_s) = match (ttft_opt, tps_opt) {
+            (Some(tt), Some(tp)) => (
+                format!("{:.1}", tt.median),
+                format!("{:.2}", tp.median),
+                format!("{:.2} / {:.2}", tp.min, tp.max),
+                format!("{:.2}", tp.cv_pct),
+            ),
+            _ => ("—".into(), "—".into(), "—".into(), "—".into()),
         };
         let _ = writeln!(
             md,
@@ -651,7 +877,7 @@ fn render_inference_table(receipts_dir: &Path) -> Result<String, String> {
             cell.model_quant,
             cell.cache_state,
             cell_label,
-            cell.verdict.as_str(),
+            derived_verdict.as_str(),
             ttft_s,
             tps_s,
             minmax_s,
@@ -660,6 +886,9 @@ fn render_inference_table(receipts_dir: &Path) -> Result<String, String> {
         );
     }
 
+    if pass_count == 0 {
+        return Err("anti-vacuity violation: scoreboard has zero PASS cells".to_string());
+    }
     Ok(md)
 }
 
@@ -1029,46 +1258,66 @@ mod tests {
         );
     }
 
-    fn write_phase0_fixtures(phase0: &Path) {
-        fs::create_dir_all(phase0).expect("phase0");
+    fn write_full_fixtures(receipts: &Path) -> (InferenceCellReceipt, String) {
+        let phase0 = receipts.join("phase0");
+        let inf = receipts.join("gx10-2026-12").join("inference");
+        let qlora_dir = receipts.join("gx10-2026-12").join("qlora");
+        fs::create_dir_all(&phase0).expect("phase0");
+        fs::create_dir_all(&inf).expect("inf");
+        fs::create_dir_all(&qlora_dir).expect("qlora");
+
         fs::write(
             phase0.join("uma-mem-calibration.json"),
-            r#"{"verdict":"PASS","meters":{"nvidia_smi_compute_apps_used_mib":2221,"memcg_memory_peak_during_bytes":66596864}}"#,
+            r#"{"host_key":"gx10-gb10-128g","verdict":"PASS","allocation_probe":{"allocated_mib":2048},"meters":{"nvidia_smi_compute_apps_used_mib":2221,"memcg_memory_peak_during_bytes":66596864}}"#,
         )
         .expect("uma");
         fs::write(
             phase0.join("llama-cpp-build.json"),
-            r#"{"verdict":"PASS","source_tree":{"repo_label":"llama.cpp@0a59041a37"}}"#,
+            r#"{"verdict":"PASS","source_tree":{"repo_label":"llama.cpp@0a59041a37","git_dirty":false},"cmake_cache":{"CMAKE_CUDA_ARCHITECTURES":"121a-real"},"binaries":{"llama-server":{"sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"}}}"#,
         )
         .expect("llama");
         fs::write(
             phase0.join("ollama-probe.json"),
-            r#"{"verdict":"UNSUPPORTED","engine_version":"0.40.24"}"#,
+            r#"{"verdict":"UNSUPPORTED","engine_version":"0.40.24","reason":"unknown pre-tokenizer"}"#,
         )
         .expect("ollama");
-        fs::write(
-            phase0.join("qlora-uv-probe.json"),
-            r#"{"verdict":"UNSUPPORTED","reason":"no safetensors"}"#,
-        )
-        .expect("qlora");
+        let qlora_p0 = r#"{"verdict":"UNSUPPORTED","reason":"no safetensors"}"#;
+        fs::write(phase0.join("qlora-uv-probe.json"), qlora_p0).expect("qlora");
         fs::write(
             phase0.join("apr-refusals.json"),
-            r#"{"engine_version":"apr 0.80.0","probes":[{"name":"p1"}]}"#,
+            r#"{"engine_version":"apr 0.80.0","probes":[{"name":"p1","verdict":"REFUSED","blocker_issues":["https://github.com/paiml/aprender/issues/9100","https://github.com/paiml/aprender/issues/9100"]}]}"#,
         )
         .expect("apr");
-    }
 
-    #[test]
-    fn test_render_check_detects_tampering() {
-        let dir = temp_dir("render");
-        let receipts = dir.join("receipts");
-        let phase0 = receipts.join("phase0");
-        let inf = receipts.join("gx10-2026-12").join("inference");
-        let out = dir.join("generated");
-        write_phase0_fixtures(&phase0);
-        fs::create_dir_all(&inf).expect("inf");
+        let p0_sha = sha256_hex(qlora_p0.as_bytes());
+        fs::write(
+            qlora_dir.join("qlora-verdict.json"),
+            format!(
+                r#"{{"engine":"PyTorch/Unsloth","lane":"qlora_r16","verdict":"UNSUPPORTED","phase0_receipt_sha256":"{p0_sha}","reason":"no safetensors"}}"#
+            ),
+        )
+        .expect("qlora verdict");
 
-        // Render when inference dir is empty -> still succeeds
+        let llama_log = concat!(
+            "1.0 I cmn init: n_threads = 20\n",
+            "1.0 I slot print_timing: id 0 | task 0 | prompt eval time = 95.00 ms / 512 tokens (0.18 ms per token, 5389.00 tokens per second)\n",
+            "1.1 I slot print_timing: id 0 | task 0 | eval time = 2300.00 ms / 128 tokens (17.97 ms per token, 55.00 tokens per second)\n",
+            "1.2 I slot print_timing: eval time = malformed\n"
+        );
+        fs::write(inf.join("llama.stderr.log"), llama_log).expect("llama log");
+        let log_sha = sha256_hex(llama_log.as_bytes());
+
+        let one_run = StreamObservation {
+            verdict: Verdict::Pass,
+            ttft_ms: 100.0,
+            decode_tok_s: 55.0,
+            total_ms: 2400.0,
+            prompt_eval_count: 512,
+            emitted_tokens: 128,
+            engine_prompt_ms: Some(95.0),
+            engine_predicted_ms: Some(2300.0),
+            failure_reason: None,
+        };
         let pass_cell = InferenceCellReceipt {
             engine: "llama-server".into(),
             engine_version: "0a59041a37".into(),
@@ -1077,33 +1326,24 @@ mod tests {
             cell_id: "c512".into(),
             prompt_tokens: 512,
             decode_tokens: 128,
-            ctx_window: 8192,
+            ctx_window: 16384,
             verdict: Verdict::Pass,
-            runs: vec![StreamObservation {
-                verdict: Verdict::Pass,
-                ttft_ms: 100.0,
-                decode_tok_s: 55.0,
-                total_ms: 2400.0,
-                prompt_eval_count: 512,
-                emitted_tokens: 128,
-                engine_prompt_ms: Some(95.0),
-                engine_predicted_ms: Some(2300.0),
-                failure_reason: None,
-            }],
+            runs: vec![one_run; 5],
             gpu_peak_mib: Some(23000),
             host_rss_kib: Some(150_000),
             blocker_issue: None,
-            raw_log_sha256: Some(sha256_hex(b"log")),
+            raw_log_sha256: Some(log_sha.clone()),
+            raw_log_file: Some("gx10-2026-12/inference/llama.stderr.log".into()),
+            exit_code: Some(0),
+            argv: Some(vec!["llama-server".into()]),
         };
         let refused_cell = InferenceCellReceipt {
+            engine: "aprender".into(),
             verdict: Verdict::Refused,
             runs: vec![],
             gpu_peak_mib: None,
-            ..pass_cell.clone()
-        };
-        let empty_pass_cell = InferenceCellReceipt {
-            verdict: Verdict::Pass,
-            runs: vec![],
+            blocker_issue: Some("https://github.com/paiml/aprender/issues/9100".into()),
+            exit_code: Some(5),
             ..pass_cell.clone()
         };
         fs::write(
@@ -1116,12 +1356,16 @@ mod tests {
             serde_json::to_string(&refused_cell).expect("ser"),
         )
         .expect("w2");
-        fs::write(
-            inf.join("03-empty-pass.json"),
-            serde_json::to_string(&empty_pass_cell).expect("ser"),
-        )
-        .expect("w3");
-        fs::write(inf.join("04-non-cell.json"), r#"{"unrelated": true}"#).expect("w4");
+        fs::write(inf.join("host-exclusivity.json"), r#"{"verdict":"PASS"}"#).expect("excl");
+        (pass_cell, log_sha)
+    }
+
+    #[test]
+    fn test_render_check_detects_tampering() {
+        let dir = temp_dir("render");
+        let receipts = dir.join("receipts");
+        let out = dir.join("generated");
+        let _ = write_full_fixtures(&receipts);
 
         // Missing file fails --check
         assert!(write_or_check_tables(&receipts, &out, true).is_err());
@@ -1136,10 +1380,86 @@ mod tests {
         fs::write(&target, original.replace("55.00", "99.99")).expect("tamper");
         assert!(write_or_check_tables(&receipts, &out, true).is_err());
 
-        // Also cover pending inference directory path
+        let _ = fs::remove_dir_all(&dir);
+    }
+
+    #[test]
+    fn test_adversarial_p0_gates() {
+        let dir = temp_dir("adv");
+        let receipts = dir.join("receipts");
+        let (pass_cell, _) = write_full_fixtures(&receipts);
+
+        // P0-B: Forging ALL 5 runs to decode_tok_s = 99.99 (0% CV) MUST fail raw-log cross-check
+        let mut forged = pass_cell.clone();
+        for r in &mut forged.runs {
+            r.decode_tok_s = 99.99;
+        }
+        assert!(validate_and_grade_cell(&receipts, &forged).is_err());
+        let mut other_eng = pass_cell.clone();
+        other_eng.engine = "other-engine".into();
+        assert!(validate_and_grade_cell(&receipts, &other_eng).is_ok());
+
+        // P0-B: Wrong / invalid / missing raw_log_sha256 or missing raw_log_file MUST fail
+        let mut bad_sha = pass_cell.clone();
+        bad_sha.raw_log_sha256 = Some("0".repeat(64));
+        assert!(validate_and_grade_cell(&receipts, &bad_sha).is_err());
+        bad_sha.raw_log_sha256 = Some("short".into());
+        assert!(validate_and_grade_cell(&receipts, &bad_sha).is_err());
+        bad_sha.raw_log_sha256 = None;
+        assert!(validate_and_grade_cell(&receipts, &bad_sha).is_err());
+        let mut no_file = pass_cell.clone();
+        no_file.raw_log_file = Some("missing.log".into());
+        assert!(validate_and_grade_cell(&receipts, &no_file).is_err());
+        no_file.raw_log_file = None;
+        assert!(validate_and_grade_cell(&receipts, &no_file).is_err());
+
+        // P0-C: < 5 runs or high CV > 10% MUST fail
+        let mut short_runs = pass_cell.clone();
+        short_runs.runs.truncate(2);
+        assert!(validate_and_grade_cell(&receipts, &short_runs).is_err());
+        let mut high_cv = pass_cell.clone();
+        high_cv.runs[0].decode_tok_s = 10.0;
+        high_cv.runs[1].decode_tok_s = 90.0;
+        assert!(validate_and_grade_cell(&receipts, &high_cv).is_err());
+
+        // P0-C: Non-PASS cell missing exit_code or blocker_issue MUST fail
+        let mut bad_refused = pass_cell.clone();
+        bad_refused.verdict = Verdict::Refused;
+        bad_refused.exit_code = None;
+        assert!(validate_and_grade_cell(&receipts, &bad_refused).is_err());
+        bad_refused.exit_code = Some(5);
+        bad_refused.blocker_issue = None;
+        assert!(validate_and_grade_cell(&receipts, &bad_refused).is_err());
+
+        // P0-C: Non-vacuity — all-non-PASS scoreboard MUST fail
+        let inf = receipts.join("gx10-2026-12").join("inference");
+        fs::remove_file(inf.join("01-pass.json")).expect("rm pass");
+        assert!(render_inference_table(&receipts).is_err());
+
+        // P0-D: Corrupt cell JSON, empty dir, and missing dir MUST fail
+        fs::write(inf.join("03-corrupt.json"), r#"{"bad": true}"#).expect("corrupt");
+        assert!(render_inference_table(&receipts).is_err());
+        fs::remove_file(inf.join("03-corrupt.json")).expect("rm corrupt");
+        fs::remove_file(inf.join("02-refused.json")).expect("rm refused");
+        assert!(render_inference_table(&receipts).is_err());
         fs::remove_dir_all(&inf).expect("rm inf");
-        let pending_md = render_inference_table(&receipts).expect("pending");
-        assert!(pending_md.contains("Pending PR-5"));
+        assert!(render_inference_table(&receipts).is_err());
+
+        // P0-F: Derived apr verdict (PASS when all probes PASS) and dirty llama tree
+        let phase0 = receipts.join("phase0");
+        fs::write(
+            phase0.join("llama-cpp-build.json"),
+            r#"{"verdict":"PASS","source_tree":{"repo_label":"llama","git_dirty":true},"cmake_cache":{"CMAKE_CUDA_ARCHITECTURES":"121a"},"binaries":{}}"#,
+        )
+        .expect("dirty llama");
+        fs::write(
+            phase0.join("apr-refusals.json"),
+            r#"{"engine_version":"apr 0.81.0","probes":[{"name":"p1","verdict":"PASS"}]}"#,
+        )
+        .expect("apr pass");
+        let p0_md = render_phase0_table(&phase0).expect("p0");
+        assert!(p0_md.contains("Dirty tree"));
+        assert!(p0_md.contains("| `PASS` | 1 executed probes no blockers |"));
 
         let _ = fs::remove_dir_all(&dir);
     }
@@ -1149,7 +1469,7 @@ mod tests {
         let dir = temp_dir("cli");
         let receipts = dir.join("receipts");
         let out = dir.join("generated");
-        write_phase0_fixtures(&receipts.join("phase0"));
+        let _ = write_full_fixtures(&receipts);
 
         // Cover CLI subcommands
         let mut out_buf = Vec::new();

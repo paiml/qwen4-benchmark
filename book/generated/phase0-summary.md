@@ -3,7 +3,7 @@
 | Probe | Target | Verdict | Key Finding |
 |---|---|---|---|
 | Phase 0(a) UMA Calibration | `gx10-gb10-128g` | `PASS` | `nvidia-smi` sees 2221 MiB vs `memcg` 66596864 B for 2048 MiB CUDA alloc |
-| Phase 0(b) `llama.cpp` Build | `llama.cpp@0a59041a37` | `PASS` | Clean tree, CUDA `sm_121a-real`, `llama-server`/`bench`/`perplexity` built |
-| Phase 0(c) `ollama` Probe | `ollama 0.40.24` | `UNSUPPORTED` | 2-shard dir import ok; Linux CUDA runner fails `unknown pre-tokenizer type: 'qwen4'` |
-| Phase 0(d) QLoRA / `uv` | `PyTorch/Unsloth` | `UNSUPPORTED` | No Qwen4-35B-A3B safetensors staged on host; no aarch64 CUDA torch env |
-| Phase 0(e) `apr` Refusals | `apr 0.80.0 (0c936fc7e)` | `REFUSED` | 4 executed probes citing `#8079`, `#9099`, `#9100` |
+| Phase 0(b) `llama.cpp` Build | `llama.cpp@0a59041a37` | `PASS` | Clean tree, CUDA `sm_121a-real`, 5 binaries hashed |
+| Phase 0(c) `ollama` Probe | `ollama 0.40.24` | `UNSUPPORTED` | ollama 0.40.24 imports the 2-shard Qwen4-35B-A3B GGUF when given a realpath directory Modelfile inside a private systemd-run --user --scope cgroup, but its embedded Linux/CUDA llama-server runner fails at model load with unknown pre-tokenizer type 'qwen4'. |
+| Phase 0(d) QLoRA / `uv` | `PyTorch/Unsloth` | `UNSUPPORTED` | Per P0-8, Qwen4-35B-A3B safetensors weights are not staged on gx10-gb10-128g (only 2-shard GGUF quantizations Q8_0 and UD-Q4_K_M exist), and no aarch64 CUDA torch/bitsandbytes/transformers qwen4exp environment is provisioned. QLoRA lane is marked UNSUPPORTED with executed receipt until safetensors weights and qwen4exp transformers support are available. |
+| Phase 0(e) `apr` Load Probes | `apr 0.80.0 (0c936fc7e)` | `REFUSED` | 3 executed probes citing `#8079`, `#9099`, `#9100` |

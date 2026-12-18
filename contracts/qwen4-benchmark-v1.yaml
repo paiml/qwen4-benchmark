@@ -34,6 +34,7 @@ benchmark_spec:
     warmup_runs: 1
     measured_runs: 5
     interleaved_engine_order: true
+    single_runnable_engine_order: "sequential_by_quantization (when only one engine passes Phase 0)"
     max_cv_pct: 10.0
     client_clock: "CLOCK_MONOTONIC"
     ttft_definition: "Client-observed latency from HTTP request dispatch to first non-empty content token chunk"
@@ -45,13 +46,13 @@ benchmark_spec:
     - id: "c512"
       prompt_tokens: 512
       decode_tokens: 128
-      ctx_window: 8192
+      ctx_window: 16384
       timeout_server_resident_s: 300
       timeout_cold_s: 600
     - id: "c2048"
       prompt_tokens: 2048
       decode_tokens: 128
-      ctx_window: 8192
+      ctx_window: 16384
       timeout_server_resident_s: 300
       timeout_cold_s: 600
     - id: "c8192"

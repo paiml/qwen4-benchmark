@@ -45,7 +45,7 @@ jobs:
       - name: Setup Rust toolchain
         uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
         with:
-          toolchain: stable
+          toolchain: "1.93.0"
           components: rustfmt, clippy, llvm-tools-preview
 
       - name: Rust cache
@@ -107,8 +107,14 @@ jobs:
 
   gate:
     name: gate
+    if: always()
     needs: [shell-and-receipts, rust-harness, book-build]
     runs-on: ubuntu-latest
     steps:
-      - name: All required checks passed
-        run: echo "gate passed"
+      - name: Verify all required jobs succeeded (fail-closed)
+        run: |
+          set -euo pipefail
+          test "${{ needs.shell-and-receipts.result }}" = "success"
+          test "${{ needs.rust-harness.result }}" = "success"
+          test "${{ needs.book-build.result }}" = "success"
+          echo "gate passed (all 3 upstream jobs succeeded)"

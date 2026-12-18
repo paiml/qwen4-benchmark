@@ -6,11 +6,20 @@
   "cell_id": "c512",
   "prompt_tokens": 512,
   "decode_tokens": 128,
-  "ctx_window": 8192,
+  "ctx_window": 16384,
   "verdict": "UNSUPPORTED",
   "runs": [],
   "gpu_peak_mib": null,
   "host_rss_kib": null,
   "blocker_issue": "ollama 0.40.24 Linux/CUDA runner: unknown pre-tokenizer type 'qwen4' (Phase 0c)",
-  "raw_log_sha256": "c0eeb46fa46490b2be56264cf5e734c2be7ff35dfd027e4c249daf37cef2c9fd"
+  "raw_log_sha256": "c0eeb46fa46490b2be56264cf5e734c2be7ff35dfd027e4c249daf37cef2c9fd",
+  "argv": [
+    "ollama",
+    "serve",
+    "+",
+    "POST",
+    "/api/generate"
+  ],
+  "exit_code": 1,
+  "raw_log_file": "phase0/ollama-generate-error.log"
 }
