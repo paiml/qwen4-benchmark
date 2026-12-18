@@ -1,0 +1,22 @@
+{
+  "host": "gx10-gb10-128g",
+  "gpu": "NVIDIA GB10 (sm_121a)",
+  "stack": "torch 2.12.1+cu130 + bitsandbytes 0.49.2 NF4 + AdamW8bit",
+  "dims": {
+    "M": 512,
+    "N": 2048,
+    "K": 2048,
+    "R": 16,
+    "alpha": 32.0,
+    "lr": 0.0002,
+    "steps": 50
+  },
+  "elapsed_s": 0.099544,
+  "steps_per_sec": 502.29,
+  "non_pad_tok_per_sec": 257171.83,
+  "loss_initial": 1.334452,
+  "loss_final": 1.295107,
+  "peak_vram_bytes": 109711872,
+  "aprender_fused_estimated_vram_bytes": 20480000,
+  "vram_reduction_vs_bnb": 5.36
+}

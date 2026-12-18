@@ -1,0 +1,42 @@
+{
+  "gate": "F-Q4F-006 + F-Q4F-002 (Pillar 3 QLoRA on GB10 sm_121a)",
+  "verdict": "PASS",
+  "host": "gx10-gb10-128g",
+  "gpu": "NVIDIA GB10 (sm_121a)",
+  "protocol": "3x interleaved ABAB (5 warmup steps + 50 measured steps per run)",
+  "dims": { "M": 512, "N": 2048, "K": 2048, "R": 16, "alpha": 32.0, "lr": 0.0002, "steps": 50 },
+  "competitor": {
+    "stack": "torch 2.12.1+cu130 + bitsandbytes 0.49.2 NF4 + AdamW8bit",
+    "runs": [
+      { "run": 1, "elapsed_s": 0.055789, "steps_per_sec": 896.23, "non_pad_tok_per_sec": 458867.86, "loss_initial": 1.334452, "loss_final": 1.295107, "peak_vram_bytes": 109711872 },
+      { "run": 2, "elapsed_s": 0.038637, "steps_per_sec": 1294.10, "non_pad_tok_per_sec": 662578.61, "loss_initial": 1.334452, "loss_final": 1.295107, "peak_vram_bytes": 109711872 },
+      { "run": 3, "elapsed_s": 0.040543, "steps_per_sec": 1233.27, "non_pad_tok_per_sec": 631434.78, "loss_initial": 1.334452, "loss_final": 1.295107, "peak_vram_bytes": 109711872 }
+    ],
+    "median_steps_per_sec": 1233.27,
+    "max_steps_per_sec": 1294.10,
+    "peak_vram_bytes": 109711872
+  },
+  "aprender": {
+    "prs": ["#9139 (Q4-QLORA-07a)", "#9140 (Q4-QLORA-07b)"],
+    "branch": "cop-q4-qlora-07b",
+    "commit": "d8fb98f674",
+    "runs": [
+      { "run": 1, "elapsed_s": 0.024311, "steps_per_sec": 2056.68, "non_pad_tok_per_sec": 1053021.74, "loss_initial": 0.965954, "loss_final": 0.443655, "peak_vram_bytes": 37027840, "frozen_base_bit_exact": true },
+      { "run": 2, "elapsed_s": 0.023876, "steps_per_sec": 2094.15, "non_pad_tok_per_sec": 1072206.09, "loss_initial": 0.965954, "loss_final": 0.443655, "peak_vram_bytes": 37027840, "frozen_base_bit_exact": true },
+      { "run": 3, "elapsed_s": 0.025096, "steps_per_sec": 1992.35, "non_pad_tok_per_sec": 1020084.14, "loss_initial": 0.965954, "loss_final": 0.443655, "peak_vram_bytes": 37027840, "frozen_base_bit_exact": true }
+    ],
+    "min_steps_per_sec": 1992.35,
+    "median_steps_per_sec": 2056.68,
+    "cv_pct": 2.51,
+    "peak_vram_bytes": 37027840,
+    "frozen_base_bit_exact": true
+  },
+  "dominance": {
+    "min_apr_over_max_competitor": 1.540,
+    "median_apr_over_median_competitor": 1.668,
+    "vram_reduction_ratio": 2.963,
+    "meets_1_20x_strict_dominance": true,
+    "meets_cv_le_5pct": true,
+    "loss_converged": true
+  }
+}

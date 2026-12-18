@@ -1,0 +1,26 @@
+{
+  "receipt": "q4-gb10-ptx-parity-receipt",
+  "timestamp_utc": "2026-12-18T18:06:26Z",
+  "host": "gx10",
+  "gpu": "NVIDIA GB10",
+  "sm_arch": "sm_121a",
+  "cuda_toolchain": "cuda_13.3.r13.3/compiler.38244171_0",
+  "rustc_cargo": "cargo 1.93.0 (083ac5135 2025-12-15)",
+  "repo_path": "<home>/src/aprender-qwen4-verify",
+  "git_sha": "3fac3bbcc4",
+  "command": "cargo test --release -p aprender-gpu --features cuda --lib qwen4_ -- --include-ignored --nocapture",
+  "passed": 62,
+  "failed": 0,
+  "ignored": 0,
+  "duration_secs": 0.20,
+  "verified_kernels": [
+    "qwen4_fused_gdn_decode (Qwen4-35B dims)",
+    "qwen4_chunked_gdn_prefill (130 sequential steps across 3 C=64 chunks)",
+    "qwen4_moe_indirect_gemv (Q8_0 top-K SwiGLU + Down+Shared)",
+    "qwen4_moe_indirect_q4k (Q4_K top-K SwiGLU + Down+Shared)",
+    "qwen4_hc_ple (HC down/inject + up-mix + combine+PLE)",
+    "qwen4_qsa_decode (QSA QK-norm/RoPE/KV-append + GQA decode+gate over 5 tokens)",
+    "qwen4_moe_router (256-expert top-8 + tie-break)",
+    "qwen4_fused_nf4_lora"
+  ]
+}
