@@ -1,0 +1,12 @@
+{
+  "ticket": "Q4BM-005",
+  "host_key": "gx10-gb10-128g",
+  "verdict": "PASS",
+  "competing_compute_pids": 0,
+  "ud_q4_k_m_pre_check": "EXCLUSIVITY PASS: 0 competing compute PIDs",
+  "q8_0_pre_check": "EXCLUSIVITY PASS: 0 competing compute PIDs",
+  "interleaved_runs": [
+    "UD-Q4_K_M (c512, c2048, c8192)",
+    "Q8_0 (c512, c2048, c8192)"
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "engine": "llama-server",
+  "engine_version": "0a59041a37",
+  "model_quant": "UD-Q4_K_M",
+  "cache_state": "server_resident",
+  "cell_id": "c512",
+  "prompt_tokens": 512,
+  "decode_tokens": 128,
+  "ctx_window": 8192,
+  "verdict": "PASS",
+  "runs": [
+    {
+      "verdict": "PASS",
+      "ttft_ms": 281.468285,
+      "decode_tok_s": 57.99341245795618,
+      "total_ms": 2471.411319,
+      "prompt_eval_count": 512,
+      "emitted_tokens": 128,
+      "engine_prompt_ms": 251.703,
+      "engine_predicted_ms": 2189.826,
+      "failure_reason": null
+    },
+    {
+      "verdict": "PASS",
+      "ttft_ms": 274.83822499999997,
+      "decode_tok_s": 58.28629844371668,
+      "total_ms": 2453.7920999999997,
+      "prompt_eval_count": 512,
+      "emitted_tokens": 128,
+      "engine_prompt_ms": 245.819,
+      "engine_predicted_ms": 2178.728,
+      "failure_reason": null
+    },
+    {
+      "verdict": "PASS",
+      "ttft_ms": 273.509494,
+      "decode_tok_s": 58.44210478170927,
+      "total_ms": 2446.682691,
+      "prompt_eval_count": 512,
+      "emitted_tokens": 128,
+      "engine_prompt_ms": 246.885,
+      "engine_predicted_ms": 2173.189,
+      "failure_reason": null
+    },
+    {
+      "verdict": "PASS",
+      "ttft_ms": 270.97954000000004,
+      "decode_tok_s": 59.195134311349996,
+      "total_ms": 2416.4781629999998,
+      "prompt_eval_count": 512,
+      "emitted_tokens": 128,
+      "engine_prompt_ms": 243.08,
+      "engine_predicted_ms": 2145.317,
+      "failure_reason": null
+    },
+    {
+      "verdict": "PASS",
+      "ttft_ms": 274.60679300000004,
+      "decode_tok_s": 58.64717279959678,
+      "total_ms": 2440.119346,
+      "prompt_eval_count": 512,
+      "emitted_tokens": 128,
+      "engine_prompt_ms": 242.771,
+      "engine_predicted_ms": 2165.361,
+      "failure_reason": null
+    }
+  ],
+  "gpu_peak_mib": 22843,
+  "host_rss_kib": 12233640,
+  "blocker_issue": null,
+  "raw_log_sha256": "4b92276eb9f614be64f04ba89847586d64e62d932a4940a58479657b2e397b1b"
+}

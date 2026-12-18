@@ -1,0 +1,72 @@
+{
+  "engine": "llama-server",
+  "engine_version": "0a59041a37",
+  "model_quant": "UD-Q4_K_M",
+  "cache_state": "server_resident",
+  "cell_id": "c8192",
+  "prompt_tokens": 8192,
+  "decode_tokens": 128,
+  "ctx_window": 16384,
+  "verdict": "PASS",
+  "runs": [
+    {
+      "verdict": "PASS",
+      "ttft_ms": 3169.8880900000004,
+      "decode_tok_s": 58.49960334343953,
+      "total_ms": 5341.0943910000005,
+      "prompt_eval_count": 8192,
+      "emitted_tokens": 128,
+      "engine_prompt_ms": 3085.637,
+      "engine_predicted_ms": 2170.791,
+      "failure_reason": null
+    },
+    {
+      "verdict": "PASS",
+      "ttft_ms": 3165.678986,
+      "decode_tok_s": 58.29975244639762,
+      "total_ms": 5344.283119,
+      "prompt_eval_count": 8192,
+      "emitted_tokens": 128,
+      "engine_prompt_ms": 3087.213,
+      "engine_predicted_ms": 2178.542,
+      "failure_reason": null
+    },
+    {
+      "verdict": "PASS",
+      "ttft_ms": 3157.981382,
+      "decode_tok_s": 58.736871632213074,
+      "total_ms": 5320.368836,
+      "prompt_eval_count": 8192,
+      "emitted_tokens": 128,
+      "engine_prompt_ms": 3075.806,
+      "engine_predicted_ms": 2162.516,
+      "failure_reason": null
+    },
+    {
+      "verdict": "PASS",
+      "ttft_ms": 3136.81493,
+      "decode_tok_s": 57.99881474170215,
+      "total_ms": 5326.774403,
+      "prompt_eval_count": 8192,
+      "emitted_tokens": 128,
+      "engine_prompt_ms": 3052.335,
+      "engine_predicted_ms": 2189.996,
+      "failure_reason": null
+    },
+    {
+      "verdict": "PASS",
+      "ttft_ms": 3209.4550289999997,
+      "decode_tok_s": 57.26539408402676,
+      "total_ms": 5427.440027000001,
+      "prompt_eval_count": 8192,
+      "emitted_tokens": 128,
+      "engine_prompt_ms": 3122.442,
+      "engine_predicted_ms": 2217.66,
+      "failure_reason": null
+    }
+  ],
+  "gpu_peak_mib": 22843,
+  "host_rss_kib": 12233640,
+  "blocker_issue": null,
+  "raw_log_sha256": "4b92276eb9f614be64f04ba89847586d64e62d932a4940a58479657b2e397b1b"
+}
