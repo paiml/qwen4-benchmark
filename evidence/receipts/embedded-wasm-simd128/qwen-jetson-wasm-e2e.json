@@ -1,0 +1,41 @@
+{
+  "label": "after-full-simd128-e2e",
+  "timestamp": "2026-12-18T22:48:52.895Z",
+  "node_version": "v22.13.1",
+  "wasm_path": "artifacts/wasm_qwen_e2e_after.opt.wasm",
+  "wasm_sha256": "29d6ee594a1687aacc8bfa1213ff99ad68308f10e40678c5eb6c829163b4ad01",
+  "wasm_bytes_raw": 513147,
+  "wasm_bytes_gzip": 136778,
+  "peak_linear_memory_bytes": 8716288,
+  "peak_linear_memory_mb": 8.31,
+  "cold_load_ms": 2.155,
+  "parity_q4k_q8k_max_rel_err": 0.000006141131507320097,
+  "parity_q6k_q4kf32_max_rel_err": 0.00006632307486142963,
+  "q6k_simd": {
+    "median_ms": 9.274,
+    "gops": 9.0455,
+    "gb_s": 3.7101,
+    "checksum": 25384.5390625
+  },
+  "q4k_f32_simd": {
+    "median_ms": 10.849,
+    "gops": 7.7318,
+    "gb_s": 2.1746,
+    "checksum": -1822373
+  },
+  "e2e_qwen_embedded": {
+    "config": {
+      "layers": 4,
+      "hidden": 512,
+      "inter": 1536,
+      "vocab": 8192
+    },
+    "prefill_tokens": 16,
+    "prefill_ms": 47.158,
+    "prefill_tok_s": 339.28,
+    "decode_tokens": 16,
+    "decode_ms": 47.151,
+    "decode_tok_s": 339.33,
+    "last_token_id": 92
+  }
+}

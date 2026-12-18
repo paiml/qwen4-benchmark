@@ -1,0 +1,37 @@
+{
+  "label": "before-scalar-baseline",
+  "timestamp": "2026-12-18T22:34:41.067Z",
+  "node_version": "v22.13.1",
+  "wasm_path": "artifacts/wasm_qwen_bench.wasm",
+  "wasm_sha256": "a315fbe4086bdcb0cef8b3b1c1de06e7eadb79ca62d2f92b5680fccdb6ad0cf2",
+  "wasm_bytes_raw": 593431,
+  "wasm_bytes_gzip": 133126,
+  "peak_linear_memory_bytes": 3538944,
+  "peak_linear_memory_pages": 54,
+  "cold_load_ms": 2.417,
+  "parity_max_rel_err": 0,
+  "shape": {
+    "out_dim": 1024,
+    "in_dim": 1024,
+    "iters": 60,
+    "trials": 5
+  },
+  "q4k_q8k_simd": {
+    "median_ms": 23.064,
+    "gops": 5.4557,
+    "gb_s": 1.5344,
+    "checksum": 9163883
+  },
+  "q4k_q8k_bsums": {
+    "median_ms": 22.991,
+    "gops": 5.4731,
+    "gb_s": 1.5393,
+    "checksum": 9163883
+  },
+  "q8_0_matvec": {
+    "median_ms": 51.411,
+    "gops": 2.4475,
+    "gb_s": 1.3003,
+    "checksum": 1703.109619140625
+  }
+}

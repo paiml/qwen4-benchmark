@@ -1,0 +1,41 @@
+{
+  "label": "before-scalar-e2e",
+  "timestamp": "2026-12-18T22:48:23.506Z",
+  "node_version": "v22.13.1",
+  "wasm_path": "artifacts/wasm_qwen_e2e_before.opt.wasm",
+  "wasm_sha256": "4d553a7215bdfde5742c496eddbe5b6d05e7a662d8e7c9bb28c5c4044a1cba15",
+  "wasm_bytes_raw": 507557,
+  "wasm_bytes_gzip": 134432,
+  "peak_linear_memory_bytes": 8716288,
+  "peak_linear_memory_mb": 8.31,
+  "cold_load_ms": 3.084,
+  "parity_q4k_q8k_max_rel_err": 0,
+  "parity_q6k_q4kf32_max_rel_err": 0,
+  "q6k_simd": {
+    "median_ms": 40.102,
+    "gops": 2.0918,
+    "gb_s": 0.858,
+    "checksum": 25384.560546875
+  },
+  "q4k_f32_simd": {
+    "median_ms": 33.678,
+    "gops": 2.4908,
+    "gb_s": 0.7005,
+    "checksum": -1822373
+  },
+  "e2e_qwen_embedded": {
+    "config": {
+      "layers": 4,
+      "hidden": 512,
+      "inter": 1536,
+      "vocab": 8192
+    },
+    "prefill_tokens": 16,
+    "prefill_ms": 167.901,
+    "prefill_tok_s": 95.29,
+    "decode_tokens": 16,
+    "decode_ms": 166.24,
+    "decode_tok_s": 96.25,
+    "last_token_id": 92
+  }
+}
