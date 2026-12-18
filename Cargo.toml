@@ -1,0 +1,21 @@
+[package]
+name = "qwen4-bench"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85"
+license = "MIT"
+description = "Reproducible Qwen4-35B-A3B benchmark harness and deterministic scoreboard renderer"
+repository = "https://github.com/paiml/qwen4-benchmark"
+
+[dependencies]
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+sha2 = "0.10"
+
+[lints.clippy]
+all = { level = "deny", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+missing_errors_doc = "allow"
+missing_panics_doc = "allow"
+module_name_repetitions = "allow"
+cast_precision_loss = "allow"

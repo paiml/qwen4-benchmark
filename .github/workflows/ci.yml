@@ -35,6 +35,53 @@ jobs:
           ./scripts/ci-check-receipts.sh
           ./scripts/ci-check-claims.sh
 
+  rust-harness:
+    name: Rust Harness, 100% Lib Coverage & Render Check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Setup Rust toolchain
+        uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master
+        with:
+          toolchain: stable
+          components: rustfmt, clippy, llvm-tools-preview
+
+      - name: Rust cache
+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+
+      - name: Enforce thin main.rs (<= 25 lines)
+        run: |
+          set -euo pipefail
+          lines="$(wc -l < src/main.rs)"
+          if [[ "$lines" -gt 25 ]]; then
+            echo "FAIL: src/main.rs has ${lines} lines (limit 25)" >&2
+            exit 1
+          fi
+          echo "PASS: src/main.rs has ${lines} lines (<= 25)"
+
+      - name: Format, Clippy & Unit Tests
+        run: |
+          set -euo pipefail
+          cargo fmt --check
+          cargo clippy --all-targets -- -D warnings
+          cargo test
+
+      - name: Install cargo-llvm-cov and cargo-deny
+        run: |
+          set -euo pipefail
+          cargo install --locked cargo-llvm-cov cargo-deny
+
+      - name: Enforce 100% library line coverage
+        run: cargo llvm-cov --lib --fail-under-lines 100
+
+      - name: Supply-chain check (cargo deny)
+        run: cargo deny check
+
+      - name: Deterministic render --check
+        run: cargo run -- render --check
+
   book-build:
     name: mdBook Build
     runs-on: ubuntu-latest
@@ -60,9 +107,8 @@ jobs:
 
   gate:
     name: gate
-    needs: [shell-and-receipts, book-build]
+    needs: [shell-and-receipts, rust-harness, book-build]
     runs-on: ubuntu-latest
     steps:
       - name: All required checks passed
         run: echo "gate passed"
-
