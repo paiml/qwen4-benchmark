@@ -1,0 +1,33 @@
+{
+  "gate": "F-Q4F-005 (Pillar 2 apr validate & apr validate --checksum on gx10)",
+  "verdict": "PASS",
+  "host": "gx10-gb10-128g",
+  "pr": "#9135 (Q4-VERB-02c, cop-q4-verb-02c @ 9ae45bcc34)",
+  "validate_header_only": {
+    "shard": "<home>/models/qwen4-35b-a3b/UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf (23.66 GB, 911 tensors)",
+    "runs": [
+      { "run": 1, "duration_ms": 96, "wall_s": 0.13, "max_rss_kb": 53068, "validation_mode": "metadata_only", "payload_scanned": false },
+      { "run": 2, "duration_ms": 41, "wall_s": 0.04, "max_rss_kb": 53064, "validation_mode": "metadata_only", "payload_scanned": false },
+      { "run": 3, "duration_ms": 49, "wall_s": 0.05, "max_rss_kb": 52960, "validation_mode": "metadata_only", "payload_scanned": false }
+    ],
+    "median_wall_s": 0.05,
+    "median_duration_ms": 49,
+    "max_rss_mib": 51.82,
+    "meets_lt_100ms": true,
+    "meets_lt_100mib_rss": true,
+    "speedup_vs_llama_gguf_37_70s": 754.0
+  },
+  "validate_checksum_xxh64": {
+    "shard": "<home>/qwen4-oracle/models/Q8_0/Qwen4-35B-A3B-Q8_0-00003-of-00003.gguf (6,373,577,216 tensor bytes, 764 tensors)",
+    "competitor_llama_gguf_hash_mb_s": 834.24,
+    "competitor_llama_gguf_hash_wall_s": 7.64,
+    "apr_runs": [
+      { "run": 1, "cache": "cold", "elapsed_s": 4.3473, "throughput_mb_s": 1466.10, "tensor_digest_fold": "91e312f291dffbf1" },
+      { "run": 2, "cache": "warm", "elapsed_s": 0.3562, "throughput_mb_s": 17892.45, "tensor_digest_fold": "91e312f291dffbf1" },
+      { "run": 3, "cache": "warm", "elapsed_s": 0.3177, "throughput_mb_s": 20064.71, "tensor_digest_fold": "91e312f291dffbf1" }
+    ],
+    "cold_speedup_vs_llama_gguf_hash": 1.757,
+    "warm_speedup_vs_llama_gguf_hash": 24.051,
+    "meets_1_20x_cold_and_warm": true
+  }
+}

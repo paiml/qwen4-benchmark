@@ -1,0 +1,33 @@
+{
+  "ticket": "Q4-VERB-03",
+  "host": "gx10-gb10-128g",
+  "cpu": "NVIDIA Grace ARM64 (20 cores)",
+  "filesystem": "/dev/shm (tmpfs, zero NVMe / zero SMB bottleneck)",
+  "branch": "cop-q4-verb-03",
+  "commit_benchmarked": "88fbc5c616",
+  "competitor_binary": "<home>/llama.cpp/build/bin/llama-quantize",
+  "competitor_commit": "0a59041a37",
+  "benchmark_model": "<home>/models/Qwen3-0.6B-BF16.gguf",
+  "input_bytes": 1198182848,
+  "protocol": "3x interleaved ABAB on /dev/shm (apr convert --quantize q4k vs llama-quantize Q4_K_M 16)",
+  "apr_runs_sec": [1.9312, 2.0289, 1.4914],
+  "apr_runs_mb_per_s": [620.44, 590.57, 803.38],
+  "apr_min_mb_per_s": 590.57,
+  "apr_median_mb_per_s": 620.44,
+  "apr_max_mb_per_s": 803.38,
+  "competitor_runs_sec": [35.2145, 10.9109, 3.9617],
+  "competitor_runs_mb_per_s": [34.03, 109.82, 302.44],
+  "competitor_isolated_best_sec": 3.26,
+  "competitor_isolated_best_mb_per_s": 367.54,
+  "strict_dominance_min_apr_over_max_competitor_interleaved": 1.953,
+  "strict_dominance_min_apr_over_isolated_best_competitor": 1.607,
+  "median_speedup_vs_isolated_best": 1.688,
+  "gate_target": 1.20,
+  "verdict": "PASS (>= 1.20x strict dominance on gx10)",
+  "optimizations": [
+    "1-pass direct APR v2 writer (eliminates tempfile double-write & finalize copy)",
+    "64-superblock batched Rayon direct Q8_0/F16/BF16 -> Q4_K (64x fewer heap allocs)",
+    "64 MiB bounded-slab Rayon direct Q8_0/F16/BF16 -> F32 LE stream writer",
+    "Zero-alloc parallel Q8_0 synth_lm_head zero-check"
+  ]
+}

@@ -5,3 +5,11 @@ Per contract `contracts/qwen4-benchmark-v1.yaml` and P0-8, the QLoRA training la
 ## Generated QLoRA Status Table
 
 {{#include ../generated/qlora-status.md}}
+
+## Committed `gx10-gb10-128g` Layer-Level QLoRA Receipts
+
+Interleaved ABAB Tensor Core NF4 + LoRA layer receipts (full-model Qwen4-35B-A3B end-to-end training lane remains gated on Pillar 1 / safetensors staging):
+
+- Competitor baseline (`PyTorch + PEFT + bitsandbytes`): `evidence/receipts/gx10-qwen4-20pct-faster/q4-qlora-competitor-baseline-gx10.json` (`c381cb05cc57b6b0a97425d96bc7576a2578fc6c7213a882c574779dd55ccb92`)
+- Interleaved head-to-head (`Qwen4QloraTensorCoreLayer` vs `bitsandbytes`): `evidence/receipts/gx10-qwen4-20pct-faster/q4-qlora-head2head-v2-gx10.json` (`f2fa0e0d9d9934bfb78b7168e11cc9188594fa4c81a2ebf24b5ea11e3fa92e8e`)
+- GB10 `sm_121a` PTX parity receipt: `evidence/receipts/gx10-qwen4-20pct-faster/q4-gb10-ptx-parity-receipt.json` (`8b063c3e19c99b045d69142e3fc348facfea6833fce296997c634bdb3117e2df`)

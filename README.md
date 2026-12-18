@@ -5,6 +5,7 @@ Reproducible head-to-head **Qwen4-35B-A3B** benchmark suite comparing **`aprende
 - **Live Scoreboard Book**: <https://paiml.github.io/qwen4-benchmark/>
 - **Frozen Contract**: [`contracts/qwen4-benchmark-v1.yaml`](contracts/qwen4-benchmark-v1.yaml)
 - **Generated Scoreboard Tables**: [`book/generated/inference-scoreboard.md`](book/generated/inference-scoreboard.md), [`book/generated/phase0-summary.md`](book/generated/phase0-summary.md), [`book/generated/qlora-status.md`](book/generated/qlora-status.md)
+- **Live `gx10-gb10-128g` Pillar 2 (CLI Verbs) & Pillar 3 (QLoRA) Receipts**: [`evidence/receipts/gx10-qwen4-20pct-faster/SHA256SUMS`](evidence/receipts/gx10-qwen4-20pct-faster/SHA256SUMS) (`apr inspect`, `apr tensors`, `apr validate`, `apr validate --checksum`, `apr convert --quantize q4k`, GB10 PTX parity, and interleaved Tensor Core QLoRA vs `PyTorch + bitsandbytes`; Pillar 1 full-model inference + `apr eval` / `apr bench` are in progress on GB10).
 - **Provenance Notice**: All receipts under `evidence/receipts/` are **host-captured** on `gx10-gb10-128g` (unauthenticated unless cryptographically signed). Every published metric table is deterministically re-derived from committed raw logs in CI via `qwen4-bench render --check`; zero hand-typed benchmark numbers are permitted in prose.
 
 ## Quality & Reproducibility Gates

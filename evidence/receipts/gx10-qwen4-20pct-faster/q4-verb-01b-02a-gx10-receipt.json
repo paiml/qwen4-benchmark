@@ -1,0 +1,37 @@
+{
+  "receipt_id": "Q4-VERB-01b-02a-GX10-LIVE",
+  "timestamp_utc": "2026-12-18T17:04:40Z",
+  "host": "gx10-gb10-128g",
+  "aprender_commit": "origin/main (includes #9111, #9119, #9123)",
+  "apr_binary": "<home>/src/aprender-qwen4-verify/target/release/apr",
+  "competitor_baseline": {
+    "llama_gguf": {
+      "binary": "<home>/llama.cpp/build/bin/llama-gguf",
+      "wall_s": 37.70,
+      "max_rss_mib": 22589.68
+    },
+    "llama_gguf_hash_xxh64": {
+      "binary": "<home>/llama.cpp/build/bin/llama-gguf-hash",
+      "throughput_mb_s": 834.24
+    }
+  },
+  "results": {
+    "UD-Q4_K_M_shard1_23_66GB": {
+      "inspect": { "wall_s": 0.10, "max_rss_mib": 54.16, "exit_code": 0, "tensor_count": 911, "speedup_vs_llama_gguf": 377.0, "verdict": "PASS" },
+      "tensors": { "wall_s": 0.05, "max_rss_mib": 53.88, "exit_code": 0, "tensor_count": 911, "speedup_vs_llama_gguf": 754.0, "verdict": "PASS (< 100 ms, < 100 MiB)" }
+    },
+    "UD-Q4_K_M_shard2_PLE_20_48B_elems": {
+      "inspect": { "wall_s": 0.04, "max_rss_mib": 18.50, "exit_code": 0, "tensor_count": 1, "verdict": "PASS (< 100 ms, < 100 MiB, PLE accepted!)" },
+      "tensors": { "wall_s": 0.00, "max_rss_mib": 17.76, "exit_code": 0, "tensor_count": 1, "verdict": "PASS (< 10 ms, < 100 MiB, PLE accepted!)" }
+    },
+    "Q8_0_shard1_38_23GB": {
+      "inspect": { "wall_s": 0.11, "max_rss_mib": 54.11, "exit_code": 0, "tensor_count": 911, "verdict": "PASS" },
+      "tensors": { "wall_s": 0.05, "max_rss_mib": 53.86, "exit_code": 0, "tensor_count": 911, "verdict": "PASS (< 100 ms, < 100 MiB)" }
+    },
+    "Q8_0_shard2_PLE_20_48B_elems": {
+      "inspect": { "wall_s": 0.04, "max_rss_mib": 18.50, "exit_code": 0, "tensor_count": 1, "verdict": "PASS (< 100 ms, < 100 MiB, PLE accepted!)" },
+      "tensors": { "wall_s": 0.00, "max_rss_mib": 17.76, "exit_code": 0, "tensor_count": 1, "verdict": "PASS (< 10 ms, < 100 MiB, PLE accepted!)" }
+    }
+  },
+  "live_finding_validate_cli": "apr validate CLI took >97s on 23.66 GB SMB shard 1 because apr-cli/src/commands/validate.rs has its own GGUF validation path that does not yet call RosettaStone::validate_gguf_metadata_only or hash_gguf_tensors_xxh64 (from #9119). Follow-up wiring PR Q4-VERB-02c (<= 50 lines) will wire apr validate directly to RosettaStone::validate + hash_gguf_tensors_xxh64."
+}
