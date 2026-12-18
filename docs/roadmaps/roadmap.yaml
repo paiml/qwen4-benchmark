@@ -13,7 +13,7 @@ roadmap:
       - "scripts/ci-check-receipts.sh and scripts/ci-check-claims.sh pass bashrs lint and --self-test"
   - id: Q4BM-002
     title: "PR-2: Phase 0 gx10-a5b5 Probe (UMA mem calibration, llama.cpp build, ollama, uv/torch, apr)"
-    status: inprogress
+    status: completed
     priority: high
     tags: [probe, gx10, calibration]
     acceptance_criteria:
@@ -24,7 +24,7 @@ roadmap:
       - "apr 0.80.0 executed refusal receipts citing #8079, #9099, #9100"
   - id: Q4BM-003
     title: "PR-3: Freeze contracts/qwen4-benchmark-v1.yaml grounded in Phase 0 + pv validate/lint"
-    status: planned
+    status: inprogress
     priority: high
     tags: [contracts, pv]
     acceptance_criteria:
