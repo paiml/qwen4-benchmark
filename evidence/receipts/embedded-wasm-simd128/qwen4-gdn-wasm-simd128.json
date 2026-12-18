@@ -1,0 +1,25 @@
+{
+  "label": "after-wasm-simd128-fused-gdn",
+  "timestamp": "2026-12-18T23:01:03.969Z",
+  "node_version": "v22.13.1",
+  "wasm_path": "artifacts/wasm_qwen4_gdn_after.opt.wasm",
+  "wasm_sha256": "997bd77cf30b3dc928202a7c89a682aa83e67657be13dd833e7ea030c51ccf87",
+  "wasm_bytes_raw": 512827,
+  "wasm_bytes_gzip": 136382,
+  "peak_linear_memory_bytes": 3342336,
+  "peak_linear_memory_mb": 3.19,
+  "cold_load_ms": 2.037,
+  "gdn_geometry": {
+    "nk": 16,
+    "dk": 128,
+    "nv": 32,
+    "dv": 128,
+    "steps": 20,
+    "trials": 5
+  },
+  "ms_per_step": 0.1413,
+  "steps_per_sec": 7075.42,
+  "gops": 25.9669,
+  "effective_gb_s": 29.6765,
+  "checksum": -0.005566716659814119
+}

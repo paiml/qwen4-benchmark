@@ -1,0 +1,25 @@
+{
+  "label": "before-scalar-4pass-gdn",
+  "timestamp": "2026-12-18T22:59:59.187Z",
+  "node_version": "v22.13.1",
+  "wasm_path": "artifacts/wasm_qwen4_gdn_before.opt.wasm",
+  "wasm_sha256": "a3fe488792af62e10bda2266f45b9c92360a3429229fda714becef38388cc711",
+  "wasm_bytes_raw": 512679,
+  "wasm_bytes_gzip": 136347,
+  "peak_linear_memory_bytes": 3342336,
+  "peak_linear_memory_mb": 3.19,
+  "cold_load_ms": 2.13,
+  "gdn_geometry": {
+    "nk": 16,
+    "dk": 128,
+    "nv": 32,
+    "dv": 128,
+    "steps": 20,
+    "trials": 5
+  },
+  "ms_per_step": 0.5999,
+  "steps_per_sec": 1666.91,
+  "gops": 6.1176,
+  "effective_gb_s": 6.9915,
+  "checksum": -0.0055667380802333355
+}

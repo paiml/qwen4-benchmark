@@ -10,11 +10,14 @@ executed on Node.js v22.13.1 (V8 WASM SIMD128).
   - `agy/wasm32-serve-minimal-build` (`42ed30a280`) — enables minimal `wasm32-unknown-unknown` build
   - `agy/wasm32-simd128-quant-kernels` (`30f02716e9`) — WASM SIMD128 `Q4_K×Q8_K` (with & without precomputed `bsums`) and `Q8_0×Q8_0` (LM head)
   - `agy/wasm32-simd128-q6k-q4k-f32` (`a39d7a15d0`) — WASM SIMD128 `Q6_K×f32` (`v_proj`/`down_proj`/`output.weight`) and `Q4_K×f32`
+  - `agy/wasm32-simd128-qwen4-gdn` (`bda159ad9d`) — WASM SIMD128 2-pass row-fused zero-allocation Qwen4 Gated DeltaNet (GDN) recurrent head step (`4.25x` speedup on exact Qwen4-35B-A3B head geometry)
 - **Artifacts**:
   - `qwen-jetson-wasm-before.json` — scalar baseline (`Q4_K×Q8_K`, `Q4_K×Q8_K` bsums, `Q8_0×Q8_0`)
   - `qwen-jetson-wasm-final.json` — WASM SIMD128 + `wasm-opt -O3` (`2.34x`, `2.71x`, `6.96x` speedup; bit-identical `Q8_0` checksum)
   - `qwen-jetson-wasm-e2e-before.json` — scalar baseline (`Q6_K`, `Q4_K×f32`, and 4-layer embedded Qwen prefill + decode with KV cache)
   - `qwen-jetson-wasm-e2e.json` — full WASM SIMD128 + `wasm-opt -O3` (`4.32x` `Q6_K`, `3.10x` `Q4_K×f32`, `3.56x` E2E prefill, `3.53x` E2E decode; exact `last_token_id` parity)
+  - `qwen4-gdn-wasm-before.json` — 4-pass scalar Qwen4 GDN recurrent step baseline (`nk=16, dk=128, nv=32, dv=128`)
+  - `qwen4-gdn-wasm-simd128.json` — 2-pass row-fused zero-allocation WASM SIMD128 Qwen4 GDN recurrent step (`4.25x` speedup, checksum `abs_err = 2.1e-8`)
 - **Jetson on-device power telemetry (`tegrastats` / INA3221 `W`, `tok/s/W`, `J/tok`)**:
   - Status: **`NOT_RUN`** (Jetson host unreachable on LAN at capture time; zero fabricated numbers).
   - Ready-to-run zero-Python telemetry harness: `scripts/run-jetson-wasm-power.sh` (`--self-test` verified).
