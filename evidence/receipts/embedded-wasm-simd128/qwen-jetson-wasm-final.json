@@ -1,0 +1,37 @@
+{
+  "label": "after-wasm-simd128-final",
+  "timestamp": "2026-12-18T22:40:49.176Z",
+  "node_version": "v22.13.1",
+  "wasm_path": "artifacts/wasm_qwen_bench.opt.wasm",
+  "wasm_sha256": "a7462637c07fcba5b4dca3ebac825462710b949fe5df834ae3f4e71baedc69df",
+  "wasm_bytes_raw": 493377,
+  "wasm_bytes_gzip": 130600,
+  "peak_linear_memory_bytes": 3538944,
+  "peak_linear_memory_pages": 54,
+  "cold_load_ms": 2.261,
+  "parity_max_rel_err": 0.000006141131507320097,
+  "shape": {
+    "out_dim": 1024,
+    "in_dim": 1024,
+    "iters": 60,
+    "trials": 5
+  },
+  "q4k_q8k_simd": {
+    "median_ms": 9.872,
+    "gops": 12.7462,
+    "gb_s": 3.5849,
+    "checksum": 9163884
+  },
+  "q4k_q8k_bsums": {
+    "median_ms": 8.476,
+    "gops": 14.8451,
+    "gb_s": 4.1752,
+    "checksum": 9163884
+  },
+  "q8_0_matvec": {
+    "median_ms": 7.388,
+    "gops": 17.0326,
+    "gb_s": 9.0486,
+    "checksum": 1703.109619140625
+  }
+}
