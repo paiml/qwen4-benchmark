@@ -1,0 +1,32 @@
+{
+  "label": "mini-m4-decode-matvec4",
+  "timestamp": "2026-12-19T15:07:54.537Z",
+  "node_version": "v22.13.1",
+  "wasm_path": "<HOME>/wasm-bench/wasm_matvec4.opt.wasm",
+  "wasm_sha256": "b2a1d6b4260b52a6842ee16918191c1f9c0acea9725a3cb61584c2431e015a5f",
+  "wasm_bytes_raw": 807668,
+  "wasm_bytes_gzip": 211047,
+  "peak_linear_memory_bytes": 2359296,
+  "peak_linear_memory_mb": 2.25,
+  "cold_load_ms": 4.694,
+  "parity_max_abs_err": 0,
+  "q8_0_1024x1024_x40": {
+    "out_dim": 1024,
+    "in_dim": 1024,
+    "iters": 40,
+    "matvec1_ms": 3.333,
+    "matvec4_ms": 2.9,
+    "speedup_matvec4_vs_matvec1": 1.149,
+    "matvec4_gops": 28.92
+  },
+  "q4_0_1024x1024_x40": {
+    "out_dim": 1024,
+    "in_dim": 1024,
+    "iters": 40,
+    "matvec1_ms": 3.206,
+    "matvec4_ms": 2.791,
+    "speedup_matvec4_vs_matvec1": 1.149,
+    "matvec4_gops": 30.06,
+    "decode_tok_s": 14333.28
+  }
+}
