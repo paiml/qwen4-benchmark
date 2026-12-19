@@ -1,0 +1,37 @@
+{
+  "label": "wasm-simd128-after",
+  "timestamp": "2026-12-19T04:47:41.200Z",
+  "node_version": "v22.13.1",
+  "wasm_path": "artifacts/wasm_rope_swiglu_softmax_after.opt.wasm",
+  "wasm_sha256": "0c4a0dbfd7e713e68d2bf2de97a74a665cd672c3701713b18a7548f0684cdd99",
+  "wasm_bytes_raw": 580915,
+  "wasm_bytes_gzip": 155822,
+  "peak_linear_memory_bytes": 1179648,
+  "peak_linear_memory_mb": 1.13,
+  "cold_load_ms": 3.788,
+  "parity_max_abs_err": 2.384185791015625e-7,
+  "rope_half64": {
+    "half_dim": 64,
+    "iters": 100000,
+    "median_ms": 1.404,
+    "ns_per_call": 14.04,
+    "gelem_s": 9.1181,
+    "checksum": 0.6321327686309814
+  },
+  "swiglu_4096": {
+    "dim": 4096,
+    "iters": 2000,
+    "median_ms": 16.03,
+    "us_per_call": 8.01,
+    "gelem_s": 0.511,
+    "checksum": -2461.749755859375
+  },
+  "softmax_4096": {
+    "dim": 4096,
+    "iters": 2000,
+    "median_ms": 22.222,
+    "us_per_call": 11.11,
+    "gelem_s": 0.3686,
+    "checksum": 0.5157029628753662
+  }
+}
