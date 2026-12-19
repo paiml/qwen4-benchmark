@@ -112,6 +112,10 @@ All three hosts run the exact same SHA-256 `.opt.wasm` binaries on identical Nod
 - [`evidence/receipts/embedded-wasm-simd128/gx10-arm64-qk-rope-fused.json`](https://github.com/paiml/qwen4-benchmark/blob/main/evidence/receipts/embedded-wasm-simd128/gx10-arm64-qk-rope-fused.json) (`1.54x` QK-RMSNorm+RoPE, `#9229`)
 - [`evidence/receipts/embedded-wasm-simd128/qwen-wasm-qk-rope-x86.json`](https://github.com/paiml/qwen4-benchmark/blob/main/evidence/receipts/embedded-wasm-simd128/qwen-wasm-qk-rope-x86.json) (`1.41x` QK-RMSNorm+RoPE, `#9229`)
 - [`evidence/receipts/embedded-wasm-simd128/jetson-qk-rope-fused.json`](https://github.com/paiml/qwen4-benchmark/blob/main/evidence/receipts/embedded-wasm-simd128/jetson-qk-rope-fused.json) / [`jetson-qk-rope-power.json`](https://github.com/paiml/qwen4-benchmark/blob/main/evidence/receipts/embedded-wasm-simd128/jetson-qk-rope-power.json) (`1.35x` QK-RMSNorm+RoPE, live Jetson `tegrastats`, `#9229`)
+- [`evidence/receipts/embedded-wasm-simd128/mini-m4-matvec4.json`](https://github.com/paiml/qwen4-benchmark/blob/main/evidence/receipts/embedded-wasm-simd128/mini-m4-matvec4.json) (`1.15x` 4-row `Q8_0`/`Q4_0` decode GEMV, bit-identical, `#9238`)
+- [`evidence/receipts/embedded-wasm-simd128/gx10-arm64-matvec4.json`](https://github.com/paiml/qwen4-benchmark/blob/main/evidence/receipts/embedded-wasm-simd128/gx10-arm64-matvec4.json) (`1.18x` `Q8_0` / `1.13x` `Q4_0`, bit-identical, `#9238`)
+- [`evidence/receipts/embedded-wasm-simd128/qwen-wasm-matvec4-x86.json`](https://github.com/paiml/qwen4-benchmark/blob/main/evidence/receipts/embedded-wasm-simd128/qwen-wasm-matvec4-x86.json) (`1.21x` `Q4_0` / `1.16x` `Q8_0`, bit-identical, `#9238`)
+- [`evidence/receipts/embedded-wasm-simd128/jetson-matvec4.json`](https://github.com/paiml/qwen4-benchmark/blob/main/evidence/receipts/embedded-wasm-simd128/jetson-matvec4.json) / [`jetson-matvec4-power.json`](https://github.com/paiml/qwen4-benchmark/blob/main/evidence/receipts/embedded-wasm-simd128/jetson-matvec4-power.json) (`1.11x` `Q8_0` / `1.09x` `Q4_0`, live Jetson `tegrastats`, `#9238`)
 
 ## Jetson On-Device Power Telemetry (LIVE — Jetson Orin Nano Super)
 
