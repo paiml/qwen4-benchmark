@@ -1,0 +1,22 @@
+{
+  "label": "gx10-arm64-simd128-O3",
+  "timestamp": "2026-12-19T07:45:28.566Z",
+  "node_version": "v22.13.1",
+  "wasm_path": "artifacts/wasm_qwen4_e2e_simd_O3.opt.wasm",
+  "wasm_sha256": "f5220a3cdd6a42f6dfaf43da8fe8b189f5a521d220937506e7268f5d8aa5a573",
+  "wasm_bytes_raw": 628569,
+  "wasm_bytes_gzip": 170918,
+  "peak_linear_memory_bytes": 3473408,
+  "peak_linear_memory_mb": 3.31,
+  "cold_load_ms": 2.472,
+  "qwen4_token_e2e": {
+    "n_tokens": 32,
+    "vocab_size": 4096,
+    "ctx_len": 256,
+    "trials": 5,
+    "median_ms": 7.235,
+    "ms_per_tok": 0.2261,
+    "tok_s": 4422.93,
+    "token_checksum": 0
+  }
+}

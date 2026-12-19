@@ -47,6 +47,16 @@ All raw JSON timings, binary sizes, peak linear memory counts, parity errors, an
 - [`evidence/receipts/embedded-wasm-simd128/qwen4-wasm-token-e2e-O3.json`](https://github.com/paiml/qwen4-benchmark/blob/main/evidence/receipts/embedded-wasm-simd128/qwen4-wasm-token-e2e-O3.json)
 - [`evidence/receipts/embedded-wasm-simd128/qwen4-wasm-token-e2e-Oz.json`](https://github.com/paiml/qwen4-benchmark/blob/main/evidence/receipts/embedded-wasm-simd128/qwen4-wasm-token-e2e-Oz.json)
 
+### Real ARM64 Silicon (`gx10-a5b5`, NVIDIA GB10 Cortex-X925/A725, `aarch64` V8 WASM SIMD128 -> NEON)
+
+- [`evidence/receipts/embedded-wasm-simd128/gx10-arm64-qwen4-e2e-before.json`](https://github.com/paiml/qwen4-benchmark/blob/main/evidence/receipts/embedded-wasm-simd128/gx10-arm64-qwen4-e2e-before.json)
+- [`evidence/receipts/embedded-wasm-simd128/gx10-arm64-qwen4-e2e-O3.json`](https://github.com/paiml/qwen4-benchmark/blob/main/evidence/receipts/embedded-wasm-simd128/gx10-arm64-qwen4-e2e-O3.json)
+- [`evidence/receipts/embedded-wasm-simd128/gx10-arm64-qwen4-e2e-Oz.json`](https://github.com/paiml/qwen4-benchmark/blob/main/evidence/receipts/embedded-wasm-simd128/gx10-arm64-qwen4-e2e-Oz.json)
+- [`evidence/receipts/embedded-wasm-simd128/gx10-arm64-bookend-before.json`](https://github.com/paiml/qwen4-benchmark/blob/main/evidence/receipts/embedded-wasm-simd128/gx10-arm64-bookend-before.json)
+- [`evidence/receipts/embedded-wasm-simd128/gx10-arm64-bookend-after.json`](https://github.com/paiml/qwen4-benchmark/blob/main/evidence/receipts/embedded-wasm-simd128/gx10-arm64-bookend-after.json)
+- [`evidence/receipts/embedded-wasm-simd128/gx10-arm64-kv-attn-before.json`](https://github.com/paiml/qwen4-benchmark/blob/main/evidence/receipts/embedded-wasm-simd128/gx10-arm64-kv-attn-before.json)
+- [`evidence/receipts/embedded-wasm-simd128/gx10-arm64-kv-attn-after.json`](https://github.com/paiml/qwen4-benchmark/blob/main/evidence/receipts/embedded-wasm-simd128/gx10-arm64-kv-attn-after.json)
+
 ## Jetson On-Device Power Telemetry (`NOT_RUN`)
 
 Live NVIDIA Jetson power telemetry (`nvpmodel -q`, `tegrastats`, INA3221 sysfs rails)

@@ -1,0 +1,22 @@
+{
+  "label": "gx10-arm64-scalar-before",
+  "timestamp": "2026-12-19T07:45:28.451Z",
+  "node_version": "v22.13.1",
+  "wasm_path": "artifacts/wasm_qwen4_e2e_before.opt.wasm",
+  "wasm_sha256": "a2f75c7639c11bdecdea06f336e99637bada1d5fbc849c8dc2e5b1db17d02778",
+  "wasm_bytes_raw": 600755,
+  "wasm_bytes_gzip": 162949,
+  "peak_linear_memory_bytes": 3473408,
+  "peak_linear_memory_mb": 3.31,
+  "cold_load_ms": 9.368,
+  "qwen4_token_e2e": {
+    "n_tokens": 32,
+    "vocab_size": 4096,
+    "ctx_len": 256,
+    "trials": 5,
+    "median_ms": 60.458,
+    "ms_per_tok": 1.8893,
+    "tok_s": 529.29,
+    "token_checksum": 0
+  }
+}
