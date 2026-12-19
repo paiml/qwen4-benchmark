@@ -1,0 +1,33 @@
+{
+  "label": "x86-rmsnorm-q8-fused",
+  "timestamp": "2026-12-19T11:20:19.448Z",
+  "node_version": "v22.13.1",
+  "wasm_path": "wasm_rmsnorm_q8.opt.wasm",
+  "wasm_sha256": "64963199f4b686d489395913460938d019a9434439cde0afb4f4d164522ebc5f",
+  "wasm_bytes_raw": 726247,
+  "wasm_bytes_gzip": 192694,
+  "peak_linear_memory_bytes": 1179648,
+  "peak_linear_memory_mb": 1.13,
+  "cold_load_ms": 3.518,
+  "parity_max_abs_err": 0,
+  "d2048_x4000": {
+    "dim": 2048,
+    "iters": 4000,
+    "unfused_ms": 14.38,
+    "fused_ms": 7.815,
+    "batched4_ms": 7.806,
+    "speedup_fused_vs_unfused": 1.84,
+    "speedup_4tok_vs_unfused": 1.842,
+    "fused_gb_s": 9.566
+  },
+  "d4096_x2000": {
+    "dim": 4096,
+    "iters": 2000,
+    "unfused_ms": 14.481,
+    "fused_ms": 7.87,
+    "batched4_ms": 7.945,
+    "speedup_fused_vs_unfused": 1.84,
+    "speedup_4tok_vs_unfused": 1.823,
+    "fused_gb_s": 9.498
+  }
+}
