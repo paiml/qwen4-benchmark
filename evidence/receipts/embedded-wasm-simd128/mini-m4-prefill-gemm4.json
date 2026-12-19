@@ -1,0 +1,61 @@
+{
+  "label": "mini-m4-prefill-gemm4",
+  "timestamp": "2026-12-19T08:31:40.317Z",
+  "node_version": "v22.13.1",
+  "wasm_path": "wasm_prefill_gemm4.opt.wasm",
+  "wasm_sha256": "0562760775bd146821df28a552abd8c45038279e6cbce817c3ae285229794e56",
+  "wasm_bytes_raw": 651499,
+  "wasm_bytes_gzip": 179405,
+  "peak_linear_memory_bytes": 3080192,
+  "peak_linear_memory_mb": 2.94,
+  "cold_load_ms": 1.132,
+  "parity_max_abs_err": 0,
+  "q4k_pp64": {
+    "out_dim": 512,
+    "in_dim": 1024,
+    "seq_len": 64,
+    "dot1_ms": 2.715,
+    "dot4_ms": 2.789,
+    "speedup_dot4_vs_dot1": 0.973,
+    "dot1_gops": 24.715,
+    "dot4_gops": 24.058,
+    "checksum_dot1": null,
+    "checksum_dot4": null
+  },
+  "q4k_pp256": {
+    "out_dim": 512,
+    "in_dim": 1024,
+    "seq_len": 256,
+    "dot1_ms": 10.4,
+    "dot4_ms": 10.937,
+    "speedup_dot4_vs_dot1": 0.951,
+    "dot1_gops": 25.81,
+    "dot4_gops": 24.544,
+    "checksum_dot1": null,
+    "checksum_dot4": null
+  },
+  "q80_pp64": {
+    "out_dim": 512,
+    "in_dim": 1024,
+    "seq_len": 64,
+    "dot1_ms": 2.636,
+    "dot4_ms": 2.19,
+    "speedup_dot4_vs_dot1": 1.204,
+    "dot1_gops": 25.461,
+    "dot4_gops": 30.65,
+    "checksum_dot1": null,
+    "checksum_dot4": null
+  },
+  "q80_pp256": {
+    "out_dim": 512,
+    "in_dim": 1024,
+    "seq_len": 256,
+    "dot1_ms": 10.042,
+    "dot4_ms": 8.423,
+    "speedup_dot4_vs_dot1": 1.192,
+    "dot1_gops": 26.732,
+    "dot4_gops": 31.871,
+    "checksum_dot1": null,
+    "checksum_dot4": null
+  }
+}

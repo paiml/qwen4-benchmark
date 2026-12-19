@@ -1,0 +1,53 @@
+{
+  "label": "mini-m4-bookend-before",
+  "timestamp": "2026-12-19T08:31:41.635Z",
+  "node_version": "v22.13.1",
+  "wasm_path": "wasm_bookend_before.opt.wasm",
+  "wasm_sha256": "fb3d4be9011884c9382e4427ff9c47ebb3a1698134cb782558d94de598d38030",
+  "wasm_bytes_raw": 586803,
+  "wasm_bytes_gzip": 159481,
+  "peak_linear_memory_bytes": 2883584,
+  "peak_linear_memory_mb": 2.75,
+  "cold_load_ms": 1.065,
+  "parity_bit_exact_ok": true,
+  "argmax_v151936": {
+    "vocab": 151936,
+    "iters": 100,
+    "median_ms": 45.802,
+    "us_per_call": 458.02,
+    "gb_s": 1.327,
+    "checksum": 15192300
+  },
+  "argmax_v248320": {
+    "vocab": 248320,
+    "iters": 100,
+    "median_ms": 74.875,
+    "us_per_call": 748.75,
+    "gb_s": 1.327,
+    "checksum": 24830700
+  },
+  "bf16_to_f32_4096": {
+    "dim": 4096,
+    "iters": 2000,
+    "median_ms": 5.994,
+    "us_per_call": 3,
+    "gelem_s": 1.3668,
+    "checksum": 125
+  },
+  "f16_to_f32_4096": {
+    "dim": 4096,
+    "iters": 2000,
+    "median_ms": 6.403,
+    "us_per_call": 3.2,
+    "gelem_s": 1.2795,
+    "checksum": -3889.768798828125
+  },
+  "bf16_dot_4096": {
+    "dim": 4096,
+    "iters": 2000,
+    "median_ms": 28.543,
+    "us_per_call": 14.27,
+    "gops": 0.574,
+    "checksum": 24087.265625
+  }
+}

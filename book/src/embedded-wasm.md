@@ -60,6 +60,30 @@ All raw JSON timings, binary sizes, peak linear memory counts, parity errors, an
 - [`evidence/receipts/embedded-wasm-simd128/qwen-wasm-prefill-gemm4-x86.json`](https://github.com/paiml/qwen4-benchmark/blob/main/evidence/receipts/embedded-wasm-simd128/qwen-wasm-prefill-gemm4-x86.json)
 - [`evidence/receipts/embedded-wasm-simd128/gx10-arm64-prefill-gemm4.json`](https://github.com/paiml/qwen4-benchmark/blob/main/evidence/receipts/embedded-wasm-simd128/gx10-arm64-prefill-gemm4.json)
 
+### 3-Architecture Live Silicon Matrix (`x86_64` vs `ARM64 GB10` vs `Apple Silicon M4`)
+
+All three hosts run the exact same SHA-256 `.opt.wasm` binaries on identical Node.js `v22.13.1` V8 WASM SIMD128:
+
+| Workload | `x86_64` (`lambda-labs`) | `ARM64 GB10` (`gx10`, Cortex-X925) | `Apple Silicon M4` (`mini`, ARM64 NEON) |
+|---|---|---|---|
+| Full Qwen4 Token E2E (`-O3` vs scalar) | `5.18x` | `8.36x` | `4.81x` |
+| Full Qwen4 Token E2E (`-Oz` vs scalar) | `5.15x` | `3.72x` | `4.76x` |
+| Vocab `argmax` (`V=248,320`, bit-identical) | `1.65x` | `3.69x` | `12.99x` |
+| Zero-alloc `BF16` dot (`D=4096`, bit-identical) | `49.37x` | `12.69x` | `39.21x` |
+| GQA KV-Cache Attention (`c512` / `c2048`) | `3.35x` / `2.91x` | `3.28x` / `2.64x` | `3.02x` / `3.05x` |
+| 4-Token Prefill `Q8_0` (`pp256` vs SIMD128 `dot1`) | `1.217x` | `1.306x` | `1.192x` |
+
+### Apple Silicon M4 (`mini`, `arm64` V8 WASM SIMD128 -> Apple NEON)
+
+- [`evidence/receipts/embedded-wasm-simd128/mini-m4-qwen4-e2e-before.json`](https://github.com/paiml/qwen4-benchmark/blob/main/evidence/receipts/embedded-wasm-simd128/mini-m4-qwen4-e2e-before.json)
+- [`evidence/receipts/embedded-wasm-simd128/mini-m4-qwen4-e2e-O3.json`](https://github.com/paiml/qwen4-benchmark/blob/main/evidence/receipts/embedded-wasm-simd128/mini-m4-qwen4-e2e-O3.json)
+- [`evidence/receipts/embedded-wasm-simd128/mini-m4-qwen4-e2e-Oz.json`](https://github.com/paiml/qwen4-benchmark/blob/main/evidence/receipts/embedded-wasm-simd128/mini-m4-qwen4-e2e-Oz.json)
+- [`evidence/receipts/embedded-wasm-simd128/mini-m4-bookend-before.json`](https://github.com/paiml/qwen4-benchmark/blob/main/evidence/receipts/embedded-wasm-simd128/mini-m4-bookend-before.json)
+- [`evidence/receipts/embedded-wasm-simd128/mini-m4-bookend-after.json`](https://github.com/paiml/qwen4-benchmark/blob/main/evidence/receipts/embedded-wasm-simd128/mini-m4-bookend-after.json)
+- [`evidence/receipts/embedded-wasm-simd128/mini-m4-kv-attn-before.json`](https://github.com/paiml/qwen4-benchmark/blob/main/evidence/receipts/embedded-wasm-simd128/mini-m4-kv-attn-before.json)
+- [`evidence/receipts/embedded-wasm-simd128/mini-m4-kv-attn-after.json`](https://github.com/paiml/qwen4-benchmark/blob/main/evidence/receipts/embedded-wasm-simd128/mini-m4-kv-attn-after.json)
+- [`evidence/receipts/embedded-wasm-simd128/mini-m4-prefill-gemm4.json`](https://github.com/paiml/qwen4-benchmark/blob/main/evidence/receipts/embedded-wasm-simd128/mini-m4-prefill-gemm4.json)
+
 ## Jetson On-Device Power Telemetry (`NOT_RUN`)
 
 Live NVIDIA Jetson power telemetry (`nvpmodel -q`, `tegrastats`, INA3221 sysfs rails)
