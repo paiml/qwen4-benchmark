@@ -108,6 +108,10 @@ All three hosts run the exact same SHA-256 `.opt.wasm` binaries on identical Nod
 - [`evidence/receipts/embedded-wasm-simd128/qwen-wasm-swiglu-q8-x86.json`](https://github.com/paiml/qwen4-benchmark/blob/main/evidence/receipts/embedded-wasm-simd128/qwen-wasm-swiglu-q8-x86.json) (`1.28x` `Q8_K+bsums`, `#9228`)
 - [`evidence/receipts/embedded-wasm-simd128/gx10-arm64-swiglu-q8-fused.json`](https://github.com/paiml/qwen4-benchmark/blob/main/evidence/receipts/embedded-wasm-simd128/gx10-arm64-swiglu-q8-fused.json) (`1.08x` `Q8_K+bsums`, `#9228`)
 - [`evidence/receipts/embedded-wasm-simd128/jetson-swiglu-q8-fused.json`](https://github.com/paiml/qwen4-benchmark/blob/main/evidence/receipts/embedded-wasm-simd128/jetson-swiglu-q8-fused.json) / [`jetson-swiglu-q8-power.json`](https://github.com/paiml/qwen4-benchmark/blob/main/evidence/receipts/embedded-wasm-simd128/jetson-swiglu-q8-power.json) (`1.08x` `Q8_K+bsums`, live Jetson `tegrastats`, `#9228`)
+- [`evidence/receipts/embedded-wasm-simd128/mini-m4-qk-rope-fused.json`](https://github.com/paiml/qwen4-benchmark/blob/main/evidence/receipts/embedded-wasm-simd128/mini-m4-qk-rope-fused.json) (`1.59x` QK-RMSNorm+RoPE, `#9229`)
+- [`evidence/receipts/embedded-wasm-simd128/gx10-arm64-qk-rope-fused.json`](https://github.com/paiml/qwen4-benchmark/blob/main/evidence/receipts/embedded-wasm-simd128/gx10-arm64-qk-rope-fused.json) (`1.54x` QK-RMSNorm+RoPE, `#9229`)
+- [`evidence/receipts/embedded-wasm-simd128/qwen-wasm-qk-rope-x86.json`](https://github.com/paiml/qwen4-benchmark/blob/main/evidence/receipts/embedded-wasm-simd128/qwen-wasm-qk-rope-x86.json) (`1.41x` QK-RMSNorm+RoPE, `#9229`)
+- [`evidence/receipts/embedded-wasm-simd128/jetson-qk-rope-fused.json`](https://github.com/paiml/qwen4-benchmark/blob/main/evidence/receipts/embedded-wasm-simd128/jetson-qk-rope-fused.json) / [`jetson-qk-rope-power.json`](https://github.com/paiml/qwen4-benchmark/blob/main/evidence/receipts/embedded-wasm-simd128/jetson-qk-rope-power.json) (`1.35x` QK-RMSNorm+RoPE, live Jetson `tegrastats`, `#9229`)
 
 ## Jetson On-Device Power Telemetry (LIVE — Jetson Orin Nano Super)
 
