@@ -16,6 +16,7 @@ with minimal binary footprint and bounded WASM linear memory.
 | `agy/wasm32-simd128-act-quant-norm` | Activation quant, `bsums`, zero-alloc `RMSNorm` | `f32x4_abs`/`f32x4_max` + `i8x16_narrow_i16x8` + pairwise `bsums` + zero-alloc `f32x4` `RMSNorm`; `4.40x` (`Q8_K`), `3.86x` (`Q8_0`), `5.04x` (`bsums`), `2.13x` (`RMSNorm`), all bit-identical |
 | `agy/wasm32-simd128-q40-q5k` | `Q4_0×Q8_0` + `Q5_K×f32` SIMD128 | Completes the full embedded GGUF quant zoo: `i32x4_dot_i16x8` `Q4_0` (`5.74x` bit-identical) + 5-bit `Q5_K` unpack (`4.08x`) |
 | `agy/wasm32-simd128-rope-swiglu-softmax` (`#9165`) | RoPE + SwiGLU + Softmax SIMD128 | 4-wide `f32x4` complex RoPE (`3.45x` bit-identical), Cody-Waite degree-6 `exp_f32x4` SwiGLU (`3.26x` bit-identical) & 3-pass Softmax (`2.75x`, `max_abs_err = 2.38e-7`) |
+| `agy/wasm32-simd128-kv-attention` (`#9166`) | KV-Cache GQA/MHA Attention SIMD128 | 4-way unrolled `f32x4` `kv_dot_f32` + 2-way `kv_axpy_f32` + zero-alloc `kv_attention_head_f32`; `5.59x` (`dot+axpy` bit-identical), `3.35x` (`c512`), `2.91x` (`c2048`), `max_abs_err = 1.66e-8` |
 
 ## Verified Receipts
 
@@ -37,6 +38,8 @@ All raw JSON timings, binary sizes, peak linear memory counts, parity errors, an
 - [`evidence/receipts/embedded-wasm-simd128/qwen-wasm-q40-q5k.json`](https://github.com/paiml/qwen4-benchmark/blob/main/evidence/receipts/embedded-wasm-simd128/qwen-wasm-q40-q5k.json)
 - [`evidence/receipts/embedded-wasm-simd128/qwen-wasm-rope-swiglu-softmax-before.json`](https://github.com/paiml/qwen4-benchmark/blob/main/evidence/receipts/embedded-wasm-simd128/qwen-wasm-rope-swiglu-softmax-before.json)
 - [`evidence/receipts/embedded-wasm-simd128/qwen-wasm-rope-swiglu-softmax.json`](https://github.com/paiml/qwen4-benchmark/blob/main/evidence/receipts/embedded-wasm-simd128/qwen-wasm-rope-swiglu-softmax.json)
+- [`evidence/receipts/embedded-wasm-simd128/qwen-wasm-kv-attn-before.json`](https://github.com/paiml/qwen4-benchmark/blob/main/evidence/receipts/embedded-wasm-simd128/qwen-wasm-kv-attn-before.json)
+- [`evidence/receipts/embedded-wasm-simd128/qwen-wasm-kv-attn.json`](https://github.com/paiml/qwen4-benchmark/blob/main/evidence/receipts/embedded-wasm-simd128/qwen-wasm-kv-attn.json)
 
 ## Jetson On-Device Power Telemetry (`NOT_RUN`)
 
