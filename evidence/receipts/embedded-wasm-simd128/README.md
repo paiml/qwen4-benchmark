@@ -14,6 +14,7 @@ executed on Node.js v22.13.1 (V8 WASM SIMD128).
   - `agy/wasm32-simd128-qwen4-hc-attn` (`4ecad392dd`) — WASM SIMD128 Qwen4 Hyper-Connections (`1.14x` bit-identical) and QSA sparse-attention dot/weighted-sum
   - `agy/wasm32-simd128-act-quant-norm` (`0606e37942`) — WASM SIMD128 `Q8_K` (`4.40x`), `Q8_0` (`3.86x`), `bsums` (`5.04x`), and zero-allocation `RMSNorm` (`2.13x`), all bit-identical
   - `agy/wasm32-simd128-q40-q5k` (`7970312a4c`) — WASM SIMD128 `Q4_0×Q8_0` (`5.74x`, bit-identical) and `Q5_K×f32` (`4.08x`), completing 100% of the embedded GGUF quant zoo
+  - `agy/wasm32-simd128-rope-swiglu-softmax` (`35bb7dad3d`, `paiml/aprender#9165`) — WASM SIMD128 `f32x4` RoPE (`3.45x`, bit-identical), Cody-Waite degree-6 `exp_f32x4` SwiGLU (`3.26x`, bit-identical), and 3-pass Softmax (`2.75x`, `max_abs_err = 2.38e-7`)
 - **Artifacts**:
   - `qwen-jetson-wasm-before.json` — scalar baseline (`Q4_K×Q8_K`, `Q4_K×Q8_K` bsums, `Q8_0×Q8_0`)
   - `qwen-jetson-wasm-final.json` — WASM SIMD128 + `wasm-opt -O3` (`2.34x`, `2.71x`, `6.96x` speedup; bit-identical `Q8_0` checksum)
@@ -24,6 +25,7 @@ executed on Node.js v22.13.1 (V8 WASM SIMD128).
   - `qwen4-hc-wasm-before.json` / `qwen4-hc-wasm-simd128.json` — Qwen4-35B-A3B 40-layer HC (`S=4, D=2048`, `1.14x` bit-identical)
   - `qwen-wasm-act-quant-norm-before.json` / `qwen-wasm-act-quant-norm.json` — activation quantization (`Q8_K` `4.40x`, `Q8_0` `3.86x`, `bsums` `5.04x`) + zero-alloc `RMSNorm` (`2.13x`), all bit-identical
   - `qwen-wasm-q40-q5k-before.json` / `qwen-wasm-q40-q5k.json` — `Q4_0×Q8_0` (`5.74x` bit-identical) and `Q5_K×f32` (`4.08x`)
+  - `qwen-wasm-rope-swiglu-softmax-before.json` / `qwen-wasm-rope-swiglu-softmax.json` — `RoPE` (`3.45x` bit-identical), `SwiGLU` (`3.26x` bit-identical), and `Softmax` (`2.75x`, `max_abs_err = 2.38e-7`)
 - **Jetson on-device power telemetry (`tegrastats` / INA3221 `W`, `tok/s/W`, `J/tok`)**:
   - Status: **`NOT_RUN`** (Jetson host unreachable on LAN at capture time; zero fabricated numbers).
   - Ready-to-run zero-Python telemetry harness: `scripts/run-jetson-wasm-power.sh` (`--self-test` verified).

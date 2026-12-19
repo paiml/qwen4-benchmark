@@ -15,6 +15,7 @@ with minimal binary footprint and bounded WASM linear memory.
 | `agy/wasm32-simd128-qwen4-hc-attn` | Qwen4 HC & QSA attention SIMD128 | 2×`f32x4` unrolled `dot_f32_fast` / `axpy_f32_fast` / `weighted_sum_rows_fast`; `1.14x` bit-identical on 40-layer Qwen4 HC (`S=4, D=2048`) + QSA `attend_head` |
 | `agy/wasm32-simd128-act-quant-norm` | Activation quant, `bsums`, zero-alloc `RMSNorm` | `f32x4_abs`/`f32x4_max` + `i8x16_narrow_i16x8` + pairwise `bsums` + zero-alloc `f32x4` `RMSNorm`; `4.40x` (`Q8_K`), `3.86x` (`Q8_0`), `5.04x` (`bsums`), `2.13x` (`RMSNorm`), all bit-identical |
 | `agy/wasm32-simd128-q40-q5k` | `Q4_0×Q8_0` + `Q5_K×f32` SIMD128 | Completes the full embedded GGUF quant zoo: `i32x4_dot_i16x8` `Q4_0` (`5.74x` bit-identical) + 5-bit `Q5_K` unpack (`4.08x`) |
+| `agy/wasm32-simd128-rope-swiglu-softmax` (`#9165`) | RoPE + SwiGLU + Softmax SIMD128 | 4-wide `f32x4` complex RoPE (`3.45x` bit-identical), Cody-Waite degree-6 `exp_f32x4` SwiGLU (`3.26x` bit-identical) & 3-pass Softmax (`2.75x`, `max_abs_err = 2.38e-7`) |
 
 ## Verified Receipts
 
@@ -34,6 +35,8 @@ All raw JSON timings, binary sizes, peak linear memory counts, parity errors, an
 - [`evidence/receipts/embedded-wasm-simd128/qwen-wasm-act-quant-norm.json`](https://github.com/paiml/qwen4-benchmark/blob/main/evidence/receipts/embedded-wasm-simd128/qwen-wasm-act-quant-norm.json)
 - [`evidence/receipts/embedded-wasm-simd128/qwen-wasm-q40-q5k-before.json`](https://github.com/paiml/qwen4-benchmark/blob/main/evidence/receipts/embedded-wasm-simd128/qwen-wasm-q40-q5k-before.json)
 - [`evidence/receipts/embedded-wasm-simd128/qwen-wasm-q40-q5k.json`](https://github.com/paiml/qwen4-benchmark/blob/main/evidence/receipts/embedded-wasm-simd128/qwen-wasm-q40-q5k.json)
+- [`evidence/receipts/embedded-wasm-simd128/qwen-wasm-rope-swiglu-softmax-before.json`](https://github.com/paiml/qwen4-benchmark/blob/main/evidence/receipts/embedded-wasm-simd128/qwen-wasm-rope-swiglu-softmax-before.json)
+- [`evidence/receipts/embedded-wasm-simd128/qwen-wasm-rope-swiglu-softmax.json`](https://github.com/paiml/qwen4-benchmark/blob/main/evidence/receipts/embedded-wasm-simd128/qwen-wasm-rope-swiglu-softmax.json)
 
 ## Jetson On-Device Power Telemetry (`NOT_RUN`)
 
