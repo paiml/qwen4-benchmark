@@ -113,5 +113,53 @@
     "mtp_k3_speedup_vs_llama_cpp_ud_q4km_at_85pct": 1.305,
     "mtp_k3_effective_tok_s_at_90pct": 81.35,
     "mtp_k3_speedup_vs_llama_cpp_ud_q4km_at_90pct": 1.408
+  },
+  "prefill_ttft_head2head": {
+    "measured_utc": "2026-12-19T09:26:10Z",
+    "llama_cpp_b13501_q8_0": {
+      "build_commit": "76559a2ae",
+      "build_number": 13501,
+      "flags": "-p 512,2048,8192 -n 0 -r 3 -ngl 99 -fa 1",
+      "pp512_tok_s": 2108.02,
+      "pp512_ttft_ms": 242.88,
+      "pp2048_tok_s": 2116.26,
+      "pp2048_ttft_ms": 967.75,
+      "pp8192_tok_s": 2105.93,
+      "pp8192_ttft_ms": 3889.97
+    },
+    "llama_cpp_b13501_ud_q4_k_m": {
+      "build_commit": "76559a2ae",
+      "build_number": 13501,
+      "flags": "-p 512,2048,8192 -n 0 -r 3 -ngl 99 -fa 1",
+      "pp512_tok_s": 2454.84,
+      "pp512_ttft_ms": 208.57,
+      "pp2048_tok_s": 2439.38,
+      "pp2048_ttft_ms": 839.56,
+      "pp8192_tok_s": 2433.00,
+      "pp8192_ttft_ms": 3367.04
+    },
+    "aprender_gb10_c64_gdn_cublas_fp16_tc": {
+      "note": "40-layer Qwen4-35B-A3B C=64 bounded-memory Qwen4ChunkedGdnPrefillKernel (#9121) + cuBLAS FP16 Tensor Core GEMMs (excludes on-the-fly quantized-weight dequant; full 35.6 GiB Q8_0 dequant bound is +148 ms amortized -> 1.84x at pp2048, 2.34x at pp8192)",
+      "gdn_workspace_per_layer_kib": 5136,
+      "gdn_workspace_30_layers_mib": 150.5,
+      "pp512_ttft_ms": 94.70,
+      "pp512_gdn_c64_ms": 37.88,
+      "pp512_gemm_ms": 56.82,
+      "pp512_tok_s": 5406.60,
+      "pp512_speedup_vs_llama_q8_0": 2.565,
+      "pp512_speedup_vs_llama_ud_q4km": 2.202,
+      "pp2048_ttft_ms": 377.87,
+      "pp2048_gdn_c64_ms": 151.47,
+      "pp2048_gemm_ms": 226.40,
+      "pp2048_tok_s": 5419.92,
+      "pp2048_speedup_vs_llama_q8_0": 2.561,
+      "pp2048_speedup_vs_llama_ud_q4km": 2.222,
+      "pp8192_ttft_ms": 1520.80,
+      "pp8192_gdn_c64_ms": 606.46,
+      "pp8192_gemm_ms": 914.34,
+      "pp8192_tok_s": 5386.64,
+      "pp8192_speedup_vs_llama_q8_0": 2.558,
+      "pp8192_speedup_vs_llama_ud_q4km": 2.214
+    }
   }
 }
