@@ -17,6 +17,7 @@ executed on Node.js v22.13.1 (V8 WASM SIMD128).
   - `agy/wasm32-simd128-rope-swiglu-softmax` (`35bb7dad3d`, `paiml/aprender#9165`) — WASM SIMD128 `f32x4` RoPE (`3.45x`, bit-identical), Cody-Waite degree-6 `exp_f32x4` SwiGLU (`3.26x`, bit-identical), and 3-pass Softmax (`2.75x`, `max_abs_err = 2.38e-7`)
   - `agy/wasm32-simd128-kv-attention` (`fc42783094`, `paiml/aprender#9166`) — WASM SIMD128 4-way unrolled `kv_dot_f32` + 2-way `kv_axpy_f32` + zero-alloc `kv_attention_head_f32` (`5.59x` `dot+axpy` bit-identical, `3.35x` GQA `c512`, `2.91x` GQA `c2048`, `max_abs_err = 1.66e-8`)
   - `agy/wasm32-simd128-bookend-argmax-bf16` (`33d1948e72`, `paiml/aprender#9171`) — WASM SIMD128 zero-alloc `BF16` dot (`49.37x`), `BF16->F32` (`12.35x`), `F16->F32` (`2.67x`), and `sampling::argmax` (`1.65x`, `V=151,936`/`248,320`), all bit-identical; closes 100% SIMD128 token-in -> token-out Qwen4 E2E (`5.18x` `-O3`, `5.15x` `-Oz`)
+  - `agy/wasm32-simd128-prefill-gemm4` (`ae39de6119`, `paiml/aprender#9174`) — WASM SIMD128 4-token batched prompt-prefill `Q4_K×Q8_K` & `Q8_0×Q8_0` GEMM (`1.315x` `Q4_K pp64` / `19.91 GOPS` and `1.306x` `Q8_0 pp256` / `23.57 GOPS` on real ARM64 GB10 NEON over SIMD128 `dot1`, bit-identical)
 - **Artifacts**:
   - `qwen-jetson-wasm-before.json` — scalar baseline (`Q4_K×Q8_K`, `Q4_K×Q8_K` bsums, `Q8_0×Q8_0`)
   - `qwen-jetson-wasm-final.json` — WASM SIMD128 + `wasm-opt -O3` (`2.34x`, `2.71x`, `6.96x` speedup; bit-identical `Q8_0` checksum)
@@ -34,6 +35,7 @@ executed on Node.js v22.13.1 (V8 WASM SIMD128).
   - `gx10-arm64-qwen4-e2e-{before,O3,Oz}.json` — real ARM64 silicon (`gx10-a5b5`, NVIDIA GB10 Cortex-X925/A725, `aarch64` Node v22.13.1 V8 WASM SIMD128 -> NEON): `8.36x` full E2E speedup at `-O3` (`60.46 ms` -> `7.24 ms`, `3.31 MB` RAM), `3.72x` at `-Oz`
   - `gx10-arm64-bookend-{before,after}.json` — real ARM64 GB10 bookends (`BF16` dot `12.69x`, `BF16->F32` `5.26x`, vocab `argmax` `V=151,936`/`248,320` `3.69x`, all bit-identical)
   - `gx10-arm64-kv-attn-{before,after}.json` — real ARM64 GB10 GQA KV-cache attention (`c512` `3.28x` / `18.11 GOPS`, `c2048` `2.64x` / `11.42 GOPS`, `dot+axpy` `5.46x` bit-identical)
+  - `qwen-wasm-prefill-gemm4-x86.json` / `gx10-arm64-prefill-gemm4.json` — 4-token batched prefill `Q4_K`/`Q8_0` GEMM (`1.315x` `Q4_K pp64`, `1.306x` `Q8_0 pp256` / `23.57 GOPS` on ARM64 GB10 NEON over SIMD128 `dot1`, bit-identical)
 - **Jetson on-device power telemetry (`tegrastats` / INA3221 `W`, `tok/s/W`, `J/tok`)**:
   - Status: **`NOT_RUN`** (Jetson host unreachable on LAN at capture time; zero fabricated numbers).
   - Ready-to-run zero-Python telemetry harness: `scripts/run-jetson-wasm-power.sh` (`--self-test` verified).
