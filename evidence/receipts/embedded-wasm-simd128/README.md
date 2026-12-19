@@ -36,6 +36,10 @@ executed on Node.js v22.13.1 (V8 WASM SIMD128).
   - `gx10-arm64-bookend-{before,after}.json` — real ARM64 GB10 bookends (`BF16` dot `12.69x`, `BF16->F32` `5.26x`, vocab `argmax` `V=151,936`/`248,320` `3.69x`, all bit-identical)
   - `gx10-arm64-kv-attn-{before,after}.json` — real ARM64 GB10 GQA KV-cache attention (`c512` `3.28x` / `18.11 GOPS`, `c2048` `2.64x` / `11.42 GOPS`, `dot+axpy` `5.46x` bit-identical)
   - `qwen-wasm-prefill-gemm4-x86.json` / `gx10-arm64-prefill-gemm4.json` — 4-token batched prefill `Q4_K`/`Q8_0` GEMM (`1.315x` `Q4_K pp64`, `1.306x` `Q8_0 pp256` / `23.57 GOPS` on ARM64 GB10 NEON over SIMD128 `dot1`, bit-identical)
+  - `mini-m4-qwen4-e2e-{before,O3,Oz}.json` — Apple Silicon M4 (`mini`, `arm64` Node v22.13.1 V8 WASM SIMD128 -> Apple NEON): `4.81x` full E2E speedup at `-O3` (`6,532.45 tok/s`, `0.1531 ms/tok`, `3.31 MB` RAM) and `4.76x` at `-Oz` (`6,462.14 tok/s`)
+  - `mini-m4-bookend-{before,after}.json` — Apple M4 bookends (`argmax` `V=248,320` `12.99x` / `17.23 GB/s`, `BF16` dot `39.21x` / `22.50 GOPS`, `BF16->F32` `10.06x`, `F16->F32` `2.31x`, all bit-identical)
+  - `mini-m4-kv-attn-{before,after}.json` — Apple M4 GQA KV-cache attention (`c512` `3.02x` / `20.32 GOPS`, `c2048` `3.05x` / `19.92 GOPS`, `dot+axpy` `5.55x` bit-identical)
+  - `mini-m4-prefill-gemm4.json` — Apple M4 4-token batched prefill (`Q8_0 pp256` `1.192x` / `31.87 GOPS` over SIMD128 `dot1`, bit-identical)
 - **Jetson on-device power telemetry (`tegrastats` / INA3221 `W`, `tok/s/W`, `J/tok`)**:
   - Status: **`NOT_RUN`** (Jetson host unreachable on LAN at capture time; zero fabricated numbers).
   - Ready-to-run zero-Python telemetry harness: `scripts/run-jetson-wasm-power.sh` (`--self-test` verified).

@@ -1,0 +1,42 @@
+{
+  "label": "mini-m4-kv-attn-before",
+  "timestamp": "2026-12-19T08:31:40.645Z",
+  "node_version": "v22.13.1",
+  "wasm_path": "wasm_kv_attn_before.opt.wasm",
+  "wasm_sha256": "ee69004399a8326e2d4be5b407a829aaca6814d98392d795e65840c2a07224e0",
+  "wasm_bytes_raw": 576292,
+  "wasm_bytes_gzip": 154860,
+  "peak_linear_memory_bytes": 12582912,
+  "peak_linear_memory_mb": 12,
+  "cold_load_ms": 1.097,
+  "parity_max_abs_err_vs_f64": 1.2647608294003021e-8,
+  "gqa_c512": {
+    "seq_len": 512,
+    "num_heads": 16,
+    "num_kv_heads": 4,
+    "head_dim": 128,
+    "iters": 20,
+    "median_ms": 12.453,
+    "ms_per_layer_step": 0.6227,
+    "gops": 6.736,
+    "checksum": -12.648630142211914
+  },
+  "gqa_c2048": {
+    "seq_len": 2048,
+    "num_heads": 16,
+    "num_kv_heads": 4,
+    "head_dim": 128,
+    "iters": 10,
+    "median_ms": 25.684,
+    "ms_per_layer_step": 2.5684,
+    "gops": 6.5322,
+    "checksum": -6.374680995941162
+  },
+  "dot_axpy_d128": {
+    "head_dim": 128,
+    "iters": 200000,
+    "median_ms": 16.245,
+    "ns_per_pair": 81.22,
+    "checksum": 7171363.5
+  }
+}
