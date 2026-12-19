@@ -18,6 +18,7 @@ executed on Node.js v22.13.1 (V8 WASM SIMD128).
   - `agy/wasm32-simd128-kv-attention` (`fc42783094`, `paiml/aprender#9166`) — WASM SIMD128 4-way unrolled `kv_dot_f32` + 2-way `kv_axpy_f32` + zero-alloc `kv_attention_head_f32` (`5.59x` `dot+axpy` bit-identical, `3.35x` GQA `c512`, `2.91x` GQA `c2048`, `max_abs_err = 1.66e-8`)
   - `agy/wasm32-simd128-bookend-argmax-bf16` (`33d1948e72`, `paiml/aprender#9171`) — WASM SIMD128 zero-alloc `BF16` dot (`49.37x`), `BF16->F32` (`12.35x`), `F16->F32` (`2.67x`), and `sampling::argmax` (`1.65x`, `V=151,936`/`248,320`), all bit-identical; closes 100% SIMD128 token-in -> token-out Qwen4 E2E (`5.18x` `-O3`, `5.15x` `-Oz`)
   - `agy/wasm32-simd128-prefill-gemm4` (`ae39de6119`, `paiml/aprender#9174`) — WASM SIMD128 4-token batched prompt-prefill `Q4_K×Q8_K` & `Q8_0×Q8_0` GEMM (`1.315x` `Q4_K pp64` / `19.91 GOPS` and `1.306x` `Q8_0 pp256` / `23.57 GOPS` on real ARM64 GB10 NEON over SIMD128 `dot1`, bit-identical)
+  - `agy/wasm32-simd128-prefill-q6k-q4k-f32` (`b6566a2ca5`, `paiml/aprender#9186`) — WASM SIMD128 4-token batched prompt-prefill `Q6_K×f32` & `Q4_K×f32` GEMM (Apple M4 `2.051x` / `31.63 GOPS`, ARM64 GB10 `1.999x` / `28.22 GOPS`, x86_64 `1.489x` / `11.69 GOPS` over SIMD128 `dot1`)
 - **Artifacts**:
   - `qwen-jetson-wasm-before.json` — scalar baseline (`Q4_K×Q8_K`, `Q4_K×Q8_K` bsums, `Q8_0×Q8_0`)
   - `qwen-jetson-wasm-final.json` — WASM SIMD128 + `wasm-opt -O3` (`2.34x`, `2.71x`, `6.96x` speedup; bit-identical `Q8_0` checksum)
@@ -40,6 +41,7 @@ executed on Node.js v22.13.1 (V8 WASM SIMD128).
   - `mini-m4-bookend-{before,after}.json` — Apple M4 bookends (`argmax` `V=248,320` `12.99x` / `17.23 GB/s`, `BF16` dot `39.21x` / `22.50 GOPS`, `BF16->F32` `10.06x`, `F16->F32` `2.31x`, all bit-identical)
   - `mini-m4-kv-attn-{before,after}.json` — Apple M4 GQA KV-cache attention (`c512` `3.02x` / `20.32 GOPS`, `c2048` `3.05x` / `19.92 GOPS`, `dot+axpy` `5.55x` bit-identical)
   - `mini-m4-prefill-gemm4.json` — Apple M4 4-token batched prefill (`Q8_0 pp256` `1.192x` / `31.87 GOPS` over SIMD128 `dot1`, bit-identical)
+  - `qwen-wasm-prefill-f32-gemm4-x86.json` / `gx10-arm64-prefill-f32-gemm4.json` / `mini-m4-prefill-f32-gemm4.json` — 3-architecture 4-token batched prefill `Q6_K×f32` & `Q4_K×f32` GEMM (`#9186`, up to `2.051x` / `31.63 GOPS` on Apple M4, `1.999x` / `28.22 GOPS` on ARM64 GB10, `1.489x` / `11.69 GOPS` on x86_64 over SIMD128 `dot1`)
 - **Jetson on-device power telemetry (`tegrastats` / INA3221 `W`, `tok/s/W`, `J/tok`)**:
   - Status: **`NOT_RUN`** (Jetson host unreachable on LAN at capture time; zero fabricated numbers).
   - Ready-to-run zero-Python telemetry harness: `scripts/run-jetson-wasm-power.sh` (`--self-test` verified).

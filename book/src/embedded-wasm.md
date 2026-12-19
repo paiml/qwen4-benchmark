@@ -19,6 +19,7 @@ with minimal binary footprint and bounded WASM linear memory.
 | `agy/wasm32-simd128-kv-attention` (`#9166`) | KV-Cache GQA/MHA Attention SIMD128 | 4-way unrolled `f32x4` `kv_dot_f32` + 2-way `kv_axpy_f32` + zero-alloc `kv_attention_head_f32`; `5.59x` (`dot+axpy` bit-identical), `3.35x` (`c512`), `2.91x` (`c2048`), `max_abs_err = 1.66e-8` |
 | `agy/wasm32-simd128-bookend-argmax-bf16` (`#9171`) | Bookend `argmax` + `BF16`/`F16` SIMD128 | Closes full SIMD128 token-in -> token-out: zero-alloc `BF16` dot (`49.37x`), `BF16->F32` (`12.35x`), `F16->F32` (`2.67x`), vocab `argmax` (`1.65x`, `V=151,936`/`248,320`), all bit-identical; full Qwen4 token-in->token-out E2E `5.18x` (`-O3`) / `5.15x` (`-Oz`, smaller raw `.wasm`) |
 | `agy/wasm32-simd128-prefill-gemm4` (`#9174`) | 4-Token Batched Prefill `Q4_K`/`Q8_0` GEMM | Reuses unpacked weight blocks across 4 prompt tokens in registers; on top of SIMD128 `dot1`, ARM64 GB10 NEON gains `1.315x` (`Q4_K pp64`) and `1.306x` (`Q8_0 pp256`), bit-identical |
+| `agy/wasm32-simd128-prefill-q6k-q4k-f32` (`#9186`) | 4-Token Batched Prefill `Q6_K×f32` + `Q4_K×f32` GEMM | Unpacks each 256-element super-block once into 4 `f32x4` weight vectors and accumulates 4 prompt tokens in registers; over SIMD128 `dot1`, Apple M4 gains `2.051x` (`Q4_K×f32 pp256`), ARM64 GB10 gains `1.999x` (`Q6_K×f32 pp256`), x86_64 gains `1.489x` (`Q4_K×f32 pp64`) |
 
 ## Verified Receipts
 
@@ -72,6 +73,8 @@ All three hosts run the exact same SHA-256 `.opt.wasm` binaries on identical Nod
 | Zero-alloc `BF16` dot (`D=4096`, bit-identical) | `49.37x` | `12.69x` | `39.21x` |
 | GQA KV-Cache Attention (`c512` / `c2048`) | `3.35x` / `2.91x` | `3.28x` / `2.64x` | `3.02x` / `3.05x` |
 | 4-Token Prefill `Q8_0` (`pp256` vs SIMD128 `dot1`) | `1.217x` | `1.306x` | `1.192x` |
+| 4-Token Prefill `Q6_K×f32` (`pp256` vs SIMD128 `dot1`, `#9186`) | `1.262x` | `1.999x` | `1.940x` |
+| 4-Token Prefill `Q4_K×f32` (`pp256` vs SIMD128 `dot1`, `#9186`) | `1.474x` | `1.985x` | `2.051x` |
 
 ### Apple Silicon M4 (`mini`, `arm64` V8 WASM SIMD128 -> Apple NEON)
 
@@ -83,6 +86,9 @@ All three hosts run the exact same SHA-256 `.opt.wasm` binaries on identical Nod
 - [`evidence/receipts/embedded-wasm-simd128/mini-m4-kv-attn-before.json`](https://github.com/paiml/qwen4-benchmark/blob/main/evidence/receipts/embedded-wasm-simd128/mini-m4-kv-attn-before.json)
 - [`evidence/receipts/embedded-wasm-simd128/mini-m4-kv-attn-after.json`](https://github.com/paiml/qwen4-benchmark/blob/main/evidence/receipts/embedded-wasm-simd128/mini-m4-kv-attn-after.json)
 - [`evidence/receipts/embedded-wasm-simd128/mini-m4-prefill-gemm4.json`](https://github.com/paiml/qwen4-benchmark/blob/main/evidence/receipts/embedded-wasm-simd128/mini-m4-prefill-gemm4.json)
+- [`evidence/receipts/embedded-wasm-simd128/qwen-wasm-prefill-f32-gemm4-x86.json`](https://github.com/paiml/qwen4-benchmark/blob/main/evidence/receipts/embedded-wasm-simd128/qwen-wasm-prefill-f32-gemm4-x86.json)
+- [`evidence/receipts/embedded-wasm-simd128/gx10-arm64-prefill-f32-gemm4.json`](https://github.com/paiml/qwen4-benchmark/blob/main/evidence/receipts/embedded-wasm-simd128/gx10-arm64-prefill-f32-gemm4.json)
+- [`evidence/receipts/embedded-wasm-simd128/mini-m4-prefill-f32-gemm4.json`](https://github.com/paiml/qwen4-benchmark/blob/main/evidence/receipts/embedded-wasm-simd128/mini-m4-prefill-f32-gemm4.json)
 
 ## Jetson On-Device Power Telemetry (`NOT_RUN`)
 
