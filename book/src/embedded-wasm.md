@@ -101,11 +101,21 @@ All three hosts run the exact same SHA-256 `.opt.wasm` binaries on identical Nod
 - [`evidence/receipts/embedded-wasm-simd128/gx10-arm64-rmsnorm-q8-fused.json`](https://github.com/paiml/qwen4-benchmark/blob/main/evidence/receipts/embedded-wasm-simd128/gx10-arm64-rmsnorm-q8-fused.json)
 - [`evidence/receipts/embedded-wasm-simd128/mini-m4-rmsnorm-q8-fused.json`](https://github.com/paiml/qwen4-benchmark/blob/main/evidence/receipts/embedded-wasm-simd128/mini-m4-rmsnorm-q8-fused.json)
 
-## Jetson On-Device Power Telemetry (`NOT_RUN`)
+## Jetson On-Device Power Telemetry (LIVE — Jetson Orin Nano Super)
 
-Live NVIDIA Jetson power telemetry (`nvpmodel -q`, `tegrastats`, INA3221 sysfs rails)
-is currently **`NOT_RUN`** pending Jetson LAN recovery. The self-tested, zero-Python
-capture harness is committed at `scripts/run-jetson-wasm-power.sh`:
+Live NVIDIA Jetson power telemetry (`nvpmodel -q` `MAXN_SUPER`, `/usr/bin/tegrastats`
+sampling `VDD_IN` via `ina3221/1-0040`, Node v22.13.1 V8 WASM SIMD128) is captured on
+real **NVIDIA Jetson Orin Nano Engineering Reference Developer Kit Super** silicon
+(`L4T R36.5.0`, ARM64 Cortex-A78AE) using `scripts/run-jetson-wasm-power.sh`:
+
+| Workload | Speedup (Throughput) | Energy Efficiency Gain | Receipt |
+|---|---|---|---|
+| Qwen Multi-Layer E2E (`Q4_K`/`Q6_K`/`Q8_0` LM head) | **`2.87x`** | **`2.90x`** | [`jetson-qwen-e2e-after-power.json`](https://github.com/paiml/qwen4-benchmark/blob/main/evidence/receipts/embedded-wasm-simd128/jetson-qwen-e2e-after-power.json) vs [`before`](https://github.com/paiml/qwen4-benchmark/blob/main/evidence/receipts/embedded-wasm-simd128/jetson-qwen-e2e-before-power.json) |
+| Qwen4 Token-In -> Token-Out E2E (`-O3`) | **`3.09x`** | **`3.09x`** | [`jetson-qwen4-e2e-simd-O3-power.json`](https://github.com/paiml/qwen4-benchmark/blob/main/evidence/receipts/embedded-wasm-simd128/jetson-qwen4-e2e-simd-O3-power.json) vs [`before`](https://github.com/paiml/qwen4-benchmark/blob/main/evidence/receipts/embedded-wasm-simd128/jetson-qwen4-e2e-before-power.json) |
+| Qwen4 Token-In -> Token-Out E2E (`-Oz`) | **`1.70x`** | **`1.71x`** | [`jetson-qwen4-e2e-simd-Oz-power.json`](https://github.com/paiml/qwen4-benchmark/blob/main/evidence/receipts/embedded-wasm-simd128/jetson-qwen4-e2e-simd-Oz-power.json) |
+
+Exact watts, efficiency, and joules-per-token figures are stored verbatim in the
+SHA-256-verified JSON receipts above. Reproduce on any Jetson device via:
 
 ```bash
 ./scripts/run-jetson-wasm-power.sh --self-test

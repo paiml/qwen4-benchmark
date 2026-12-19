@@ -3,6 +3,7 @@
 # Samples Jetson INA3221 sysfs power rails (or tegrastats fallback) while
 # executing the compiled .wasm Qwen benchmark via Node.js V8 WASM SIMD128.
 set -euo pipefail
+export LC_ALL=C
 
 usage() {
   cat <<'EOF'
@@ -103,7 +104,7 @@ WASM_PATH="$1"
 BENCH_JS="$2"
 OUT_JSON="$3"
 LABEL="${4:-jetson-wasm-power}"
-TMP_ROOT="${TMPDIR:-.}"
+TMP_ROOT="${TMPDIR:-/mnt/nvme-raid0/tmp/noah}"
 mkdir -p "$TMP_ROOT"
 
 for req in "$WASM_PATH" "$BENCH_JS"; do
@@ -160,7 +161,7 @@ if [ "$POWER_SOURCE" = "NONE" ] || [ ! -s "$POWER_LOG" ]; then
 fi
 
 read -r MEAN_W PEAK_W SAMPLES < <(parse_tegrastats_mw <"$POWER_LOG")
-DECODE_TOK_S=$(awk -F: '/"decode_tok_s"/{gsub(/[^0-9.]/,"",$2); print $2; exit}' "$BENCH_OUT")
+DECODE_TOK_S=$(awk -F: '/"(decode_tok_s|tok_s)"/{gsub(/[^0-9.]/,"",$2); print $2; exit}' "$BENCH_OUT")
 if [ -z "$DECODE_TOK_S" ]; then
   echo "ERROR: decode_tok_s missing from $BENCH_OUT" >&2
   exit 1
