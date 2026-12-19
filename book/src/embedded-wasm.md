@@ -100,6 +100,10 @@ All three hosts run the exact same SHA-256 `.opt.wasm` binaries on identical Nod
 - [`evidence/receipts/embedded-wasm-simd128/qwen-wasm-rmsnorm-q8-x86.json`](https://github.com/paiml/qwen4-benchmark/blob/main/evidence/receipts/embedded-wasm-simd128/qwen-wasm-rmsnorm-q8-x86.json)
 - [`evidence/receipts/embedded-wasm-simd128/gx10-arm64-rmsnorm-q8-fused.json`](https://github.com/paiml/qwen4-benchmark/blob/main/evidence/receipts/embedded-wasm-simd128/gx10-arm64-rmsnorm-q8-fused.json)
 - [`evidence/receipts/embedded-wasm-simd128/mini-m4-rmsnorm-q8-fused.json`](https://github.com/paiml/qwen4-benchmark/blob/main/evidence/receipts/embedded-wasm-simd128/mini-m4-rmsnorm-q8-fused.json)
+- [`evidence/receipts/embedded-wasm-simd128/qwen-wasm-rmsnorm-q8k-x86.json`](https://github.com/paiml/qwen4-benchmark/blob/main/evidence/receipts/embedded-wasm-simd128/qwen-wasm-rmsnorm-q8k-x86.json) (`3.21x`, bit-identical, `#9224`)
+- [`evidence/receipts/embedded-wasm-simd128/mini-m4-rmsnorm-q8k-fused.json`](https://github.com/paiml/qwen4-benchmark/blob/main/evidence/receipts/embedded-wasm-simd128/mini-m4-rmsnorm-q8k-fused.json) (`1.26x`, bit-identical, `#9224`)
+- [`evidence/receipts/embedded-wasm-simd128/gx10-arm64-rmsnorm-q8k-fused.json`](https://github.com/paiml/qwen4-benchmark/blob/main/evidence/receipts/embedded-wasm-simd128/gx10-arm64-rmsnorm-q8k-fused.json) (`1.03x`, bit-identical, `#9224`)
+- [`evidence/receipts/embedded-wasm-simd128/jetson-rmsnorm-q8k-fused.json`](https://github.com/paiml/qwen4-benchmark/blob/main/evidence/receipts/embedded-wasm-simd128/jetson-rmsnorm-q8k-fused.json) (`1.23x`, bit-identical, `#9224`)
 
 ## Jetson On-Device Power Telemetry (LIVE — Jetson Orin Nano Super)
 
@@ -113,6 +117,9 @@ real **NVIDIA Jetson Orin Nano Engineering Reference Developer Kit Super** silic
 | Qwen Multi-Layer E2E (`Q4_K`/`Q6_K`/`Q8_0` LM head) | **`2.87x`** | **`2.90x`** | [`jetson-qwen-e2e-after-power.json`](https://github.com/paiml/qwen4-benchmark/blob/main/evidence/receipts/embedded-wasm-simd128/jetson-qwen-e2e-after-power.json) vs [`before`](https://github.com/paiml/qwen4-benchmark/blob/main/evidence/receipts/embedded-wasm-simd128/jetson-qwen-e2e-before-power.json) |
 | Qwen4 Token-In -> Token-Out E2E (`-O3`) | **`3.09x`** | **`3.09x`** | [`jetson-qwen4-e2e-simd-O3-power.json`](https://github.com/paiml/qwen4-benchmark/blob/main/evidence/receipts/embedded-wasm-simd128/jetson-qwen4-e2e-simd-O3-power.json) vs [`before`](https://github.com/paiml/qwen4-benchmark/blob/main/evidence/receipts/embedded-wasm-simd128/jetson-qwen4-e2e-before-power.json) |
 | Qwen4 Token-In -> Token-Out E2E (`-Oz`) | **`1.70x`** | **`1.71x`** | [`jetson-qwen4-e2e-simd-Oz-power.json`](https://github.com/paiml/qwen4-benchmark/blob/main/evidence/receipts/embedded-wasm-simd128/jetson-qwen4-e2e-simd-Oz-power.json) |
+| Qwen Multi-Layer E2E (Low-Load Uncontended) | **`2.97x`** | **`3.20x`** | [`jetson-qwen-e2e-after-idle-power.json`](https://github.com/paiml/qwen4-benchmark/blob/main/evidence/receipts/embedded-wasm-simd128/jetson-qwen-e2e-after-idle-power.json) vs [`before`](https://github.com/paiml/qwen4-benchmark/blob/main/evidence/receipts/embedded-wasm-simd128/jetson-qwen-e2e-before-idle-power.json) |
+| Qwen4 Token-In -> Token-Out E2E (`-O3`, Low-Load) | **`3.05x`** | **`3.51x`** | [`jetson-qwen4-e2e-simd-O3-idle-power.json`](https://github.com/paiml/qwen4-benchmark/blob/main/evidence/receipts/embedded-wasm-simd128/jetson-qwen4-e2e-simd-O3-idle-power.json) vs [`before`](https://github.com/paiml/qwen4-benchmark/blob/main/evidence/receipts/embedded-wasm-simd128/jetson-qwen4-e2e-before-idle-power.json) |
+| Qwen4 Token-In -> Token-Out E2E (`-Oz`, Low-Load) | **`3.01x`** | **`3.61x`** | [`jetson-qwen4-e2e-simd-Oz-idle-power.json`](https://github.com/paiml/qwen4-benchmark/blob/main/evidence/receipts/embedded-wasm-simd128/jetson-qwen4-e2e-simd-Oz-idle-power.json) |
 
 Exact watts, efficiency, and joules-per-token figures are stored verbatim in the
 SHA-256-verified JSON receipts above. Reproduce on any Jetson device via:

@@ -1,0 +1,16 @@
+{
+  "label": "jetson-orin-nano-super-qwen4-e2e-simd-Oz-idle",
+  "timestamp": "2026-12-19T13:10:06Z",
+  "jetson_model": "NVIDIA Jetson Orin Nano Engineering Reference Developer Kit Super",
+  "l4t_release": "# R36 (release), REVISION: 5.0, GCID: 43688277, BOARD: generic, EABI: aarch64, DATE: Fri Jan 16 03:50:45 UTC 2026",
+  "nvpmodel": "NV Power Mode: MAXN_SUPER 2 ",
+  "wasm_sha256": "cae086d69dc3ab8b067e42ea275eb72c25c3d718674a1c2b61ab6937c3375747",
+  "power_source": "tegrastats",
+  "power_samples": 2,
+  "mean_power_w": 9.0560,
+  "peak_power_w": 9.1160,
+  "decode_tok_s": 1121.15,
+  "tok_s_per_w": 123.8019,
+  "joules_per_tok": 0.0081,
+  "bench_receipt": "<HOME>/wasm-bench/tmp/jetson-bench-19679.json"
+}
