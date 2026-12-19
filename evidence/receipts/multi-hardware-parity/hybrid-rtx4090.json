@@ -1,0 +1,37 @@
+{
+  "backend": "hybrid",
+  "status": "NOT_RUN",
+  "apr_sha": "a5865c4075",
+  "receipt_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "host": "lambda-labs",
+  "device": "NVIDIA GeForce RTX 4090 (24035 MiB VRAM, sm_89) + 192 GiB System RAM",
+  "fallback_used": false,
+  "not_run_reason": "OwnedQuantizedModelHybrid runtime wiring (MHW-HYBRID-03) pending merge of armed #9185 + #9209; live llama-bench -ngl baselines captured below",
+  "models_measured": [
+    {
+      "model": "Qwen3.5-35B-A3B-UD-IQ4_XS.gguf",
+      "size_gib": 16.28,
+      "params_b": 34.66,
+      "llama_bench_build": "dee778bd0 (12895)",
+      "llama_cpp_ngl99_tok_s": 202.48,
+      "llama_cpp_ngl20_hybrid_tok_s": 8.95,
+      "llama_cpp_ngl0_cpu_tok_s": 4.80,
+      "target_1_20x_vs_hybrid_tok_s": 10.74,
+      "apr_hybrid_tok_s": "NOT_RUN",
+      "ollama_tok_s": "NOT_RUN (qwen3.5:35b-a3b not pulled in ollama)",
+      "unsloth_tok_s": "NOT_RUN (fine-tuning Phase 2)"
+    },
+    {
+      "model": "Qwen3-30B-A3B-Instruct-2507-Q4_K_M.gguf",
+      "size_gib": 17.28,
+      "params_b": 30.53,
+      "llama_bench_build": "dee778bd0 (12895)",
+      "llama_cpp_ngl99_tok_s": 264.89,
+      "llama_cpp_ngl24_hybrid_tok_s": 69.06,
+      "target_1_20x_vs_hybrid_tok_s": 82.87,
+      "apr_hybrid_tok_s": "NOT_RUN",
+      "ollama_tok_s": "NOT_RUN (qwen3:30b-a3b not pulled in ollama)",
+      "unsloth_tok_s": "NOT_RUN (fine-tuning Phase 2)"
+    }
+  ]
+}

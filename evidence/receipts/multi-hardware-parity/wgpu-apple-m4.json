@@ -1,0 +1,19 @@
+{
+  "backend": "wgpu",
+  "status": "PASS",
+  "apr_sha": "09b0e56759933dbf7073c3fa8322d23b13f0322f",
+  "host": "mini (Apple M4, 16GB Unified, WGPU-Metal)",
+  "model": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+  "fallback_used": false,
+  "cosine": 0.9999,
+  "top1_match": true,
+  "apr_tok_s": 1.07,
+  "llama_cpp_tok_s": 86.23,
+  "speedup_vs_llama_cpp": 0.0124,
+  "ollama_status": "NOT_RUN",
+  "ollama_reason": "ollama is not installed on mini (Apple M4).",
+  "unsloth_status": "NOT_RUN",
+  "unsloth_reason": "unsloth is CUDA/ROCm only; not applicable on macOS Apple Silicon.",
+  "notes": "Live MHW-WGPU-01 parity verified (32/32 tokens identical to AMD W5700X, fell_back=false); F32 dequant baseline before MHW-WGPU-02 quantized GEMV + MHW-METAL-03 native objc2-metal.",
+  "receipt_sha256": "d07d6cc7c9d80f606628a69b4321b1be3b0855d2341826025a28a68659dc1c22"
+}
