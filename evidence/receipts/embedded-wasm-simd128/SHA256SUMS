@@ -5,8 +5,8 @@
 15458267c7eefcdb5d9fb708cbb25d7beaa55a6187acd5013017fdbc1436a38b  qwen4-gdn-wasm-simd128.json
 195bea3faee45debc13fd7aea54ad217feaacd26f100a882a8ad178961a5b7bb  gx10-arm64-prefill-gemm4.json
 1b1509c7d84599b914f53453be7b83ac494d7b0991c4a9868f4c91955cb2d231  qwen-wasm-q40-q5k-before.json
-204b044944cb27912d8a0bde53ee2002ec36abcd3f3466cf29f3b9a4efc4f2ea  README.md
 2552e00ec31a6b0faa2649285777ed02a264d42bac8870c07fea19a62cccb25e  gx10-arm64-qwen4-e2e-Oz.json
+291e5b7e8e64366bdd11df62b4efe94a9f1add0704463b7fd550b8ddb27645dd  gx10-arm64-prefill-q5k-q80-gemm4.json
 2f82ebba6790cc3fc766a70bf499b6ad36520f1eaadd252abd052e2e550004c1  mini-m4-prefill-gemm4.json
 33eeff30a0a35d48a9b0af8259eec35181a0aa699feb5e25556057a086558a38  mini-m4-bookend-after.json
 361923c2d458641e4b4c6e0e4e56b03ac0aa7181a365fc2295ed63e637beea8f  qwen-wasm-act-quant-norm.json
@@ -21,6 +21,7 @@
 65afdc6657003581772863ae24bc6277c1e6080d001cd57d302710fe167db01a  qwen4-hc-wasm-before.json
 6ba374ee0bfa61e57bc85c95ec569d37a801140e6de962326f7ce32cd631e1f3  qwen-jetson-wasm-e2e-before.json
 6e63831ac2b9f66690dd19e267cc0110291a0cb1ef616534d0883aede36d3355  qwen-wasm-kv-attn-before.json
+70261aaf95bba3bcf21d07763f94a17eecf84fae20bd9ffe3ae8d4e99bd1199c  README.md
 71be5aa3f849478ce97f34364fc4cc424d932d2c42747d4f0f2e55630d02ee1f  gx10-arm64-kv-attn-before.json
 74dbf3b853027fe79314a6811a2da95d333ce47e5c6c80a0980a8ed2fbab8479  qwen4-gdn-wasm-before.json
 7905938f43ba6b51f8fbacf4ac69753c42f3b8c8ac5583cd1bebab75365846e4  mini-m4-qwen4-e2e-before.json
@@ -37,6 +38,8 @@ c09fd47da7df913c9e1d98c0582cd339d2edbb483c3585e7603119975b5dac31  qwen-wasm-pref
 d7f8fda0e8db41f2ddcf5fa52ee720c865e18fb6b53cae4db87fad16b5a88957  qwen-jetson-wasm-e2e.json
 e0191422b42f1e349f138c6d0902f7a774704f9e232bc5850c43248d42be4de4  gx10-arm64-qwen4-e2e-O3.json
 e07e2f645e0f1eaea9aab542ed4a8c4611894f0f7f6aad4713cb09b2b915f4a4  gx10-arm64-kv-attn-after.json
+e0a042d1c2552ba92e4a6579209020fa0064b95211b5a8ffed5680ac9bc2267d  qwen-wasm-prefill-q5k-q80-gemm4-x86.json
 eade3b432363a9b0e7e4f2c4302e8021e62bd210c9af12438f228ae1e755776b  mini-m4-bookend-before.json
+ed4f26e8ecd9137d426dbbfdf04f997922745f9b7772ba9b5aaa87386fe6596f  mini-m4-prefill-q5k-q80-gemm4.json
 f1b0a875bf08e4d626922ba8a82530b7884ceec677f98cc4c67fc9b31afce205  qwen-wasm-rope-swiglu-softmax.json
 f3dd55c25ff17bd89fa30590e58be1f41496e24f8480aad58bf2dc9375ad5204  mini-m4-qwen4-e2e-Oz.json
