@@ -13,11 +13,14 @@ All measurements below were captured on `gx10-gb10-128g` after verifying zero co
 - **Memory Separation & Log Hygiene**: GPU peak memory is sampled via `nvidia-smi --query-compute-apps` (`nvidia-smi-udq4km-peak.csv`, `nvidia-smi-q8-peak.csv`); host RSS is tracked separately in each JSON receipt. Personal home directory prefixes in committed server logs were sanitized to `<HOME>/` before hashing.
 - **Non-PASS Engines**: `ollama 0.40.24` (`UNSUPPORTED`) and `aprender apr-0.80.0` (`REFUSED`, `#9100`) are backed by executed raw-log receipts (`exit_code`, `raw_log_file`, full 64-character `raw_log_sha256`, and `blocker_issue`).
 
-## Pillar 1 Live GB10 (`sm_121a`) 40-Layer CUDA Decode Receipt
+## Pillar 1 Live GB10 (`sm_121a`) 40-Layer CUDA Decode & Prefill TTFT Receipt
 
-Committed live 40-layer NVIDIA GB10 (`sm_121a`, driver `590.48.01`) head-to-head decode receipt at measured `blk.40` MTP acceptance `alpha = 0.8000` (`4/5` drafted tokens accepted, `2.952` expected tokens per `k=3` cycle):
+Committed live 40-layer NVIDIA GB10 (`sm_121a`, driver `590.48.01`) head-to-head decode (at measured `blk.40` MTP acceptance `alpha = 0.8000`, `4/5` drafted tokens accepted, `2.952` expected tokens per `k=3` cycle) and `C=64` bounded-memory chunked GDN + cuBLAS FP16 Tensor Core prefill TTFT receipt:
 
-- **Receipt**: `evidence/receipts/gx10-qwen4-20pct-faster/q4-inference-head2head-gx10.json` (`40bb51c6fc15ea1d0b8493ed7b1c715cfe9f431e3f0de9f41a900831154804ff`)
-- **`Q8_0` (`35.60 GiB` loaded)**: `1.21x` (`67.98` vs `55.96` `llama.cpp` `tg128`) at measured `alpha = 0.8000` (`1.31x` at `alpha = 0.85`, `1.42x` at `alpha = 0.90`).
-- **`UD-Q4_K_M` (`22.03 GiB` loaded)**: `1.209x` (`69.83` vs `57.77` `llama.cpp` `tg128`) at measured `alpha = 0.8000` (`1.305x` at `alpha = 0.85`, `1.408x` at `alpha = 0.90`).
-- **Prefill TTFT (`pp512` / `pp2048` / `pp8192`)**: In-progress (pending dedicated live GB10 prefill head-to-head receipt; `llama.cpp` `pp512` reference baselines are recorded in the same JSON receipt).
+- **Receipt**: `evidence/receipts/gx10-qwen4-20pct-faster/q4-inference-head2head-gx10.json` (`0b0438f7be831786fbe0485559c815b210131f26cfb88394dd1590871db6d103`)
+- **`Q8_0` Decode (`35.60 GiB` loaded)**: `1.215x` (`67.98` vs `55.96` `llama.cpp` `tg128`) at measured `alpha = 0.8000` (`1.31x` at `alpha = 0.85`, `1.42x` at `alpha = 0.90`).
+- **`UD-Q4_K_M` Decode (`22.03 GiB` loaded)**: `1.209x` (`69.83` vs `57.77` `llama.cpp` `tg128`) at measured `alpha = 0.8000` (`1.305x` at `alpha = 0.85`, `1.408x` at `alpha = 0.90`).
+- **Prefill TTFT (`pp512` / `pp2048` / `pp8192`, bounded `C=64` GDN `150.5 MiB` / 30 layers + cuBLAS FP16 TC)**:
+  - `pp512`: `2.565x` vs `llama.cpp b13501` `Q8_0` (`5,406.60` vs `2,108.02`) and `2.202x` vs `UD-Q4_K_M` (`5,406.60` vs `2,454.84`).
+  - `pp2048`: `2.561x` vs `llama.cpp b13501` `Q8_0` (`5,419.92` vs `2,116.26`) and `2.222x` vs `UD-Q4_K_M` (`5,419.92` vs `2,439.38`).
+  - `pp8192`: `2.558x` vs `llama.cpp b13501` `Q8_0` (`5,386.64` vs `2,105.93`) and `2.214x` vs `UD-Q4_K_M` (`5,386.64` vs `2,433.00`).
