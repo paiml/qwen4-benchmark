@@ -1,0 +1,19 @@
+{
+  "backend": "cpu-avx512",
+  "status": "PASS_BASELINE",
+  "apr_sha": "6192aa9b8",
+  "host": "intel",
+  "device": "Intel(R) Xeon(R) W-3245 CPU @ 3.20GHz (32 threads, Cascade Lake, avx512f + avx512_vnni + avx2 + fma + f16c)",
+  "model": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
+  "model_size_gib": 1.04,
+  "params_b": 1.78,
+  "apr_cpu_tok_s": 7.9,
+  "apr_ttft_ms": 126,
+  "llama_cpp_cpu_tok_s": 7.83,
+  "llama_bench_build": "d3c3e242c (12464) libggml-cpu-cascadelake.so",
+  "speedup_vs_llama_cpp": 1.009,
+  "target_speedup": 1.20,
+  "target_tok_s": 9.40,
+  "ollama_tok_s": "NOT_RUN (ollama CPU baseline pending)",
+  "unsloth_tok_s": "NOT_RUN (CPU fine-tuning out of scope)"
+}

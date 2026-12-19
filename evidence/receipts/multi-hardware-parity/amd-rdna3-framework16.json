@@ -1,0 +1,13 @@
+{
+  "backend": "wgpu-rdna3",
+  "status": "NOT_RUN",
+  "apr_sha": "5b1467336d",
+  "host": "framework16",
+  "device": "AMD Radeon RX 7700S (RADV NAVI33, Vulkan 1.4.318) + AMD Radeon 780M (RADV PHOENIX) + /dev/kfd",
+  "not_run_reason": "libamdhip64 not yet installed for native ROCm; release apr --features wgpu binary build on framework16 pending; live Zen4 CPU llama-bench captured below",
+  "model": "Qwen2.5-0.5B-Instruct-IQ4_XS.gguf",
+  "llama_cpp_zen4_cpu_tok_s": 114.63,
+  "llama_bench_build": "d3c3e242c (12464) libggml-cpu-zen4.so",
+  "ollama_tok_s": "NOT_RUN (ollama not installed on framework16)",
+  "unsloth_tok_s": "NOT_RUN (ROCm runtime not installed on framework16)"
+}
