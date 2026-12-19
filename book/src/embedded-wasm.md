@@ -104,6 +104,10 @@ All three hosts run the exact same SHA-256 `.opt.wasm` binaries on identical Nod
 - [`evidence/receipts/embedded-wasm-simd128/mini-m4-rmsnorm-q8k-fused.json`](https://github.com/paiml/qwen4-benchmark/blob/main/evidence/receipts/embedded-wasm-simd128/mini-m4-rmsnorm-q8k-fused.json) (`1.26x`, bit-identical, `#9224`)
 - [`evidence/receipts/embedded-wasm-simd128/gx10-arm64-rmsnorm-q8k-fused.json`](https://github.com/paiml/qwen4-benchmark/blob/main/evidence/receipts/embedded-wasm-simd128/gx10-arm64-rmsnorm-q8k-fused.json) (`1.03x`, bit-identical, `#9224`)
 - [`evidence/receipts/embedded-wasm-simd128/jetson-rmsnorm-q8k-fused.json`](https://github.com/paiml/qwen4-benchmark/blob/main/evidence/receipts/embedded-wasm-simd128/jetson-rmsnorm-q8k-fused.json) (`1.23x`, bit-identical, `#9224`)
+- [`evidence/receipts/embedded-wasm-simd128/mini-m4-swiglu-q8-fused.json`](https://github.com/paiml/qwen4-benchmark/blob/main/evidence/receipts/embedded-wasm-simd128/mini-m4-swiglu-q8-fused.json) (`2.00x` `Q8_K+bsums`, `#9228`)
+- [`evidence/receipts/embedded-wasm-simd128/qwen-wasm-swiglu-q8-x86.json`](https://github.com/paiml/qwen4-benchmark/blob/main/evidence/receipts/embedded-wasm-simd128/qwen-wasm-swiglu-q8-x86.json) (`1.28x` `Q8_K+bsums`, `#9228`)
+- [`evidence/receipts/embedded-wasm-simd128/gx10-arm64-swiglu-q8-fused.json`](https://github.com/paiml/qwen4-benchmark/blob/main/evidence/receipts/embedded-wasm-simd128/gx10-arm64-swiglu-q8-fused.json) (`1.08x` `Q8_K+bsums`, `#9228`)
+- [`evidence/receipts/embedded-wasm-simd128/jetson-swiglu-q8-fused.json`](https://github.com/paiml/qwen4-benchmark/blob/main/evidence/receipts/embedded-wasm-simd128/jetson-swiglu-q8-fused.json) / [`jetson-swiglu-q8-power.json`](https://github.com/paiml/qwen4-benchmark/blob/main/evidence/receipts/embedded-wasm-simd128/jetson-swiglu-q8-power.json) (`1.08x` `Q8_K+bsums`, live Jetson `tegrastats`, `#9228`)
 
 ## Jetson On-Device Power Telemetry (LIVE — Jetson Orin Nano Super)
 
