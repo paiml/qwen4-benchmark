@@ -1,6 +1,6 @@
 # `paiml/qwen4-benchmark`
 
-Reproducible head-to-head **Qwen4-35B-A3B** benchmark suite comparing **`aprender` (`apr`)**, **`llama.cpp`**, **`ollama`**, and **`PyTorch/Unsloth`** on **NVIDIA GB10 UMA (`gx10-gb10-128g`)**.
+Reproducible head-to-head **Qwen4-35B-A3B** benchmark suite comparing **`aprender` (`apr`)**, **`llama.cpp`**, **`ollama`**, **`vLLM`**, **`vllm-oxide`/`cuda-oxide`**, and **`PyTorch/Unsloth`** on **NVIDIA GB10 UMA (`gx10-gb10-128g`)** and multi-hardware targets.
 
 - **Live Scoreboard Book**: <https://paiml.github.io/qwen4-benchmark/>
 - **Frozen Contract**: [`contracts/qwen4-benchmark-v1.yaml`](contracts/qwen4-benchmark-v1.yaml)

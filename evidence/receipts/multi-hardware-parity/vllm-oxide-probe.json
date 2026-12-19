@@ -1,0 +1,49 @@
+{
+  "schema_version": "qwen4-vllm-oxide-baseline-v1",
+  "measured_utc": "2026-12-19T13:59:30Z",
+  "engine": "vllm-oxide / cuda-oxide",
+  "hosts": {
+    "gx10_gb10": {
+      "host": "gx10-a5b5",
+      "gpu": "NVIDIA GB10 (sm_121a, 119.6 GiB unified, CUDA 13.1)",
+      "status": "NOT_RUN",
+      "reason": "vllm-oxide/cuda-oxide not installed (which vllm-oxide/cuda-oxide: not found; no oxide/cuda/nvptx rustup toolchain; requires custom rustc codegen backend, NVIDIA-only, no GGUF Q4_K/Q8_0)"
+    },
+    "lambda_labs_rtx4090": {
+      "host": "lambda-labs",
+      "gpu": "NVIDIA GeForce RTX 4090 (24564 MiB, sm_89)",
+      "status": "NOT_RUN",
+      "reason": "vllm-oxide/cuda-oxide not installed (which vllm-oxide/cuda-oxide: not found; no oxide/cuda/nvptx rustup toolchain; requires custom rustc codegen backend, NVIDIA-only, no GGUF Q4_K/Q8_0)"
+    },
+    "apple_m4_mini": {
+      "host": "mini",
+      "gpu": "Apple M4 (Metal / WGPU)",
+      "status": "UNSUPPORTED",
+      "reason": "vllm-oxide/cuda-oxide is NVIDIA CUDA-only; Apple Metal and WGPU unsupported"
+    },
+    "amd_w5700x_intel": {
+      "host": "intel",
+      "gpu": "2x AMD Radeon Pro W5700X (gfx1010, Mesa RADV Vulkan)",
+      "status": "UNSUPPORTED",
+      "reason": "vllm-oxide/cuda-oxide is NVIDIA CUDA-only; AMD RDNA1 and WGPU unsupported"
+    },
+    "amd_rx7700s_framework16": {
+      "host": "framework16",
+      "gpu": "AMD Radeon RX 7700S (RADV NAVI33)",
+      "status": "UNSUPPORTED",
+      "reason": "vllm-oxide/cuda-oxide is NVIDIA CUDA-only; AMD RDNA3 and WGPU unsupported"
+    },
+    "intel_cpu_avx512": {
+      "host": "intel",
+      "gpu": "Intel Xeon W-3245 CPU (AVX-512)",
+      "status": "UNSUPPORTED",
+      "reason": "vllm-oxide/cuda-oxide is NVIDIA CUDA-only; CPU targets unsupported"
+    },
+    "jetson_wasm": {
+      "host": "jetson-orin-nano-super",
+      "gpu": "Embedded WASM SIMD128",
+      "status": "UNSUPPORTED",
+      "reason": "vllm-oxide/cuda-oxide is NVIDIA CUDA-only; WebAssembly / embedded SIMD128 unsupported"
+    }
+  }
+}

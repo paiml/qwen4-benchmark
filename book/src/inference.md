@@ -28,3 +28,9 @@ Committed live 40-layer NVIDIA GB10 (`sm_121a`, driver `590.48.01`) head-to-head
   - **Receipt**: `evidence/receipts/gx10-qwen4-20pct-faster/q4-ollama-probe-gx10.json` (`2b7b4869e28dc44548398d973c595690c11ea25108e5e5d85cc5ad93a6e3610c`)
   - **`gx10-a5b5` (`ollama 0.40.24`, GB10 `119.6 GiB`)**: `ollama create` imported the 2-shard `UD-Q4_K_M` GGUF, but `/api/generate` failed with HTTP `500` (`UNSUPPORTED_ON_LINUX_CUDA`: `unknown pre-tokenizer type: 'qwen4'` in Ollama's bundled Linux CUDA `llama-server`).
   - **`lambda-labs` (`ollama 0.40.19`, RTX 4090 `24 GiB`)**: `NOT_RUN` (same Linux CUDA backend without `qwen4` pre-tokenizer; `32.76 GiB` `UD-Q4_K_M` also exceeds `24 GiB` VRAM).
+- **`vLLM` Baseline Probe (`gx10` GB10 & `lambda-labs` RTX 4090)**:
+  - **Receipt**: `evidence/receipts/multi-hardware-parity/vllm-probe.json` (`b990191293953fc88cbdd5a3a6717dee2c2c16dfb58bdc1dabd4c65f84f41a5c`)
+  - **`gx10-a5b5` (NVIDIA GB10) & `lambda-labs` (RTX 4090)**: `NOT_RUN` (`vllm` not installed in system Python, venvs, `uv` tools, or Docker images); Apple Metal (`mini`), AMD RDNA1 (`intel`), WGPU, and Embedded WASM (`jetson`) are `UNSUPPORTED`.
+- **`vllm-oxide` / `cuda-oxide` Baseline Probe (`gx10` GB10 & `lambda-labs` RTX 4090)**:
+  - **Receipt**: `evidence/receipts/multi-hardware-parity/vllm-oxide-probe.json` (`eba4d7aa3651ebf5e176dedde795f7c6ef3472625288ad4381a0f220937c9c4b`)
+  - **`gx10-a5b5` (NVIDIA GB10) & `lambda-labs` (RTX 4090)**: `NOT_RUN` (`vllm-oxide`/`cuda-oxide` not installed; requires custom `rustc` codegen backend, NVIDIA-only, no GGUF `Q4_K`/`Q8_0`); Apple Metal (`mini`), AMD RDNA1/RDNA3, WGPU, CPU, and Embedded WASM (`jetson`) are `UNSUPPORTED`.
