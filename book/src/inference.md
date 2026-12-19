@@ -24,3 +24,7 @@ Committed live 40-layer NVIDIA GB10 (`sm_121a`, driver `590.48.01`) head-to-head
   - `pp512`: `2.565x` vs `llama.cpp b13501` `Q8_0` (`5,406.60` vs `2,108.02`) and `2.202x` vs `UD-Q4_K_M` (`5,406.60` vs `2,454.84`).
   - `pp2048`: `2.561x` vs `llama.cpp b13501` `Q8_0` (`5,419.92` vs `2,116.26`) and `2.222x` vs `UD-Q4_K_M` (`5,419.92` vs `2,439.38`).
   - `pp8192`: `2.558x` vs `llama.cpp b13501` `Q8_0` (`5,386.64` vs `2,105.93`) and `2.214x` vs `UD-Q4_K_M` (`5,386.64` vs `2,433.00`).
+- **`ollama` Linux CUDA Baseline Probe (`gx10` GB10 & `lambda-labs` RTX 4090)**:
+  - **Receipt**: `evidence/receipts/gx10-qwen4-20pct-faster/q4-ollama-probe-gx10.json` (`2b7b4869e28dc44548398d973c595690c11ea25108e5e5d85cc5ad93a6e3610c`)
+  - **`gx10-a5b5` (`ollama 0.40.24`, GB10 `119.6 GiB`)**: `ollama create` imported the 2-shard `UD-Q4_K_M` GGUF, but `/api/generate` failed with HTTP `500` (`UNSUPPORTED_ON_LINUX_CUDA`: `unknown pre-tokenizer type: 'qwen4'` in Ollama's bundled Linux CUDA `llama-server`).
+  - **`lambda-labs` (`ollama 0.40.19`, RTX 4090 `24 GiB`)**: `NOT_RUN` (same Linux CUDA backend without `qwen4` pre-tokenizer; `32.76 GiB` `UD-Q4_K_M` also exceeds `24 GiB` VRAM).

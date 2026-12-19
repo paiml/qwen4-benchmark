@@ -1,0 +1,21 @@
+{
+  "schema_version": "qwen4-ollama-baseline-v1",
+  "measured_utc": "2026-12-19T11:19:34Z",
+  "gx10_gb10": {
+    "host": "gx10-a5b5",
+    "gpu": "NVIDIA GB10 (sm_121a, 119.6 GiB unified, CUDA 13.1)",
+    "ollama_version": "0.40.24",
+    "model": "Qwen4-35B-A3B-UD-Q4_K_M (split 2-shard GGUF, 32.76 GiB)",
+    "ollama_create_status": "SUCCESS (imported both shards via Modelfile)",
+    "ollama_generate_status": "UNSUPPORTED_ON_LINUX_CUDA",
+    "http_status": 500,
+    "exact_error": "llama-server process has terminated: exit status 1: error loading model: error loading model vocabulary: unknown pre-tokenizer type: 'qwen4'",
+    "root_cause": "ollama v0.40.24 includes qwen4_exp in its Apple Silicon mlxrunner/model/qwen4_exp, but its bundled Linux CUDA llama-server does not yet implement the qwen4 pre-tokenizer."
+  },
+  "lambda_labs_rtx4090": {
+    "host": "lambda-labs",
+    "gpu": "NVIDIA GeForce RTX 4090 (24564 MiB)",
+    "ollama_version": "0.40.19",
+    "status": "NOT_RUN (older ollama v0.40.19 has same Linux CUDA llama-server without qwen4 pre-tokenizer, and 32.76 GiB UD-Q4_K_M exceeds 24 GiB VRAM)"
+  }
+}
