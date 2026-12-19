@@ -31,6 +31,9 @@ executed on Node.js v22.13.1 (V8 WASM SIMD128).
   - `qwen-wasm-kv-attn-before.json` / `qwen-wasm-kv-attn.json` — Qwen4 GQA (`16H/4KV/128D`) KV-cache attention `c512` (`3.35x`), `c2048` (`2.91x`), and `dot+axpy` (`5.59x` bit-identical, `max_abs_err = 1.66e-8`)
   - `qwen-wasm-bookend-before.json` / `qwen-wasm-bookend-after.json` — bookend kernels (`BF16` dot `49.37x`, `BF16->F32` `12.35x`, `F16->F32` `2.67x`, `argmax` `V=151,936`/`248,320` `1.65x`, all bit-identical)
   - `qwen4-wasm-token-e2e-before.json` / `qwen4-wasm-token-e2e-O3.json` / `qwen4-wasm-token-e2e-Oz.json` — full token-in -> token-out Qwen4 hybrid E2E decode exercising all 11 WASM PRs (`5.18x` at `-O3`, `5.15x` at `-Oz` with `-21.6 KB` smaller raw `.wasm`, `0 B` RAM overhead)
+  - `gx10-arm64-qwen4-e2e-{before,O3,Oz}.json` — real ARM64 silicon (`gx10-a5b5`, NVIDIA GB10 Cortex-X925/A725, `aarch64` Node v22.13.1 V8 WASM SIMD128 -> NEON): `8.36x` full E2E speedup at `-O3` (`60.46 ms` -> `7.24 ms`, `3.31 MB` RAM), `3.72x` at `-Oz`
+  - `gx10-arm64-bookend-{before,after}.json` — real ARM64 GB10 bookends (`BF16` dot `12.69x`, `BF16->F32` `5.26x`, vocab `argmax` `V=151,936`/`248,320` `3.69x`, all bit-identical)
+  - `gx10-arm64-kv-attn-{before,after}.json` — real ARM64 GB10 GQA KV-cache attention (`c512` `3.28x` / `18.11 GOPS`, `c2048` `2.64x` / `11.42 GOPS`, `dot+axpy` `5.46x` bit-identical)
 - **Jetson on-device power telemetry (`tegrastats` / INA3221 `W`, `tok/s/W`, `J/tok`)**:
   - Status: **`NOT_RUN`** (Jetson host unreachable on LAN at capture time; zero fabricated numbers).
   - Ready-to-run zero-Python telemetry harness: `scripts/run-jetson-wasm-power.sh` (`--self-test` verified).
