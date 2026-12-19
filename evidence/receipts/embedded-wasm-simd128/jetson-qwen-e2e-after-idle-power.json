@@ -1,0 +1,16 @@
+{
+  "label": "jetson-orin-nano-super-qwen-e2e-after-idle",
+  "timestamp": "2026-12-19T13:10:12Z",
+  "jetson_model": "NVIDIA Jetson Orin Nano Engineering Reference Developer Kit Super",
+  "l4t_release": "# R36 (release), REVISION: 5.0, GCID: 43688277, BOARD: generic, EABI: aarch64, DATE: Fri Jan 16 03:50:45 UTC 2026",
+  "nvpmodel": "NV Power Mode: MAXN_SUPER 2 ",
+  "wasm_sha256": "29d6ee594a1687aacc8bfa1213ff99ad68308f10e40678c5eb6c829163b4ad01",
+  "power_source": "tegrastats",
+  "power_samples": 14,
+  "mean_power_w": 8.9734,
+  "peak_power_w": 9.8320,
+  "decode_tok_s": 98.68,
+  "tok_s_per_w": 10.9969,
+  "joules_per_tok": 0.0909,
+  "bench_receipt": "<HOME>/wasm-bench/tmp/jetson-bench-19579.json"
+}
