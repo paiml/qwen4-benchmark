@@ -1,0 +1,30 @@
+{
+  "label": "x86-64-swiglu-q8-fused",
+  "timestamp": "2026-12-19T13:54:28.287Z",
+  "node_version": "v22.13.1",
+  "wasm_path": "<TMP>/wasm_swiglu_q8.opt.wasm",
+  "wasm_sha256": "e732c8a1195da891ac7d82c5d5f1f6b9e18e084eb6f82c9cdeef4926f256b0ab",
+  "wasm_bytes_raw": 769894,
+  "wasm_bytes_gzip": 202502,
+  "peak_linear_memory_bytes": 1179648,
+  "peak_linear_memory_mb": 1.13,
+  "cold_load_ms": 2.968,
+  "parity_max_abs_err": 1,
+  "swiglu_q8_0_d4096_x1000": {
+    "dim": 4096,
+    "iters": 1000,
+    "unfused_ms": 14.137,
+    "fused_ms": 12.651,
+    "speedup_fused_vs_unfused": 1.117,
+    "fused_gb_s": 2.954
+  },
+  "swiglu_q8_k_d4096_x1000": {
+    "dim": 4096,
+    "iters": 1000,
+    "unfused_ms": 13.922,
+    "fused_ms": 10.919,
+    "speedup_fused_vs_unfused": 1.275,
+    "fused_gb_s": 3.423,
+    "decode_tok_s": 91587.48
+  }
+}

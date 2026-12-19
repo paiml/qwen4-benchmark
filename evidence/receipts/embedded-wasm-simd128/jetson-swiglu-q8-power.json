@@ -1,0 +1,16 @@
+{
+  "label": "jetson-orin-nano-super-swiglu-q8-power",
+  "timestamp": "2026-12-19T13:54:43Z",
+  "jetson_model": "NVIDIA Jetson Orin Nano Engineering Reference Developer Kit Super",
+  "l4t_release": "# R36 (release), REVISION: 5.0, GCID: 43688277, BOARD: generic, EABI: aarch64, DATE: Fri Jan 16 03:50:45 UTC 2026",
+  "nvpmodel": "NV Power Mode: MAXN_SUPER 2 ",
+  "wasm_sha256": "e732c8a1195da891ac7d82c5d5f1f6b9e18e084eb6f82c9cdeef4926f256b0ab",
+  "power_source": "tegrastats",
+  "power_samples": 7,
+  "mean_power_w": 7.3464,
+  "peak_power_w": 7.4320,
+  "decode_tok_s": 41515.91,
+  "tok_s_per_w": 5651.1911,
+  "joules_per_tok": 0.0002,
+  "bench_receipt": "<HOME>/wasm-bench/tmp/jetson-bench-27407.json"
+}

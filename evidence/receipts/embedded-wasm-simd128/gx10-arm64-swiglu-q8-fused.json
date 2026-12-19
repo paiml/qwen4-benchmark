@@ -1,0 +1,30 @@
+{
+  "label": "gx10-arm64-swiglu-q8-fused",
+  "timestamp": "2026-12-19T13:54:40.768Z",
+  "node_version": "v22.13.1",
+  "wasm_path": "<HOME>/wasm-bench/wasm_swiglu_q8.opt.wasm",
+  "wasm_sha256": "e732c8a1195da891ac7d82c5d5f1f6b9e18e084eb6f82c9cdeef4926f256b0ab",
+  "wasm_bytes_raw": 769894,
+  "wasm_bytes_gzip": 202502,
+  "peak_linear_memory_bytes": 1179648,
+  "peak_linear_memory_mb": 1.13,
+  "cold_load_ms": 3.157,
+  "parity_max_abs_err": 1,
+  "swiglu_q8_0_d4096_x1000": {
+    "dim": 4096,
+    "iters": 1000,
+    "unfused_ms": 6.11,
+    "fused_ms": 6.244,
+    "speedup_fused_vs_unfused": 0.979,
+    "fused_gb_s": 5.986
+  },
+  "swiglu_q8_k_d4096_x1000": {
+    "dim": 4096,
+    "iters": 1000,
+    "unfused_ms": 5.334,
+    "fused_ms": 4.934,
+    "speedup_fused_vs_unfused": 1.081,
+    "fused_gb_s": 7.575,
+    "decode_tok_s": 202662.5
+  }
+}
