@@ -16,6 +16,7 @@ executed on Node.js v22.13.1 (V8 WASM SIMD128).
   - `agy/wasm32-simd128-q40-q5k` (`7970312a4c`) — WASM SIMD128 `Q4_0×Q8_0` (`5.74x`, bit-identical) and `Q5_K×f32` (`4.08x`), completing 100% of the embedded GGUF quant zoo
   - `agy/wasm32-simd128-rope-swiglu-softmax` (`35bb7dad3d`, `paiml/aprender#9165`) — WASM SIMD128 `f32x4` RoPE (`3.45x`, bit-identical), Cody-Waite degree-6 `exp_f32x4` SwiGLU (`3.26x`, bit-identical), and 3-pass Softmax (`2.75x`, `max_abs_err = 2.38e-7`)
   - `agy/wasm32-simd128-kv-attention` (`fc42783094`, `paiml/aprender#9166`) — WASM SIMD128 4-way unrolled `kv_dot_f32` + 2-way `kv_axpy_f32` + zero-alloc `kv_attention_head_f32` (`5.59x` `dot+axpy` bit-identical, `3.35x` GQA `c512`, `2.91x` GQA `c2048`, `max_abs_err = 1.66e-8`)
+  - `agy/wasm32-simd128-bookend-argmax-bf16` (`33d1948e72`, `paiml/aprender#9171`) — WASM SIMD128 zero-alloc `BF16` dot (`49.37x`), `BF16->F32` (`12.35x`), `F16->F32` (`2.67x`), and `sampling::argmax` (`1.65x`, `V=151,936`/`248,320`), all bit-identical; closes 100% SIMD128 token-in -> token-out Qwen4 E2E (`5.18x` `-O3`, `5.15x` `-Oz`)
 - **Artifacts**:
   - `qwen-jetson-wasm-before.json` — scalar baseline (`Q4_K×Q8_K`, `Q4_K×Q8_K` bsums, `Q8_0×Q8_0`)
   - `qwen-jetson-wasm-final.json` — WASM SIMD128 + `wasm-opt -O3` (`2.34x`, `2.71x`, `6.96x` speedup; bit-identical `Q8_0` checksum)
@@ -28,6 +29,8 @@ executed on Node.js v22.13.1 (V8 WASM SIMD128).
   - `qwen-wasm-q40-q5k-before.json` / `qwen-wasm-q40-q5k.json` — `Q4_0×Q8_0` (`5.74x` bit-identical) and `Q5_K×f32` (`4.08x`)
   - `qwen-wasm-rope-swiglu-softmax-before.json` / `qwen-wasm-rope-swiglu-softmax.json` — `RoPE` (`3.45x` bit-identical), `SwiGLU` (`3.26x` bit-identical), and `Softmax` (`2.75x`, `max_abs_err = 2.38e-7`)
   - `qwen-wasm-kv-attn-before.json` / `qwen-wasm-kv-attn.json` — Qwen4 GQA (`16H/4KV/128D`) KV-cache attention `c512` (`3.35x`), `c2048` (`2.91x`), and `dot+axpy` (`5.59x` bit-identical, `max_abs_err = 1.66e-8`)
+  - `qwen-wasm-bookend-before.json` / `qwen-wasm-bookend-after.json` — bookend kernels (`BF16` dot `49.37x`, `BF16->F32` `12.35x`, `F16->F32` `2.67x`, `argmax` `V=151,936`/`248,320` `1.65x`, all bit-identical)
+  - `qwen4-wasm-token-e2e-before.json` / `qwen4-wasm-token-e2e-O3.json` / `qwen4-wasm-token-e2e-Oz.json` — full token-in -> token-out Qwen4 hybrid E2E decode exercising all 11 WASM PRs (`5.18x` at `-O3`, `5.15x` at `-Oz` with `-21.6 KB` smaller raw `.wasm`, `0 B` RAM overhead)
 - **Jetson on-device power telemetry (`tegrastats` / INA3221 `W`, `tok/s/W`, `J/tok`)**:
   - Status: **`NOT_RUN`** (Jetson host unreachable on LAN at capture time; zero fabricated numbers).
   - Ready-to-run zero-Python telemetry harness: `scripts/run-jetson-wasm-power.sh` (`--self-test` verified).
