@@ -1,6 +1,8 @@
+07296062ca1dd0c50cd9adf4c3fe8d91b851a321a5c8714c4affd57b91d9e016  q4-verb-03-quantize-gx10-receipt.json
+40bb51c6fc15ea1d0b8493ed7b1c715cfe9f431e3f0de9f41a900831154804ff  q4-inference-head2head-gx10.json
 8b063c3e19c99b045d69142e3fc348facfea6833fce296997c634bdb3117e2df  q4-gb10-ptx-parity-receipt.json
+97e5499544a112ab50630dddd839e2069561ea3046bc01811bb69b3ed053ad07  q4-qlora-cli-main-gx10-receipt.json
+a8b3b9b64ab4857e47a9b26b655f32e6442ca9a0715047a28e7e87be5951a9ed  q4-verb-01b-02a-gx10-receipt.json
 c381cb05cc57b6b0a97425d96bc7576a2578fc6c7213a882c574779dd55ccb92  q4-qlora-competitor-baseline-gx10.json
 f2fa0e0d9d9934bfb78b7168e11cc9188594fa4c81a2ebf24b5ea11e3fa92e8e  q4-qlora-head2head-v2-gx10.json
-a8b3b9b64ab4857e47a9b26b655f32e6442ca9a0715047a28e7e87be5951a9ed  q4-verb-01b-02a-gx10-receipt.json
 f324ece8a8f3a8522ade435e1592774ec47672e2e18cf52fcd7c319b1f5ff4fc  q4-verb-02c-gx10-receipt.json
-07296062ca1dd0c50cd9adf4c3fe8d91b851a321a5c8714c4affd57b91d9e016  q4-verb-03-quantize-gx10-receipt.json
