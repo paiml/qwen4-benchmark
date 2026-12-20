@@ -1,0 +1,23 @@
+{
+  "label": "q4k-f32-decode-matvec4-x86",
+  "timestamp": "2026-12-20T04:11:30.950Z",
+  "node_version": "v22.13.1",
+  "wasm_path": "wasm_q4k_f32_matvec4.opt.wasm",
+  "wasm_sha256": "13d87546b9618e383771967d5079dee73ae66f0939226fa817c1fe00563f9302",
+  "wasm_bytes_raw": 859319,
+  "wasm_bytes_gzip": 223667,
+  "peak_linear_memory_bytes": 1835008,
+  "peak_linear_memory_mb": 1.75,
+  "cold_load_ms": 2.747,
+  "parity_max_abs_err": 0.000030517578125,
+  "q4k_f32_1024x1024_x40": {
+    "out_dim": 1024,
+    "in_dim": 1024,
+    "iters": 40,
+    "matvec1_ms": 11.708,
+    "matvec4_ms": 6.947,
+    "speedup_matvec4_vs_matvec1": 1.685,
+    "matvec4_gops": 12.07,
+    "decode_tok_s": 5757.51
+  }
+}
