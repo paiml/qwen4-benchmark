@@ -1,0 +1,23 @@
+{
+  "label": "gx10-arm64-q5k-decode-matvec4",
+  "timestamp": "2026-12-19T22:59:09.212Z",
+  "node_version": "v22.13.1",
+  "wasm_path": "<HOME>/wasm-bench/wasm_q5k_matvec4.opt.wasm",
+  "wasm_sha256": "95249d2d90b44a700dc4e1d174cdd150e7a03a658fa6236cc80d4a2a160768e4",
+  "wasm_bytes_raw": 849342,
+  "wasm_bytes_gzip": 225363,
+  "peak_linear_memory_bytes": 1966080,
+  "peak_linear_memory_mb": 1.88,
+  "cold_load_ms": 3.625,
+  "parity_max_abs_err": 0.0000457763671875,
+  "q5k_f32_1024x1024_x40": {
+    "out_dim": 1024,
+    "in_dim": 1024,
+    "iters": 40,
+    "matvec1_ms": 7.351,
+    "matvec4_ms": 6.025,
+    "speedup_matvec4_vs_matvec1": 1.22,
+    "matvec4_gops": 13.92,
+    "decode_tok_s": 6638.66
+  }
+}
