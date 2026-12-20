@@ -1,0 +1,16 @@
+{
+  "label": "iq4nl-decode-matvec4-jetson",
+  "timestamp": "2026-12-20T11:04:39Z",
+  "jetson_model": "NVIDIA Jetson Orin Nano Engineering Reference Developer Kit Super",
+  "l4t_release": "# R36 (release), REVISION: 5.0, GCID: 43688277, BOARD: generic, EABI: aarch64, DATE: Fri Jan 16 03:50:45 UTC 2026",
+  "nvpmodel": "NV Power Mode: MAXN_SUPER 2 ",
+  "wasm_sha256": "8ed88b583fcad3fdc914c7870e3cfdcc06c6bdbc972da418c6b9ff561560957c",
+  "power_source": "tegrastats",
+  "power_samples": 8,
+  "mean_power_w": 7.4219,
+  "peak_power_w": 7.4710,
+  "decode_tok_s": 1405.7,
+  "tok_s_per_w": 189.3989,
+  "joules_per_tok": 0.0053,
+  "bench_receipt": "./jetson-bench-112881.json"
+}

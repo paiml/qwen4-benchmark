@@ -1,0 +1,23 @@
+{
+  "label": "iq4nl-decode-matvec4-jetson",
+  "timestamp": "2026-12-20T11:04:38.429Z",
+  "node_version": "v22.13.1",
+  "wasm_path": "./wasm_iq4nl_matvec4.opt.wasm",
+  "wasm_sha256": "8ed88b583fcad3fdc914c7870e3cfdcc06c6bdbc972da418c6b9ff561560957c",
+  "wasm_bytes_raw": 917384,
+  "wasm_bytes_gzip": 239341,
+  "peak_linear_memory_bytes": 2162688,
+  "peak_linear_memory_mb": 2.06,
+  "cold_load_ms": 7.088,
+  "parity_max_abs_err": 0,
+  "iq4nl_1024x1024_x40": {
+    "out_dim": 1024,
+    "in_dim": 1024,
+    "iters": 40,
+    "matvec1_scalar_ms": 103.526,
+    "matvec4_simd128_ms": 28.485,
+    "speedup_matvec4_vs_scalar": 3.634,
+    "matvec4_gops": 2.94,
+    "decode_tok_s": 1404.27
+  }
+}
