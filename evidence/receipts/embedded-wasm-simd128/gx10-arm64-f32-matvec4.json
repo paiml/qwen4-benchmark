@@ -1,0 +1,23 @@
+{
+  "label": "f32-decode-matvec4-gx10-arm64",
+  "timestamp": "2026-12-20T07:43:48.953Z",
+  "node_version": "v22.13.1",
+  "wasm_path": "./wasm_f32_matvec4.opt.wasm",
+  "wasm_sha256": "b5fd05799b9b1ec92a0581b764dc0ab134840c61f3c62b654be3b3cb099486e2",
+  "wasm_bytes_raw": 896888,
+  "wasm_bytes_gzip": 234908,
+  "peak_linear_memory_bytes": 5570560,
+  "peak_linear_memory_mb": 5.31,
+  "cold_load_ms": 3.116,
+  "parity_max_abs_err": 0,
+  "f32_1024x1024_x40": {
+    "out_dim": 1024,
+    "in_dim": 1024,
+    "iters": 40,
+    "matvec1_scalar_ms": 21.617,
+    "matvec4_simd128_ms": 3.317,
+    "speedup_matvec4_vs_scalar": 6.517,
+    "matvec4_gops": 25.29,
+    "decode_tok_s": 12059.12
+  }
+}
