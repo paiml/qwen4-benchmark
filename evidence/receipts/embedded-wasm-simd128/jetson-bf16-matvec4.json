@@ -1,0 +1,23 @@
+{
+  "label": "bf16-f32-decode-matvec4-jetson",
+  "timestamp": "2026-12-20T06:55:41.157Z",
+  "node_version": "v22.13.1",
+  "wasm_path": "wasm_bf16_matvec4.opt.wasm",
+  "wasm_sha256": "1da933d808dca5aeffa4aec6700f6b8b760e9e5034e45f3ff64cacaf0ecffe1b",
+  "wasm_bytes_raw": 889401,
+  "wasm_bytes_gzip": 235079,
+  "peak_linear_memory_bytes": 3407872,
+  "peak_linear_memory_mb": 3.25,
+  "cold_load_ms": 5.745,
+  "parity_max_abs_err": 0,
+  "bf16_f32_1024x1024_x40": {
+    "out_dim": 1024,
+    "in_dim": 1024,
+    "iters": 40,
+    "matvec1_dequant_ms": 69.344,
+    "matvec4_simd128_ms": 19.47,
+    "speedup_matvec4_vs_dequant": 3.562,
+    "matvec4_gops": 4.31,
+    "decode_tok_s": 2054.43
+  }
+}
