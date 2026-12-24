@@ -80,7 +80,7 @@ check_json_hashes() {
                 line = $0
                 sub(/^[^"]*"/, "", line)
                 sub(/".*/, "", line)
-                if (line !~ /^[0-9a-f]{64}$/) {
+                if (length(line) != 64 || line ~ /[^0-9a-f]/) {
                     print NR ": " line
                 }
             }
@@ -90,7 +90,7 @@ check_json_hashes() {
             line = $0
             sub(/.*"[a-zA-Z0-9_]*sha256[a-zA-Z0-9_]*"[[:space:]]*:[[:space:]]*"/, "", line)
             sub(/".*/, "", line)
-            if (line !~ /^[0-9a-f]{64}$/) {
+            if (length(line) != 64 || line ~ /[^0-9a-f]/) {
                 print NR ": " line
             }
         }
@@ -146,10 +146,21 @@ check_private_names() {
         printf 'FAIL: the words under %s could not be listed\n' "$root_dir" >&2
         return 1
     fi
-    found="$(env -C "$words_dir" find . -type f -exec sha256sum {} + |
+    # receipts that hold a plain word cannot leave the word folder empty
+    if [[ -z "$(find "$words_dir" -type f -print -quit)" ]] &&
+        LC_ALL=C grep -a -i -q -E '(^|[^a-z0-9_-])[a-z]{6,12}([^a-z0-9_-]|$)' < <(find "$root_dir" -type f -exec sed "$own" {} +); then
+        rm -rf "${words_dir:?}"
+        printf 'FAIL: the word folder for %s is empty\n' "$root_dir" >&2
+        return 1
+    fi
+    if ! found="$(env -C "$words_dir" find . -type f -exec sha256sum {} + |
         awk -v listed="${PRIVATE_NAME_SHA256[*]}" '
             BEGIN { n = split(listed, l, " "); for (i = 1; i <= n; i++) bad[l[i]] = 1 }
-            ($1 in bad) { print substr($2, 3) }')"
+            ($1 in bad) { print substr($2, 3) }')"; then
+        rm -rf "${words_dir:?}"
+        printf 'FAIL: the words under %s could not be hashed\n' "$root_dir" >&2
+        return 1
+    fi
     rm -rf "${words_dir:?}"
     if [[ -z "$found" ]]; then
         return 0
@@ -320,10 +331,19 @@ run_self_test() {
         rc=1
     fi
 
+    # Test 9: a sha256sum that fails must not read as "no name found"
+    mkdir -p "${test_dir}/stub"
+    printf '#!/bin/sh\nexit 1\n' > "${test_dir}/stub/sha256sum"
+    chmod +x "${test_dir}/stub/sha256sum"
+    if PATH="${test_dir}/stub:${PATH}" check_private_names "${test_dir}/own" >/dev/null 2>&1; then
+        printf 'SELF-TEST FAIL: a failing sha256sum was read as no name found\n' >&2
+        rc=1
+    fi
+
     if [[ "$rc" -ne 0 ]]; then
         return 1
     fi
-    printf 'SELF-TEST PASS: ci-check-receipts.sh (8/8 assertions)\n'
+    printf 'SELF-TEST PASS: ci-check-receipts.sh (9/9 assertions)\n'
     return 0
 }
 
