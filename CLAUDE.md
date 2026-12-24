@@ -1,35 +1,35 @@
-# Claude Code Configuration for my-project
+# qwen4-benchmark
 
-## Code Search Policy
+Benchmark receipts for Qwen4-35B-A3B and the scoreboard book made from them.
+Everything here is public: no host name, user name, home path or inner address. Name a machine by its kind.
 
-**ALWAYS prefer `pmat query` over grep/glob for code search.**
+## Layout
+- `src/lib.rs` the `qwen4-bench` harness; `src/main.rs` stays at 25 lines or fewer
+- `book/src/` the pages; `book/generated/` the tables, written by `cargo run -- render`, never by hand
+- `evidence/receipts/` run receipts; each folder that holds files has a `SHA256SUMS`
+- `contracts/qwen4-benchmark-v1.yaml` cells, fairness rules and the verdicts `PASS`, `FAIL`, `REFUSED`, `TIMEOUT`, `UNSUPPORTED`
 
-`pmat query` returns quality-annotated, semantically ranked results with TDG grades,
-complexity, fault patterns, and call graphs.
+## What a page may claim
+- A figure comes from a run whose log or receipt lies under `evidence/`, and the page names that file.
+- A figure worked out from other figures says so. It is never set beside a measured one as if it were a run.
+- No run yet: write "not measured". Never type an output block by hand.
+- `ci-check-claims.sh` refuses hand-typed figures with a unit such as `tok/s` in `README.md` and `book/src/`; do not word around it.
+- Never delete or move an evidence file. A redacted receipt gets its new digest and says "redacted".
 
-| Task | Command |
-|------|---------|
-| Find functions by intent | `pmat query "error handling" --limit 10` |
-| Find high-quality examples | `pmat query "serialize" --min-grade A` |
-| Regex search | `pmat query --regex "fn\s+handle_\w+" --limit 10` |
-| Literal string search | `pmat query --literal "unwrap()" --limit 10` |
-| Include source code | `pmat query "tokenize" --include-source` |
-
-## Quality Standards
-
-- Run `pmat comply check` before committing
-- Run `pmat quality-gate` to validate code quality
-- Run `pmat analyze complexity --file <path>` for per-file metrics
-
-## Coverage
-
-Use `cargo llvm-cov` exclusively (NEVER use cargo-tarpaulin).
-
-```bash
-pmat query --coverage-gaps --limit 30 --exclude-tests
+## Checks before a pull request
+```text
+for s in scripts/*.sh; do bash -n "$s"; done
+scripts/ci-check-receipts.sh --self-test && scripts/ci-check-receipts.sh
+scripts/ci-check-claims.sh --self-test && scripts/ci-check-claims.sh
+cargo fmt --check
+cargo clippy --all-targets -- -D warnings
+cargo test
+cargo llvm-cov --lib --fail-under-lines 100
+cargo deny check
+cargo run -- render --check
+mdbook build book
 ```
 
-## Git Workflow
-
-- Work directly on master branch
-- Run pre-commit hooks: `pmat hooks init`
+## Git and search
+- A change goes by branch and pull request; the `gate` job of `ci.yml` needs the other three jobs.
+- For code search use `pmat query`.
