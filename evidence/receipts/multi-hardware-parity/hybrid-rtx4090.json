@@ -3,7 +3,7 @@
   "status": "NOT_RUN",
   "apr_sha": "a5865c4075",
   "receipt_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
-  "host": "lambda-labs",
+  "host": "rtx4090-box",
   "device": "NVIDIA GeForce RTX 4090 (24035 MiB VRAM, sm_89) + 192 GiB System RAM",
   "fallback_used": false,
   "not_run_reason": "OwnedQuantizedModelHybrid runtime wiring (MHW-HYBRID-03) pending merge of armed #9185 + #9209; live llama-bench -ngl baselines captured below",

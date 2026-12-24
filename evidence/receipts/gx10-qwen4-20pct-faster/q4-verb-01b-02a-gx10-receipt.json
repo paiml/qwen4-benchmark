@@ -1,7 +1,7 @@
 {
   "receipt_id": "Q4-VERB-01b-02a-GX10-LIVE",
   "timestamp_utc": "2026-12-18T17:04:40Z",
-  "host": "gx10-gb10-128g",
+  "host": "gb10-128g",
   "aprender_commit": "origin/main (includes #9111, #9119, #9123)",
   "apr_binary": "<home>/src/aprender-qwen4-verify/target/release/apr",
   "competitor_baseline": {

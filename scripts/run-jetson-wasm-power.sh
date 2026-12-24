@@ -104,7 +104,7 @@ WASM_PATH="$1"
 BENCH_JS="$2"
 OUT_JSON="$3"
 LABEL="${4:-jetson-wasm-power}"
-TMP_ROOT="${TMPDIR:-/mnt/nvme-raid0/tmp/noah}"
+TMP_ROOT="${TMPDIR:-/tmp}"
 mkdir -p "$TMP_ROOT"
 
 for req in "$WASM_PATH" "$BENCH_JS"; do

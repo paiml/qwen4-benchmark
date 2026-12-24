@@ -1,7 +1,7 @@
 {
-  "gate": "F-Q4F-005 (Pillar 2 apr validate & apr validate --checksum on gx10)",
+  "gate": "F-Q4F-005 (Pillar 2 apr validate & apr validate --checksum on the GB10 box)",
   "verdict": "PASS",
-  "host": "gx10-gb10-128g",
+  "host": "gb10-128g",
   "pr": "#9135 (Q4-VERB-02c, cop-q4-verb-02c @ 9ae45bcc34)",
   "validate_header_only": {
     "shard": "<home>/models/qwen4-35b-a3b/UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf (23.66 GB, 911 tensors)",

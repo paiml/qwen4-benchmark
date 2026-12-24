@@ -4,34 +4,34 @@
   "engine": "vLLM",
   "hosts": {
     "gx10_gb10": {
-      "host": "gx10-a5b5",
+      "host": "gb10-host",
       "gpu": "NVIDIA GB10 (sm_121a, 119.6 GiB unified, CUDA 13.1)",
       "status": "NOT_RUN",
       "reason": "vllm not installed (which vllm: not found; system python3, <HOME>/venvs/pytorch-canary, <HOME>/venvs/unsloth: ModuleNotFoundError: No module named 'vllm'; no uv tool or docker image)"
     },
-    "lambda_labs_rtx4090": {
-      "host": "lambda-labs",
+    "rtx4090_box": {
+      "host": "rtx4090-box",
       "gpu": "NVIDIA GeForce RTX 4090 (24564 MiB, sm_89)",
       "status": "NOT_RUN",
       "reason": "vllm not installed (which vllm: not found; system python3: ModuleNotFoundError: No module named 'vllm'; no uv tool or docker image)"
     },
     "apple_m4_mini": {
-      "host": "mini",
+      "host": "m4-desktop",
       "gpu": "Apple M4 (Metal / WGPU)",
       "status": "UNSUPPORTED",
       "reason": "vLLM does not support Apple Silicon Metal or WGPU backends"
     },
     "amd_w5700x_intel": {
-      "host": "intel",
+      "host": "xeon-box",
       "gpu": "2x AMD Radeon Pro W5700X (gfx1010, Mesa RADV Vulkan)",
       "status": "UNSUPPORTED",
-      "reason": "vLLM requires ROCm HIP (libamdhip64 absent on intel; gfx1010 RDNA1 unsupported by ROCm vLLM)"
+      "reason": "vLLM requires ROCm HIP (libamdhip64 absent on xeon-box; gfx1010 RDNA1 unsupported by ROCm vLLM)"
     },
     "amd_rx7700s_framework16": {
-      "host": "framework16",
+      "host": "rx7700s-laptop",
       "gpu": "AMD Radeon RX 7700S (RADV NAVI33)",
       "status": "NOT_RUN",
-      "reason": "ROCm runtime and vllm not installed on framework16"
+      "reason": "ROCm runtime and vllm not installed on rx7700s-laptop"
     },
     "jetson_wasm": {
       "host": "jetson-orin-nano-super",

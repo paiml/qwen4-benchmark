@@ -2,7 +2,7 @@
   "backend": "wgpu",
   "status": "PASS",
   "apr_sha": "09b0e56759933dbf7073c3fa8322d23b13f0322f",
-  "host": "intel (AMD Radeon Pro W5700X Navi10 gfx1010, Mesa RADV Vulkan 1.3.255)",
+  "host": "xeon-box (AMD Radeon Pro W5700X Navi10 gfx1010, Mesa RADV Vulkan 1.3.255)",
   "model": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
   "fallback_used": false,
   "cosine": 0.9999,
@@ -13,7 +13,7 @@
   "ollama_tok_s": 33.53,
   "speedup_vs_ollama": 0.0101,
   "unsloth_status": "NOT_RUN",
-  "unsloth_reason": "ROCm/PyTorch/unsloth not installed on intel (RADV Vulkan only).",
+  "unsloth_reason": "ROCm/PyTorch/unsloth not installed on xeon-box (RADV Vulkan only).",
   "notes": "Live MHW-WGPU-01 parity verified (16/16 tokens identical to CPU, 32/32 identical to Apple M4, fell_back=false); ollama=33.53 tok/s; F32 dequant baseline before MHW-WGPU-02 quantized GEMV.",
   "receipt_sha256": "7c021365c3e638f357428ec6a003e9396416461ec35ac48d7b53c46448e99a38"
 }

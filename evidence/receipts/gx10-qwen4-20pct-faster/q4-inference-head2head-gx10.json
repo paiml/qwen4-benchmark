@@ -1,7 +1,7 @@
 {
   "schema_version": "qwen4-inference-head2head-v1",
   "measured_utc": "2026-12-19T08:11:47Z",
-  "host": "gx10-a5b5",
+  "host": "gb10-host",
   "gpu": "NVIDIA GB10",
   "compute_capability": "sm_121a",
   "driver": "590.48.01",

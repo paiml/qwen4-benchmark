@@ -1,7 +1,7 @@
 {
   "receipt": "q4-gb10-ptx-parity-receipt",
   "timestamp_utc": "2026-12-18T18:06:26Z",
-  "host": "gx10",
+  "host": "gb10-box",
   "gpu": "NVIDIA GB10",
   "sm_arch": "sm_121a",
   "cuda_toolchain": "cuda_13.3.r13.3/compiler.38244171_0",

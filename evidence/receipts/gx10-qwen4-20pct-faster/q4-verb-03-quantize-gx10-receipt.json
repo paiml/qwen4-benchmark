@@ -1,6 +1,6 @@
 {
   "ticket": "Q4-VERB-03",
-  "host": "gx10-gb10-128g",
+  "host": "gb10-128g",
   "cpu": "NVIDIA Grace ARM64 (20 cores)",
   "filesystem": "/dev/shm (tmpfs, zero NVMe / zero SMB bottleneck)",
   "branch": "cop-q4-verb-03",
@@ -23,7 +23,7 @@
   "strict_dominance_min_apr_over_isolated_best_competitor": 1.607,
   "median_speedup_vs_isolated_best": 1.688,
   "gate_target": 1.20,
-  "verdict": "PASS (>= 1.20x strict dominance on gx10)",
+  "verdict": "PASS (>= 1.20x strict dominance on the GB10 box)",
   "optimizations": [
     "1-pass direct APR v2 writer (eliminates tempfile double-write & finalize copy)",
     "64-superblock batched Rayon direct Q8_0/F16/BF16 -> Q4_K (64x fewer heap allocs)",

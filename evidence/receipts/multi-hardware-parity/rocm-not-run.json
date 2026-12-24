@@ -2,9 +2,9 @@
   "backend": "rocm",
   "status": "NOT_RUN",
   "apr_sha": "09b0e56759933dbf7073c3fa8322d23b13f0322f",
-  "host": "intel (2x AMD Radeon Pro W5700X gfx1010, /dev/kfd present) / framework16 (10.42.0.18 offline)",
+  "host": "xeon-box (2x AMD Radeon Pro W5700X gfx1010, /dev/kfd present) / rx7700s-laptop (<LAN-addr> offline)",
   "fallback_used": false,
-  "not_run_reason": "libamdhip64.so.{6,5} and libhiprtc.so.{6,5} not installed on intel and framework16 is offline; AMD GPU currently exercised via Mesa RADV Vulkan WGPU.",
+  "not_run_reason": "libamdhip64.so.{6,5} and libhiprtc.so.{6,5} not installed on xeon-box and rx7700s-laptop is offline; AMD GPU currently exercised via Mesa RADV Vulkan WGPU.",
   "ollama_status": "NOT_RUN",
   "unsloth_status": "NOT_RUN",
   "receipt_sha256": "5e882eccab42eb5dc136484da90ddfae88a2a50b3becc5cf129c82a9c43a64a2"

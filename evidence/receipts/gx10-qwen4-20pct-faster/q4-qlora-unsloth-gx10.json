@@ -1,7 +1,7 @@
 {
   "schema_version": "qwen4-qlora-unsloth-v1",
   "measured_utc": "2026-12-19T11:13:00Z",
-  "host": "gx10-a5b5",
+  "host": "gb10-host",
   "gpu": "NVIDIA GB10 (sm_121a)",
   "protocol": "3x runs (5 warmup steps + 50 measured steps per run, identical dims/lr/dtype to q4-qlora-head2head-v2-gx10.json)",
   "dims": {
@@ -61,6 +61,6 @@
     "meets_1_20x_strict_dominance": true
   },
   "lambda_labs_rtx4090_status": {
-    "unsloth": "NOT_RUN (unsloth not installed on lambda-labs)"
+    "unsloth": "NOT_RUN (unsloth not installed on rtx4090-box)"
   }
 }

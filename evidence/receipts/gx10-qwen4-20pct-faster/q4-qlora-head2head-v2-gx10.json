@@ -1,7 +1,7 @@
 {
   "gate": "F-Q4F-006 + F-Q4F-002 (Pillar 3 QLoRA on GB10 sm_121a)",
   "verdict": "PASS",
-  "host": "gx10-gb10-128g",
+  "host": "gb10-128g",
   "gpu": "NVIDIA GB10 (sm_121a)",
   "protocol": "3x interleaved ABAB (5 warmup steps + 50 measured steps per run)",
   "dims": { "M": 512, "N": 2048, "K": 2048, "R": 16, "alpha": 32.0, "lr": 0.0002, "steps": 50 },
