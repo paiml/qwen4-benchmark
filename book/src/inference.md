@@ -24,7 +24,7 @@ Full-model decode and prefill on the GB10 box (driver `590.48.01`) were measured
 **`apr` on this model: not measured on the released program.** The `apr` figures that stood here were calculated from kernel times, the decode ones also from an acceptance rate assumed from five drafted tokens; no full run of the model stood behind them. Hand measurements of builds newer than `0.82.0` are recorded in [aprender#9707](https://github.com/paiml/aprender/issues/9707) and [aprender#9631](https://github.com/paiml/aprender/issues/9631).
 
 - **`ollama` Linux CUDA Baseline Probe (GB10 box and RTX 4090 box)**:
-  - **Receipt**: `evidence/receipts/gx10-qwen4-20pct-faster/q4-ollama-probe-gx10.json` (`f8cf61f7559bfa6fdf34980a00c96728a1d27481b47771a806da0cd0749f7be9`)
+  - **Receipt**: `evidence/receipts/gx10-qwen4-20pct-faster/q4-ollama-probe-gx10.json` (`67e6019a770fe038216178bdb643ac1408aabcfe6f383a127a3c4bc34e9b8a7d`)
   - **GB10 box (`ollama 0.40.24`)**: `ollama create` imported the 2-shard `UD-Q4_K_M` GGUF, but `/api/generate` failed with HTTP `500` (`UNSUPPORTED_ON_LINUX_CUDA`: `unknown pre-tokenizer type: 'qwen4'` in Ollama's bundled Linux CUDA `llama-server`).
   - **RTX 4090 box (`ollama 0.40.19`)**: `NOT_RUN` (same Linux CUDA backend without `qwen4` pre-tokenizer; the `UD-Q4_K_M` model file is also larger than the card's memory).
 
@@ -36,8 +36,8 @@ The sizes, as the `ollama` probe receipt gives them:
 ```
 
 - **`vLLM` Baseline Probe (GB10 box and RTX 4090 box)**:
-  - **Receipt**: `evidence/receipts/multi-hardware-parity/vllm-probe.json` (`b196c0280f745557ab77aa3cd95770d4ab08a4a5756f810163b247cc73bab264`)
+  - **Receipt**: `evidence/receipts/multi-hardware-parity/vllm-probe.json` (`7153a43a72c22c6f40e9346e73c206a2a48ff82f4fef3d92c1fbd56995c32223`)
   - **GB10 box and RTX 4090 box**: `NOT_RUN` (`vllm` not installed in system Python, venvs, `uv` tools, or Docker images); Apple Metal, AMD RDNA1, WGPU, and Embedded WASM (Jetson) are `UNSUPPORTED`.
 - **`vllm-oxide` / `cuda-oxide` Baseline Probe (GB10 box and RTX 4090 box)**:
-  - **Receipt**: `evidence/receipts/multi-hardware-parity/vllm-oxide-probe.json` (`14be0f2b0e522ac343181ccba58bb50847c58cc79f3ee5d747e24a256f756355`)
+  - **Receipt**: `evidence/receipts/multi-hardware-parity/vllm-oxide-probe.json` (`a3efc1229f9a912b9a16ab59804fb064f04faebab76bf3d4c8631a3fc40f3e8a`)
   - **GB10 box and RTX 4090 box**: `NOT_RUN` (`vllm-oxide`/`cuda-oxide` not installed; requires custom `rustc` codegen backend, NVIDIA-only, no GGUF `Q4_K`/`Q8_0`); Apple Metal, AMD RDNA1/RDNA3, WGPU, CPU, and Embedded WASM (Jetson) are `UNSUPPORTED`.

@@ -27,7 +27,7 @@
       "status": "UNSUPPORTED",
       "reason": "vllm-oxide/cuda-oxide is NVIDIA CUDA-only; AMD RDNA1 and WGPU unsupported"
     },
-    "amd_rx7700s_framework16": {
+    "amd_rx7700s_laptop": {
       "host": "rx7700s-laptop",
       "gpu": "AMD Radeon RX 7700S (RADV NAVI33)",
       "status": "UNSUPPORTED",

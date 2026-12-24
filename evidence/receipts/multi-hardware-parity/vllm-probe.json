@@ -27,7 +27,7 @@
       "status": "UNSUPPORTED",
       "reason": "vLLM requires ROCm HIP (libamdhip64 absent on xeon-box; gfx1010 RDNA1 unsupported by ROCm vLLM)"
     },
-    "amd_rx7700s_framework16": {
+    "amd_rx7700s_laptop": {
       "host": "rx7700s-laptop",
       "gpu": "AMD Radeon RX 7700S (RADV NAVI33)",
       "status": "NOT_RUN",

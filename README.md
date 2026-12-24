@@ -16,4 +16,4 @@ Reproducible head-to-head **Qwen4-35B-A3B** benchmark suite comparing **`aprende
 - **Full Integrity**: Every binary, model shard, and raw log is hashed with full 64-character SHA-256 digests verified by `scripts/ci-check-receipts.sh`.
 - **Zero Hand-Typed Numbers**: Enforced by `scripts/ci-check-claims.sh` with a planted-failure `--self-test`.
 - **Pure-Rust Harness**: `qwen4-bench` (`src/lib.rs` with full library line coverage enforced via `cargo llvm-cov --lib --fail-under-lines 100`, thin `src/main.rs`).
-- **Privacy Hygiene**: Personal host paths are stripped from all public receipts (standardized host key `gx10-gb10-128g`).
+- **Privacy Hygiene**: the receipts check refuses home and mount paths, and the machine names it has a digest of, inside the files under `evidence/receipts/`. File and folder names are unchanged and some carry a machine word. The host key is `gx10-gb10-128g`.
