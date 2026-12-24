@@ -12,10 +12,10 @@ roadmap:
       - "Split ci.yml and deploy-pages.yml with all Actions pinned to commit SHAs and mdbook SHA-256 verified"
       - "scripts/ci-check-receipts.sh and scripts/ci-check-claims.sh pass bashrs lint and --self-test"
   - id: Q4BM-002
-    title: "PR-2: Phase 0 gx10-a5b5 Probe (UMA mem calibration, llama.cpp build, ollama, uv/torch, apr)"
+    title: "PR-2: Phase 0 GB10 box Probe (UMA mem calibration, llama.cpp build, ollama, uv/torch, apr)"
     status: completed
     priority: high
-    tags: [probe, gx10, calibration]
+    tags: [probe, gb10, calibration]
     acceptance_criteria:
       - "GB10 UMA CUDA memory-meter calibration receipt committed"
       - "llama-server, llama-bench, llama-perplexity built from llama.cpp-qwen4-0a59041a with git/diff/CMake/SHA-256 receipts"
@@ -41,10 +41,10 @@ roadmap:
       - "cargo clippy --all-targets -- -D warnings and cargo deny check pass"
       - "qwen4-bench render --check deterministically re-derives Markdown tables from raw logs"
   - id: Q4BM-005
-    title: "PR-5: Execute interleaved 5+1 inference matrix on gx10-a5b5 with raw logs and SHA256SUMS"
+    title: "PR-5: Execute interleaved 5+1 inference matrix on the GB10 box with raw logs and SHA256SUMS"
     status: completed
     priority: high
-    tags: [benchmark, inference, gx10]
+    tags: [benchmark, inference, gb10]
     acceptance_criteria:
       - "Host exclusivity receipt recorded before timed runs"
       - "5 measured runs + 1 discarded warmup per cell in interleaved order"

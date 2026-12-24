@@ -51,7 +51,7 @@ All raw JSON timings, binary sizes, peak linear memory counts, parity errors, an
 - [`evidence/receipts/embedded-wasm-simd128/qwen4-wasm-token-e2e-O3.json`](https://github.com/paiml/qwen4-benchmark/blob/main/evidence/receipts/embedded-wasm-simd128/qwen4-wasm-token-e2e-O3.json)
 - [`evidence/receipts/embedded-wasm-simd128/qwen4-wasm-token-e2e-Oz.json`](https://github.com/paiml/qwen4-benchmark/blob/main/evidence/receipts/embedded-wasm-simd128/qwen4-wasm-token-e2e-Oz.json)
 
-### Real ARM64 Silicon (`gx10-a5b5`, NVIDIA GB10 Cortex-X925/A725, `aarch64` V8 WASM SIMD128 -> NEON)
+### Real ARM64 Silicon (NVIDIA GB10 Cortex-X925/A725, `aarch64` V8 WASM SIMD128 -> NEON)
 
 - [`evidence/receipts/embedded-wasm-simd128/gx10-arm64-qwen4-e2e-before.json`](https://github.com/paiml/qwen4-benchmark/blob/main/evidence/receipts/embedded-wasm-simd128/gx10-arm64-qwen4-e2e-before.json)
 - [`evidence/receipts/embedded-wasm-simd128/gx10-arm64-qwen4-e2e-O3.json`](https://github.com/paiml/qwen4-benchmark/blob/main/evidence/receipts/embedded-wasm-simd128/gx10-arm64-qwen4-e2e-O3.json)
@@ -67,7 +67,7 @@ All raw JSON timings, binary sizes, peak linear memory counts, parity errors, an
 
 All three hosts run the exact same SHA-256 `.opt.wasm` binaries on identical Node.js `v22.13.1` V8 WASM SIMD128:
 
-| Workload | `x86_64` (`lambda-labs`) | `ARM64 GB10` (`gx10`, Cortex-X925) | `Apple Silicon M4` (`mini`, ARM64 NEON) |
+| Workload | `x86_64` (RTX 4090 box) | `ARM64 GB10` (Cortex-X925) | `Apple Silicon M4` (ARM64 NEON) |
 |---|---|---|---|
 | Full Qwen4 Token E2E (`-O3` vs scalar) | `5.18x` | `8.36x` | `4.81x` |
 | Full Qwen4 Token E2E (`-Oz` vs scalar) | `5.15x` | `3.72x` | `4.76x` |
@@ -81,7 +81,7 @@ All three hosts run the exact same SHA-256 `.opt.wasm` binaries on identical Nod
 | 4-Token Prefill `Q8_0×f32` (`pp256` vs scalar `dot1`, `#9201`) | `7.096x` | `7.542x` | `8.780x` |
 | Fused `RMSNorm + Q8_0` (vs SIMD128 unfused, `#9216`) | `1.842x` | `1.207x` | `1.436x` |
 
-### Apple Silicon M4 (`mini`, `arm64` V8 WASM SIMD128 -> Apple NEON)
+### Apple Silicon M4 (`arm64` V8 WASM SIMD128 -> Apple NEON)
 
 - [`evidence/receipts/embedded-wasm-simd128/mini-m4-qwen4-e2e-before.json`](https://github.com/paiml/qwen4-benchmark/blob/main/evidence/receipts/embedded-wasm-simd128/mini-m4-qwen4-e2e-before.json)
 - [`evidence/receipts/embedded-wasm-simd128/mini-m4-qwen4-e2e-O3.json`](https://github.com/paiml/qwen4-benchmark/blob/main/evidence/receipts/embedded-wasm-simd128/mini-m4-qwen4-e2e-O3.json)

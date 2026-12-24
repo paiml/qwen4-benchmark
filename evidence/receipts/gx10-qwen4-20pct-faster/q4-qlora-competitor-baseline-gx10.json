@@ -1,5 +1,5 @@
 {
-  "host": "gx10-gb10-128g",
+  "host": "gb10-128g",
   "gpu": "NVIDIA GB10 (sm_121a)",
   "stack": "torch 2.12.1+cu130 + bitsandbytes 0.49.2 NF4 + AdamW8bit",
   "dims": {

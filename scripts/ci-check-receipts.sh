@@ -121,7 +121,7 @@ check_receipts_dir() {
         receipt_count=$((receipt_count + 1))
 
         # P2 privacy hygiene: reject personal/host-specific filesystem path leaks
-        if grep -Eq -- '/home/[A-Za-z0-9._-]+|/Users/[A-Za-z0-9._-]+|/mnt/nvme-raid0|/root/' "$f"; then
+        if grep -Eq -- '/home/[A-Za-z0-9._-]+|/Users/[A-Za-z0-9._-]+|/mnt/[A-Za-z0-9._-]+|/root/' "$f"; then
             printf 'FAIL: personal/host path leak detected in %s\n' "$f" >&2
             failures=$((failures + 1))
         fi
@@ -197,7 +197,7 @@ run_self_test() {
 
     # Test 3: Personal path leak in .csv must FAIL
     mkdir -p "${test_dir}/leak_csv"
-    printf 'pid,name\n1,/mnt/nvme-raid0/secret\n' > "${test_dir}/leak_csv/leak.csv"
+    printf 'pid,name\n1,/mnt/other-disk/secret\n' > "${test_dir}/leak_csv/leak.csv"
     env -C "${test_dir}/leak_csv" sha256sum leak.csv > "${test_dir}/leak_csv/SHA256SUMS"
     if check_receipts_dir "${test_dir}/leak_csv" >/dev/null 2>&1; then
         printf 'SELF-TEST FAIL: csv path leak should have failed\n' >&2

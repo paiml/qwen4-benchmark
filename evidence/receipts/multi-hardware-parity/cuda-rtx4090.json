@@ -2,7 +2,7 @@
   "backend": "cuda",
   "status": "PASS",
   "apr_sha": "09b0e56759933dbf7073c3fa8322d23b13f0322f",
-  "host": "lambda-labs (NVIDIA GeForce RTX 4090, 24035 MB VRAM, sm_89)",
+  "host": "rtx4090-box (NVIDIA GeForce RTX 4090, 24035 MB VRAM, sm_89)",
   "model": "qwen2.5-coder-1.5b-instruct-q4_k_m.gguf",
   "fallback_used": false,
   "cosine": 0.9999,
