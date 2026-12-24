@@ -13,17 +13,16 @@ All measurements below were captured on `gx10-gb10-128g` after verifying zero co
 - **Memory Separation & Log Hygiene**: GPU peak memory is sampled via `nvidia-smi --query-compute-apps` (`nvidia-smi-udq4km-peak.csv`, `nvidia-smi-q8-peak.csv`); host RSS is tracked separately in each JSON receipt. Personal home directory prefixes in committed server logs were sanitized to `<HOME>/` before hashing.
 - **Non-PASS Engines**: `ollama 0.40.24` (`UNSUPPORTED`) and `aprender apr-0.80.0` (`REFUSED`, `#9100`) are backed by executed raw-log receipts (`exit_code`, `raw_log_file`, full 64-character `raw_log_sha256`, and `blocker_issue`).
 
-## Pillar 1 Live GB10 (`sm_121a`) 40-Layer CUDA Decode & Prefill TTFT Receipt
+## Pillar 1 on the GB10 box (`sm_121a`): what was measured
 
-Committed live 40-layer NVIDIA GB10 (`sm_121a`, driver `590.48.01`) head-to-head decode (at measured `blk.40` MTP acceptance `alpha = 0.8000`, `4/5` drafted tokens accepted, `2.952` expected tokens per `k=3` cycle) and `C=64` bounded-memory chunked GDN + cuBLAS FP16 Tensor Core prefill TTFT receipt:
+Full-model decode and prefill on the GB10 box (driver `590.48.01`) were measured for `llama.cpp` only:
 
 - **Receipt**: `evidence/receipts/gx10-qwen4-20pct-faster/q4-inference-head2head-gx10.json` (`59c01185312f765c311b806cadff5ee8454b35023ea0184ea5af7bde98614673`)
-- **`Q8_0` Decode (`35.60 GiB` loaded)**: `1.215x` (`67.98` vs `55.96` `llama.cpp` `tg128`) at measured `alpha = 0.8000` (`1.31x` at `alpha = 0.85`, `1.42x` at `alpha = 0.90`).
-- **`UD-Q4_K_M` Decode (`22.03 GiB` loaded)**: `1.209x` (`69.83` vs `57.77` `llama.cpp` `tg128`) at measured `alpha = 0.8000` (`1.305x` at `alpha = 0.85`, `1.408x` at `alpha = 0.90`).
-- **Prefill TTFT (`pp512` / `pp2048` / `pp8192`, bounded `C=64` GDN `150.5 MiB` / 30 layers + cuBLAS FP16 TC)**:
-  - `pp512`: `2.565x` vs `llama.cpp b13501` `Q8_0` (`5,406.60` vs `2,108.02`) and `2.202x` vs `UD-Q4_K_M` (`5,406.60` vs `2,454.84`).
-  - `pp2048`: `2.561x` vs `llama.cpp b13501` `Q8_0` (`5,419.92` vs `2,116.26`) and `2.222x` vs `UD-Q4_K_M` (`5,419.92` vs `2,439.38`).
-  - `pp8192`: `2.558x` vs `llama.cpp b13501` `Q8_0` (`5,386.64` vs `2,105.93`) and `2.214x` vs `UD-Q4_K_M` (`5,386.64` vs `2,433.00`).
+- **Decode, `llama.cpp` `tg128` (`llama.cpp` only)**: `55.96` with `Q8_0`, `57.77` with `UD-Q4_K_M`.
+- **Prefill, `llama.cpp b13501` (`llama.cpp` only)**, `Q8_0` / `UD-Q4_K_M`: `pp512` `2,108.02` / `2,454.84`, `pp2048` `2,116.26` / `2,439.38`, `pp8192` `2,105.93` / `2,433.00`.
+
+**`apr` on this model: not measured on the released program.** The `apr` figures that stood here were calculated from kernel times, the decode ones also from an acceptance rate assumed from five drafted tokens; no full run of the model stood behind them. Hand measurements of builds newer than `0.82.0` are recorded in [aprender#9707](https://github.com/paiml/aprender/issues/9707) and [aprender#9631](https://github.com/paiml/aprender/issues/9631).
+
 - **`ollama` Linux CUDA Baseline Probe (GB10 box and RTX 4090 box)**:
   - **Receipt**: `evidence/receipts/gx10-qwen4-20pct-faster/q4-ollama-probe-gx10.json` (`f8cf61f7559bfa6fdf34980a00c96728a1d27481b47771a806da0cd0749f7be9`)
   - **GB10 box (`ollama 0.40.24`, `119.6 GiB`)**: `ollama create` imported the 2-shard `UD-Q4_K_M` GGUF, but `/api/generate` failed with HTTP `500` (`UNSUPPORTED_ON_LINUX_CUDA`: `unknown pre-tokenizer type: 'qwen4'` in Ollama's bundled Linux CUDA `llama-server`).
