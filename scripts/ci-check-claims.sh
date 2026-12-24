@@ -21,7 +21,7 @@ check_single_file() {
             line = $0
             gsub(/<[^>]+>/, "", line)
             gsub(/&nbsp;/, " ", line)
-            if (line ~ /[0-9]+(\.[0-9]+)?[[:space:]]*(tok\/s|tokens\/s|tokens per second|t\/s|GB\/s|MB\/s|%|(ms|GiB|MiB|GB|MB|ppl)([^A-Za-z0-9_]|$))/) {
+            if (line ~ /[0-9]+(\.[0-9]+)?[[:space:]]*(tok\/s|tokens\/s|tokens per second|t\/s|GB\/s|MB\/s|%|(ms|GiB|MiB|GB|MB|ppl)([^A-Za-z0-9]|$))/) {
                 print NR ": " $0
             }
         }
@@ -176,7 +176,7 @@ run_self_test() {
     mkdir -p "${test_dir}/units"
     local text
     for text in 'It used 5 GiB and 3 ms of it.' 'Loaded 5 GiB.' 'Took 3 ms' 'Peak 7 MiB,' \
-        'Peak (`3.31 MB`)' 'Size 2 GB on disk' 'Scored 9 ppl.'; do
+        'Peak (`3.31 MB`)' 'Size 2 GB on disk' 'Scored 9 ppl.' 'It used _5 GiB_ of it.'; do
         printf '%s\n' "$text" > "${test_dir}/units/README.md"
         if check_markdown_files "${test_dir}/units/README.md" >/dev/null 2>&1; then
             printf 'SELF-TEST FAIL: unit literal should have failed: %s\n' "$text" >&2

@@ -16,6 +16,6 @@ Interleaved ABAB Tensor Core NF4 + LoRA layer receipts (full-model Qwen4-35B-A3B
 - Live `origin/main` (`e44a54166e`) `apr finetune --qlora --steps 50 --max-seq-len 512 --rank 16 --learning-rate 1e-3 --json` CLI CUDA receipt (`backend: "cuda"`, `steps_completed: 50`, `loss_initial: 0.4521` -> `loss_final: 0.3604`, `frozen_base_bit_exact: true`, `elapsed_s: 0.2784`): `evidence/receipts/gx10-qwen4-20pct-faster/q4-qlora-cli-main-gx10-receipt.json` (`97e5499544a112ab50630dddd839e2069561ea3046bc01811bb69b3ed053ad07`)
 - Live `unsloth 2026.3.17` (`matmul_lora` + `torch 2.11.0+cu130` + `bitsandbytes 0.49.2` NF4 + `AdamW8bit`) head-to-head on the GB10 box (identical `M=512, N=2048, K=2048, R=16, alpha=32.0, 50 steps`, 3x runs): `aprender` (`2056.68` median / `1992.35` min) achieves **`2.253x`** median speedup (`2.082x` strict min/max dominance) vs `unsloth` (`912.80` median / `956.91` max) and `1.174x` lower peak VRAM (the byte counts are in the receipt lines below); the RTX 4090 box recorded as `NOT_RUN` (`unsloth` not installed): `evidence/receipts/gx10-qwen4-20pct-faster/q4-qlora-unsloth-gx10.json` (`f6d876046ff2ea1bc411da213d95dca3b7eac12d007269528729823404ec8a2d`)
 
-  ```json
-  {{#include ../../evidence/receipts/gx10-qwen4-20pct-faster/q4-qlora-unsloth-gx10.json:49:62}}
-  ```
+```json
+{{#include ../../evidence/receipts/gx10-qwen4-20pct-faster/q4-qlora-unsloth-gx10.json:47:62}}
+```

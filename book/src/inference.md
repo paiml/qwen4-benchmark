@@ -27,11 +27,13 @@ Full-model decode and prefill on the GB10 box (driver `590.48.01`) were measured
   - **Receipt**: `evidence/receipts/gx10-qwen4-20pct-faster/q4-ollama-probe-gx10.json` (`f8cf61f7559bfa6fdf34980a00c96728a1d27481b47771a806da0cd0749f7be9`)
   - **GB10 box (`ollama 0.40.24`)**: `ollama create` imported the 2-shard `UD-Q4_K_M` GGUF, but `/api/generate` failed with HTTP `500` (`UNSUPPORTED_ON_LINUX_CUDA`: `unknown pre-tokenizer type: 'qwen4'` in Ollama's bundled Linux CUDA `llama-server`).
   - **RTX 4090 box (`ollama 0.40.19`)**: `NOT_RUN` (same Linux CUDA backend without `qwen4` pre-tokenizer; the `UD-Q4_K_M` model file is also larger than the card's memory).
-  - **The sizes, as the receipt gives them**:
 
-    ```json
-    {{#include ../../evidence/receipts/gx10-qwen4-20pct-faster/q4-ollama-probe-gx10.json}}
-    ```
+The sizes, as the `ollama` probe receipt gives them:
+
+```json
+{{#include ../../evidence/receipts/gx10-qwen4-20pct-faster/q4-ollama-probe-gx10.json:6:8}}
+{{#include ../../evidence/receipts/gx10-qwen4-20pct-faster/q4-ollama-probe-gx10.json:17:19}}
+```
 
 - **`vLLM` Baseline Probe (GB10 box and RTX 4090 box)**:
   - **Receipt**: `evidence/receipts/multi-hardware-parity/vllm-probe.json` (`b196c0280f745557ab77aa3cd95770d4ab08a4a5756f810163b247cc73bab264`)
