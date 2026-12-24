@@ -102,6 +102,59 @@ check_json_hashes() {
     return 0
 }
 
+# Machine names are not spelled here: each entry is the sha256 of one name with its separators
+# taken out, so a name written with "-", "_" or nothing is refused and this file does not
+# publish it. A word that is also a product or vendor name is not listed.
+PRIVATE_NAME_SHA256=(
+    e0a392ac3904e4254b28a0353d3a5768acbef8fbcd37fe48f1ceed5bf8f11184
+    189e57bebdb8943dbd9e7f83ef35405075fc27aa0b74d2b77e1d0b734408372f
+    7e589efbf385c092caaa50cbe2870b638264f88c384a46e5b0041077d6a7892b
+    4e428cff095eba721dabe11b3c5e4ba87078bc33e0de2d35f282d965785cb744
+    81e31ef432709cf9ed9986b485cf5900b2d0438f5fbf47cd94b2c45fa40ad429
+    08f09d05435d89a16a9e650e1ddbfdda7d9c3b47726744474abde85a0f226f18
+    ba04cd3312c7f24a96fdead868a013ca85af6a8585a4a33976d46edfa0c98d65
+    3fed971b760ace0561b5869dc206f2db08c9f6f3a06e8b8e7a73d40cd73ea9f3
+    318d22624d3f765aa740910ee9f7af48290deba8a89a768815859ed66166b3a9
+)
+
+# stdin: any text; stdout: its words and each pair of neighbouring parts, lower case.
+words_and_pairs() {
+    LC_ALL=C tr '[:upper:]' '[:lower:]' |
+        LC_ALL=C grep -a -oE '[a-z0-9]+([-_][a-z0-9]+)*' |
+        LC_ALL=C awk -F'[-_]' '{ for (i = 1; i <= NF; i++) { print $i; if (i < NF) print $i $(i + 1) } }' |
+        LC_ALL=C sort -u |
+        LC_ALL=C awk 'length >= 6 && length <= 12 && /[a-z]/'
+}
+
+# Fail for each file under $1 that holds a listed name; the name itself is not printed.
+check_private_names() {
+    local root_dir="$1"
+    local listed=" ${PRIVATE_NAME_SHA256[*]} "
+    local own word hash f found=""
+
+    if [[ "${#PRIVATE_NAME_SHA256[@]}" -eq 0 ]]; then
+        printf 'FAIL: the list of private machine names is empty\n' >&2
+        return 1
+    fi
+    # a receipt's own file name may be cited: files are not renamed
+    own="$(find "$root_dir" -type f -printf '%f\n' | sed 's/[.[\*^$]/\\&/g; s|.*|s/&//g|')"
+    while IFS= read -r word; do
+        hash="$(printf '%s' "$word" | sha256sum)"
+        if [[ "$listed" == *" ${hash%% *} "* ]]; then
+            found="${found}${word}"$'\n'
+        fi
+    done < <(find "$root_dir" -type f -exec cat {} + | sed "$own" | words_and_pairs)
+    if [[ -z "$found" ]]; then
+        return 0
+    fi
+    while IFS= read -r -d '' f; do
+        if sed "$own" "$f" | words_and_pairs | grep -xF -f <(printf '%s' "$found") >/dev/null; then
+            printf 'FAIL: a private machine name in %s\n' "$f" >&2
+        fi
+    done < <(find "$root_dir" -type f -print0 | sort -z)
+    return 1
+}
+
 check_receipts_dir() {
     local root_dir="$1"
     local receipt_count=0
@@ -155,6 +208,10 @@ check_receipts_dir() {
             failures=$((failures + 1))
         fi
     done < <(find "$root_dir" -type f -name 'SHA256SUMS' -print0 | sort -z)
+
+    if ! check_private_names "$root_dir"; then
+        failures=$((failures + 1))
+    fi
 
     if [[ "$sha_file_count" -eq 0 ]]; then
         printf 'FAIL: anti-vacuity violation — zero SHA256SUMS files found under %s\n' "$root_dir" >&2
@@ -232,10 +289,34 @@ run_self_test() {
         rc=1
     fi
 
+    # Test 7: a listed machine name must FAIL however its parts are joined (made-up name here)
+    local -a PRIVATE_NAME_SHA256
+    local form
+    PRIVATE_NAME_SHA256=("$(printf 'madeuprig7' | sha256sum | cut -d' ' -f1)")
+    mkdir -p "${test_dir}/named"
+    for form in 'madeup_rig7' 'MadeUp-Rig7' 'madeuprig7' 'amd_madeup_rig7_status'; do
+        printf '{"%s": 1}\n' "$form" > "${test_dir}/named/a.json"
+        env -C "${test_dir}/named" sha256sum a.json > "${test_dir}/named/SHA256SUMS"
+        if check_receipts_dir "${test_dir}/named" >/dev/null 2>&1; then
+            printf 'SELF-TEST FAIL: a key holding a listed name was accepted: %s\n' "$form" >&2
+            rc=1
+        fi
+    done
+
+    # Test 8: a longer word, and a file's own name cited in another file, must PASS
+    mkdir -p "${test_dir}/own"
+    printf '{"madeuprig77": 1, "see": "x-madeup-rig7.json"}\n' > "${test_dir}/own/a.json"
+    printf '{}\n' > "${test_dir}/own/x-madeup-rig7.json"
+    env -C "${test_dir}/own" sha256sum a.json x-madeup-rig7.json > "${test_dir}/own/SHA256SUMS"
+    if ! check_receipts_dir "${test_dir}/own" >/dev/null 2>&1; then
+        printf 'SELF-TEST FAIL: a longer word or a cited file name was refused\n' >&2
+        rc=1
+    fi
+
     if [[ "$rc" -ne 0 ]]; then
         return 1
     fi
-    printf 'SELF-TEST PASS: ci-check-receipts.sh (6/6 assertions)\n'
+    printf 'SELF-TEST PASS: ci-check-receipts.sh (8/8 assertions)\n'
     return 0
 }
 

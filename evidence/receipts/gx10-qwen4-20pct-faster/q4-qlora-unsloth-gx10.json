@@ -60,7 +60,7 @@
     "vram_reduction_ratio": 1.174,
     "meets_1_20x_strict_dominance": true
   },
-  "lambda_labs_rtx4090_status": {
+  "rtx4090_box_status": {
     "unsloth": "NOT_RUN (unsloth not installed on rtx4090-box)"
   }
 }
