@@ -21,7 +21,7 @@ check_single_file() {
             line = $0
             gsub(/<[^>]+>/, "", line)
             gsub(/&nbsp;/, " ", line)
-            if (line ~ /[0-9]+(\.[0-9]+)?[[:space:]]*(tok\/s|tokens\/s|tokens per second|t\/s|ms\b|GiB\b|MiB\b|GB\/s|MB\/s|GB\b|MB\b|%|ppl\b)/) {
+            if (line ~ /[0-9]+(\.[0-9]+)?[[:space:]]*(tok\/s|tokens\/s|tokens per second|t\/s|GB\/s|MB\/s|%|(ms|GiB|MiB|GB|MB|ppl)([^A-Za-z0-9_]|$))/) {
                 print NR ": " $0
             }
         }
@@ -172,10 +172,29 @@ run_self_test() {
         rc=1
     fi
 
+    # Test 7: every unit the gate names must FAIL on its own, at any word end
+    mkdir -p "${test_dir}/units"
+    local text
+    for text in 'It used 5 GiB and 3 ms of it.' 'Loaded 5 GiB.' 'Took 3 ms' 'Peak 7 MiB,' \
+        'Peak (`3.31 MB`)' 'Size 2 GB on disk' 'Scored 9 ppl.'; do
+        printf '%s\n' "$text" > "${test_dir}/units/README.md"
+        if check_markdown_files "${test_dir}/units/README.md" >/dev/null 2>&1; then
+            printf 'SELF-TEST FAIL: unit literal should have failed: %s\n' "$text" >&2
+            rc=1
+        fi
+    done
+
+    # Test 8: a longer word that only begins like a unit must PASS
+    printf 'Sent 3 msgs to 2 MBAs.\n' > "${test_dir}/units/README.md"
+    if ! check_markdown_files "${test_dir}/units/README.md" >/dev/null 2>&1; then
+        printf 'SELF-TEST FAIL: a longer word should have passed\n' >&2
+        rc=1
+    fi
+
     if [[ "$rc" -ne 0 ]]; then
         return 1
     fi
-    printf 'SELF-TEST PASS: ci-check-claims.sh (6/6 assertions)\n'
+    printf 'SELF-TEST PASS: ci-check-claims.sh (8/8 assertions)\n'
     return 0
 }
 
