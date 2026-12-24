@@ -127,10 +127,10 @@ words_and_pairs() {
 }
 
 # Fail for each file under $1 that holds a listed name; the name itself is not printed.
+# A listed name is 6 to 12 characters once its separators are out.
 check_private_names() {
     local root_dir="$1"
-    local listed=" ${PRIVATE_NAME_SHA256[*]} "
-    local own word hash f found=""
+    local own words_dir found f
 
     if [[ "${#PRIVATE_NAME_SHA256[@]}" -eq 0 ]]; then
         printf 'FAIL: the list of private machine names is empty\n' >&2
@@ -138,12 +138,19 @@ check_private_names() {
     fi
     # a receipt's own file name may be cited: files are not renamed
     own="$(find "$root_dir" -type f -printf '%f\n' | sed 's/[.[\*^$]/\\&/g; s|.*|s/&//g|')"
-    while IFS= read -r word; do
-        hash="$(printf '%s' "$word" | sha256sum)"
-        if [[ "$listed" == *" ${hash%% *} "* ]]; then
-            found="${found}${word}"$'\n'
-        fi
-    done < <(find "$root_dir" -type f -exec cat {} + | sed "$own" | words_and_pairs)
+    # one file per word, named by the word, so that a few sha256sum starts hash them all
+    words_dir="$(mktemp -d)" || return 1
+    if ! find "$root_dir" -type f -exec sed "$own" {} + | words_and_pairs |
+        env -C "$words_dir" LC_ALL=C awk '{ printf "%s", $0 > $0; close($0) }'; then
+        rm -rf "${words_dir:?}"
+        printf 'FAIL: the words under %s could not be listed\n' "$root_dir" >&2
+        return 1
+    fi
+    found="$(env -C "$words_dir" find . -type f -exec sha256sum {} + |
+        awk -v listed="${PRIVATE_NAME_SHA256[*]}" '
+            BEGIN { n = split(listed, l, " "); for (i = 1; i <= n; i++) bad[l[i]] = 1 }
+            ($1 in bad) { print substr($2, 3) }')"
+    rm -rf "${words_dir:?}"
     if [[ -z "$found" ]]; then
         return 0
     fi
